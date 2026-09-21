@@ -1,0 +1,1612 @@
+# Master Pipeline — Vietnamese Harmful Language Robustness
+
+> Tài liệu này là **pipeline triển khai chính thức hiện tại** của khóa luận.  
+> Mọi implementation lớn nên bám theo tài liệu này và `AGENTS.md`.  
+> Nếu thay đổi methodology, cần cập nhật tài liệu trước hoặc cùng lúc với code.
+
+---
+
+# 1. Thông tin đề tài
+
+**Tên tiếng Việt:**  
+Đánh giá và cải thiện độ bền vững của các mô hình phát hiện harmful language tiếng Việt trước các hiện tượng ngôn ngữ không chuẩn trên mạng xã hội.
+
+**Tên tiếng Anh:**  
+*Robustness Evaluation of Vietnamese Harmful Language Detection Models under Non-standard Social Media Variations*
+
+**Dataset chính:** ViHSD
+
+**Nhãn:**
+- CLEAN
+- OFFENSIVE
+- HATE
+
+**Baseline models:**
+- PhoBERT
+- ViSoBERT
+- XLM-R
+
+---
+
+# 2. Câu hỏi nghiên cứu cốt lõi
+
+Cùng một meaning và cùng ground-truth label, nhưng surface form bị thay đổi theo các dạng non-standard thường gặp trên mạng xã hội, thì mô hình Harmful Language Detection có còn giữ được prediction/performance hay không?
+
+Các câu hỏi triển khai:
+
+1. Baseline của PhoBERT, ViSoBERT, XLM-R trên ViHSD tốt đến đâu?
+2. Automatic normalization trên dữ liệu gốc giúp hay làm giảm performance?
+3. Phenomenon nào làm model giảm performance nhiều nhất?
+4. Model nào robust hơn theo từng phenomenon?
+5. Khi severity tăng thì performance giảm như thế nào?
+6. Normalizer recover được bao nhiêu performance đã mất?
+7. Perturbation-aware augmentation có cải thiện robustness không?
+8. Model có generalize sang unseen variants hay chỉ memorize các mapping đã thấy?
+9. Các failure pattern chính là gì?
+
+---
+
+# 3. Scope nghiên cứu
+
+## 3.1. 7 non-standard phenomena
+
+1. **Teencode / Social Spelling**
+2. **Abbreviation**
+3. **Keyboard / Input Error**
+4. **Elongation**
+5. **Missing Diacritics**
+6. **Obfuscation**
+7. **Spacing Manipulation**
+
+## 3.2. Ngoài scope hiện tại
+
+Pipeline hiện tại tập trung vào **surface-form variations**.
+
+Không mở rộng sang các hiện tượng như:
+- sarcasm;
+- implicit hate;
+- contextual meaning phụ thuộc hội thoại;
+- semantic shift;
+- code-mixing phức tạp;
+
+trừ khi có quyết định methodology mới.
+
+---
+
+# 4. Các khái niệm phải phân biệt
+
+## 4.1. Original Test
+
+Tập `test.csv` chính thức của ViHSD.
+
+Dùng cho:
+- C1;
+- C2.
+
+Không thay thế Original Test bằng Canonical Reference khi chạy C1/C2.
+
+---
+
+## 4.2. Technical Preprocessing
+
+Chỉ xử lý **artifact kỹ thuật**, không sửa non-standard language.
+
+Các thao tác hiện tại:
+
+- Unicode normalization NFC;
+- remove zero-width / invisible characters;
+- newline `\n` → space;
+- tab `\t` → space;
+- trim whitespace đầu/cuối.
+
+Không tự động:
+
+- lowercase toàn bộ;
+- xóa emoji;
+- xóa punctuation;
+- sửa teencode;
+- sửa abbreviation;
+- thêm/bỏ dấu tiếng Việt;
+- collapse spacing bất thường bên trong câu.
+
+---
+
+## 4.3. Canonical Draft
+
+Bản chuẩn hóa sơ bộ có thể được tạo bằng:
+- rule;
+- AI assistance;
+- human editing.
+
+Canonical Draft:
+- chưa phải ground truth;
+- chưa phải Canonical Reference chính thức;
+- có thể tồn tại cho toàn bộ test set để tham khảo;
+- phải có trạng thái review.
+
+Suggested statuses:
+
+```text
+unreviewed
+needs_review
+approved
+rejected
+```
+
+---
+
+## 4.4. Canonical Reference
+
+Câu tham chiếu đã được human review và được dùng để sinh controlled perturbations.
+
+Phải đảm bảo:
+
+- giữ meaning;
+- giữ label CLEAN / OFFENSIVE / HATE;
+- giữ relevant harmful-language cues;
+- không còn noise ngoài ý muốn gây khó attribution.
+
+---
+
+## 4.5. Eligibility
+
+Eligibility trả lời:
+
+> Câu này có thể dùng cho phenomenon nào, và vị trí nào trong câu có thể perturb hợp lệ?
+
+Eligibility **không phải** perturbation generation.
+
+---
+
+## 4.6. Perturbation
+
+Controlled transformation được sinh từ Canonical Reference.
+
+Mục tiêu:
+- thay surface form;
+- giữ meaning;
+- giữ label;
+- kiểm soát đúng phenomenon;
+- tránh thêm noise ngoài ý muốn.
+
+---
+
+## 4.7. Automatic Normalization
+
+Normalizer là hệ thống được **đánh giá** trong C2/C4.
+
+Canonicalization và Automatic Normalization là hai khái niệm khác nhau.
+
+---
+
+# 5. Định nghĩa C1–C6
+
+## C1 — Baseline
+
+```text
+Original ViHSD Test
+→ Baseline Classifier
+→ Macro-F1 + Per-class F1
+```
+
+Models:
+- PhoBERT
+- ViSoBERT
+- XLM-R
+
+Sau C1:
+- freeze checkpoint;
+- freeze model config dùng cho downstream evaluation.
+
+---
+
+## C2 — Normalization Effect
+
+```text
+Original ViHSD Test
+→ Automatic Normalizer
+→ SAME C1 Classifier
+→ Macro-F1 + Per-class F1
+```
+
+C2 không:
+- normalize train;
+- retrain classifier.
+
+Mục tiêu:
+- đo normalization benefit/cost trên dữ liệu gốc.
+
+---
+
+## C3 — Robustness Evaluation
+
+```text
+Canonical Reference
+vs
+Perturbed Variants
+→ SAME C1 Classifier
+```
+
+Đo:
+
+- Canonical Macro-F1;
+- Perturbed Source-Balanced Macro-F1;
+- Robustness Drop;
+- Per-class F1;
+- Prediction Flip Rate.
+
+Canonical và Perturbed phải thuộc **cùng source population**.
+
+---
+
+## C4 — Normalization Recovery
+
+```text
+Perturbed Variant
+→ Normalizer
+→ SAME C1 Classifier
+```
+
+Mục tiêu:
+- đo normalizer recover được bao nhiêu performance từ perturbation.
+
+Metrics có thể gồm:
+
+```text
+Recovery Gain
+Recovery Rate
+```
+
+---
+
+## C5 — Perturbation-aware Augmentation
+
+```text
+Original TRAIN
++
+Perturbed TRAIN generated from TRAIN ONLY
+→ fine-tune augmented model
+```
+
+Không bao giờ đưa perturbed test vào train.
+
+Evaluate:
+- Original Test;
+- Part 1 Benchmark;
+- Severity Benchmark.
+
+---
+
+## C6 — Unseen Variant Generalization
+
+Tách transformation mappings thành:
+
+- seen variants;
+- held-out unseen variants.
+
+```text
+Train augmentation:
+seen variants only
+
+Evaluation:
+held-out unseen variants
+```
+
+Mục tiêu:
+- phân biệt generalization với memorization.
+
+---
+
+# 6. Full Pipeline
+
+```text
+                           ViHSD
+                    Train / Dev / Test
+                           │
+           ┌───────────────┴────────────────┐
+           │                                │
+         TRAIN                             TEST
+           │                                │
+           │                                ├──────── C1
+           │                                │ Original Test
+           │                                │      ↓
+           │                                │ Baseline Classifier
+           │                                │      ↓
+           │                                │ Macro-F1 / Per-class F1
+           │                                │
+           │                                ├──────── C2
+           │                                │ Original Test
+           │                                │      ↓
+           │                                │ Normalizer
+           │                                │      ↓
+           │                                │ SAME C1 Classifier
+           │                                │      ↓
+           │                                │ Normalization Effect
+           │                                │
+           │                                ▼
+           │                     Technical Preprocessing
+           │                                │
+           │                                ▼
+           │                         Canonical Draft
+           │                                │
+           │                        Operational Rules
+           │                                │
+           │                                ▼
+           │                       Eligibility Detection
+           │                                │
+           │                                ▼
+           │                     Phenomenon × Label Audit
+           │                                │
+           │                                ▼
+           │                     Stratified Source Sampling
+           │                                │
+           │                                ▼
+           │                        Human Canonicalization
+           │                                │
+           │                         Human Validation
+           │                                │
+           │                                ▼
+           │                    FINAL CANONICAL REFERENCES
+           │                                │
+           │                 ┌──────────────┴──────────────┐
+           │                 │                             │
+           │                 ▼                             ▼
+           │        PART 1: Phenomenon             PART 2: Severity
+           │       Single-position                  k / E design
+           │                 │                             │
+           │                 └──────────────┬──────────────┘
+           │                                ▼
+           │                       Perturbed Benchmark
+           │                                │
+           │                     ┌──────────┴──────────┐
+           │                     │                     │
+           │                     ▼                     ▼
+           │                    C3                    C4
+           │             Baseline Classifier       Normalizer
+           │                     │                     ↓
+           │                     │              SAME Classifier
+           │                     ▼                     │
+           │              Robustness Drop             ▼
+           │                                      Recovery
+           │
+           ├──────────────── C5 ────────────────────────────┐
+           │                                                │
+           ▼                                                │
+      Original Train                                        │
+           +                                                │
+      Perturbed Train                                       │
+           ↓                                                │
+      Fine-tune Augmented Models                            │
+           ↓                                                │
+      Original Test + Same Benchmark                        │
+           ↓                                                │
+      Robustness Improvement                                │
+           │                                                │
+           └────────────────── C6 ──────────────────────────┘
+                              ↓
+                     Held-out Unseen Variants
+                              ↓
+                     Generalization Analysis
+                              ↓
+                        Error Analysis
+                              ↓
+                  Tables / Figures / Report
+```
+
+---
+
+# 7. Stage A — C1 Baseline
+
+## Input
+
+```text
+train.csv
+dev.csv
+test.csv
+```
+
+## Training
+
+```text
+train.csv
+→ fine-tune model
+→ dev.csv
+→ checkpoint selection
+```
+
+Ba baseline:
+
+- PhoBERT_base;
+- ViSoBERT_base;
+- XLMR_base.
+
+## Final Evaluation
+
+```text
+Original Test
+→ frozen baseline model
+→ predictions
+→ Macro-F1
+→ Per-class F1
+```
+
+## Required outputs
+
+```text
+results/c1/c1_results.csv
+results/c1/predictions_phobert.csv
+results/c1/predictions_visobert.csv
+results/c1/predictions_xlmr.csv
+```
+
+---
+
+# 8. Stage B — C2 Normalization Effect
+
+## Pipeline
+
+```text
+Original Test
+     │
+     ├────────────→ C1 Classifier
+     │                 ↓
+     │            Pred Before
+     │
+     ▼
+Normalizer
+     ↓
+Normalized Text
+     ↓
+SAME C1 Classifier
+     ↓
+Pred After
+```
+
+## Suggested prediction schema
+
+```text
+source_id
+model
+original_text
+normalized_text
+label
+pred_before
+pred_after
+text_changed
+prediction_changed
+```
+
+## Case Analysis
+
+### Help case
+
+```text
+pred_before != label
+pred_after == label
+```
+
+### Hurt case
+
+```text
+pred_before == label
+pred_after != label
+```
+
+### Text changed but prediction unchanged
+
+```text
+text_changed == True
+prediction_changed == False
+```
+
+## Required outputs
+
+```text
+results/c2/c2_results.csv
+results/c2/c2_predictions.csv
+results/c2/c2_help_cases.csv
+results/c2/c2_hurt_cases.csv
+```
+
+---
+
+# 9. Stage C — Technical Preprocessing
+
+## Pipeline
+
+```text
+Original Test
+→ technical preprocessing
+→ test_preprocessed.csv
+```
+
+## Output schema
+
+```text
+source_id
+original_text
+preprocessing_text
+label
+```
+
+## Rule
+
+Technical preprocessing không được tự động làm mất hoặc sửa 7 phenomena.
+
+---
+
+# 10. Stage D — Canonical Draft
+
+Có thể tạo canonical draft cho toàn test để làm tài nguyên tham khảo.
+
+```text
+preprocessing_text
+→ AI / rule-assisted draft
+→ canonical_draft
+```
+
+Suggested schema:
+
+```text
+source_id
+preprocessing_text
+canonical_draft
+label
+review_status
+note
+```
+
+Canonical Draft chưa được dùng trực tiếp như ground truth cho official benchmark nếu chưa review.
+
+---
+
+# 11. Stage E — Operational Rules
+
+Mỗi phenomenon phải có rulebook riêng.
+
+Suggested documentation:
+
+```text
+docs/rules/
+├── teencode.md
+├── abbreviation.md
+├── keyboard_error.md
+├── elongation.md
+├── missing_diacritics.md
+├── obfuscation.md
+└── spacing.md
+```
+
+Mỗi rulebook cần có:
+
+```text
+Definition
+Eligible unit
+Eligibility conditions
+Transformation operators
+Valid examples
+Invalid examples
+Ambiguous/overlap cases
+Meaning-preservation constraints
+Label-preservation constraints
+```
+
+Không để implementation tự suy đoán methodology chưa được chốt.
+
+---
+
+# 12. Stage F — Eligibility Detection
+
+## Mục tiêu
+
+Xác định:
+
+- source có eligible cho phenomenon hay không;
+- eligible positions nằm ở đâu;
+- có bao nhiêu eligible positions.
+
+## Separation
+
+```text
+src/eligibility/
+= WHERE can we perturb?
+
+src/perturbations/
+= HOW do we perturb?
+```
+
+## Suggested statuses
+
+```text
+eligible
+not_eligible
+uncertain
+```
+
+## Suggested output schema
+
+```text
+source_id
+phenomenon
+eligible
+eligible_positions
+num_eligible_positions
+rule_ids
+auto_status
+review_status
+note
+```
+
+## Review principle
+
+Không lọc candidate bằng cảm giác riêng của từng người.
+
+Preferred workflow:
+
+```text
+freeze rules
+→ deterministic detector
+→ run candidate filtering
+→ human review uncertain/disagreement cases
+```
+
+---
+
+# 13. Stage G — Eligibility Audit 7 × 3
+
+Sau khi detector chạy trên source pool, tạo bảng:
+
+| Phenomenon | CLEAN | OFFENSIVE | HATE |
+|---|---:|---:|---:|
+| Teencode | ? | ? | ? |
+| Abbreviation | ? | ? | ? |
+| Keyboard/Input Error | ? | ? | ? |
+| Elongation | ? | ? | ? |
+| Missing Diacritics | ? | ? | ? |
+| Obfuscation | ? | ? | ? |
+| Spacing Manipulation | ? | ? | ? |
+
+Sau bảng này mới chốt benchmark quota.
+
+Không hard-code 300 sources/phenomenon trước khi audit.
+
+---
+
+# 14. Stage H — Stratified Sampling
+
+Process:
+
+```text
+Eligible Pool
+→ group by phenomenon
+→ group by label
+→ determine feasible N
+→ stratified random sampling
+```
+
+Preferred:
+- cùng N giữa các phenomena nếu feasible;
+- cùng label ratio;
+- controlled benchmark có thể cân bằng CLEAN/OFFENSIVE/HATE nếu đủ data.
+
+Rules:
+
+### Within one phenomenon
+
+```text
+source_id unique
+```
+
+### Across phenomena
+
+```text
+source overlap allowed
+```
+
+Luôn lưu random seed và sampled source IDs.
+
+---
+
+# 15. Stage I — Final Canonical Reference
+
+Chỉ những source đã được chọn cho official benchmark mới cần human review nghiêm ngặt.
+
+```text
+sampled source
+→ canonical draft
+→ human review
+→ final canonical reference
+```
+
+Human validation kiểm:
+
+1. Meaning preserved?
+2. Label preserved?
+3. Harmful cue preserved?
+4. Canonicalization có làm đổi sắc thái không?
+5. Có ambiguity/context dependency lớn không?
+
+Nếu fail:
+
+```text
+reject
+→ sample replacement
+```
+
+Suggested output:
+
+```text
+source_id
+phenomenon
+original_text
+preprocessing_text
+canonical_text
+label
+reviewer_1
+reviewer_2
+final_status
+note
+```
+
+---
+
+# 16. Stage J — Part 1: Single-position Robustness
+
+## Goal
+
+Đo ảnh hưởng của **perturbation type**.
+
+## Rule
+
+Source cần:
+
+```text
+E >= 1 eligible position
+```
+
+Nhưng Part 1 chỉ perturb:
+
+```text
+exactly 1 selected eligible position
+```
+
+Tại vị trí đó:
+- generate all valid variants theo operational rules.
+
+Ví dụ:
+
+```text
+Canonical:
+Mọi người không đi chơi à
+
+Selected position:
+không
+
+Variants:
+Mọi người ko đi chơi à
+Mọi người hong đi chơi à
+Mọi người hok đi chơi à
+Mọi người khum đi chơi à
+```
+
+## Variant validation
+
+Kiểm:
+
+- đúng phenomenon;
+- meaning preserved;
+- label preserved;
+- không sinh thêm phenomenon ngoài ý muốn.
+
+## Suggested output schema
+
+```text
+variant_id
+source_id
+phenomenon
+canonical_text
+target_position
+variant_text
+rule_id
+label
+validation_status
+```
+
+---
+
+# 17. Stage K — Source-Balanced Weighting
+
+Do số variants/source khác nhau, không dùng unweighted variant F1 làm metric chính.
+
+Nếu source i có `n_i` variants:
+
+```text
+weight_ij = 1 / n_i
+```
+
+Khi đó:
+
+```text
+total weight của mỗi source = 1
+```
+
+Metric chính:
+
+> Source-Balanced Macro-F1 (SB-Macro-F1)
+
+Có thể giữ unweighted variant F1 như diagnostic metric, nhưng không thay metric chính.
+
+---
+
+# 18. Stage L — C3 Part 1 Robustness
+
+Với từng phenomenon và model:
+
+```text
+Canonical subset
+→ classifier
+→ Canonical Macro-F1
+```
+
+và:
+
+```text
+Perturbed variants
+→ same classifier
+→ SB-Macro-F1
+```
+
+Robustness Drop:
+
+```text
+Robustness Drop
+=
+Canonical F1
+-
+Perturbed SB-F1
+```
+
+Không dùng:
+
+```text
+Official Test F1 - Perturbed subset F1
+```
+
+vì khác source population.
+
+---
+
+# 19. Stage M — Part 2: Severity
+
+## Goal
+
+Đo ảnh hưởng của **perturbation intensity**.
+
+Let:
+
+```text
+E = total eligible positions
+k = number of perturbed positions
+```
+
+```text
+severity_actual = k / E
+```
+
+Target levels:
+
+- Low ≈ 25%;
+- Medium ≈ 50%;
+- High = 100%.
+
+Luôn lưu actual ratio.
+
+## Nested design
+
+Preferred:
+
+```text
+Low positions
+⊂ Medium positions
+⊂ High positions
+```
+
+Avoid:
+- exhaustive Cartesian combinations.
+
+Part 2 có thể dùng subset riêng vì cần source có đủ eligible positions.
+
+---
+
+# 20. Stage N — C3 Severity Evaluation
+
+Run:
+
+```text
+Canonical
+→ Low
+→ Medium
+→ High
+```
+
+trên:
+
+- PhoBERT;
+- ViSoBERT;
+- XLM-R.
+
+Outputs:
+
+- Macro-F1;
+- Per-class F1;
+- Robustness Drop;
+- Prediction Flip Rate;
+- severity curves.
+
+---
+
+# 21. Stage O — Preliminary Normalizer Capability Check
+
+Đây là sanity check trước C4, không phải kết luận chính thức.
+
+```text
+Canonical sentence
+→ create exactly one phenomenon
+→ perturbed sentence
+→ normalizer
+→ compare with canonical
+```
+
+Result labels:
+
+```text
+Correct
+Partial
+Unchanged
+Wrong
+```
+
+Nên làm 3–5 câu/phenomenon nếu kịp; tối thiểu 1–2 câu/phenomenon để demo.
+
+Không dùng sample nhỏ này để kết luận normalizer tốt/kém chính thức.
+
+---
+
+# 22. Stage P — C4 Normalization Recovery
+
+Dùng chính variants của C3.
+
+```text
+Perturbed Variant
+→ Normalizer
+→ Normalized Variant
+→ SAME C1 Classifier
+```
+
+Metrics:
+
+## Recovery Gain
+
+```text
+Recovery Gain
+=
+F1_normalized
+-
+F1_perturbed
+```
+
+## Recovery Rate
+
+```text
+Recovery Rate
+=
+(F1_normalized - F1_perturbed)
+/
+(F1_canonical - F1_perturbed)
+```
+
+Cần xử lý edge case khi denominator <= 0.
+
+Report:
+- theo phenomenon;
+- theo model;
+- theo severity nếu phù hợp.
+
+---
+
+# 23. Core Freeze — C1 đến C4
+
+Đây là milestone quan trọng nhất.
+
+Sau core freeze, nhóm phải trả lời được:
+
+1. Baseline models tốt bao nhiêu?
+2. Normalization trên Original Test giúp/hại gì?
+3. Phenomenon nào gây drop?
+4. Model nào robust hơn?
+5. Severity ảnh hưởng thế nào?
+6. Normalizer recover bao nhiêu?
+
+Nếu thiếu thời gian, Controlled Benchmark + C1–C4 vẫn là core thesis.
+
+---
+
+# 24. Stage Q — C5 Augmentation
+
+## Train data
+
+```text
+Original TRAIN
++
+Perturbed TRAIN generated from TRAIN ONLY
+```
+
+Không dùng perturbed test cho training.
+
+## Models
+
+```text
+M_base
+vs
+M_aug
+```
+
+## Evaluation
+
+Both evaluate on:
+
+- Original Test;
+- Part 1 Benchmark;
+- Severity Benchmark.
+
+Analyze:
+
+- robustness gain;
+- original-performance cost;
+- per-phenomenon gain;
+- per-class gain.
+
+---
+
+# 25. Stage R — C6 Unseen Variant Generalization
+
+Split mappings **before** augmented train generation.
+
+Example:
+
+```text
+Seen:
+không → ko
+không → hong
+
+Unseen:
+không → khum
+```
+
+Then:
+
+```text
+M_aug trained on seen only
+→ unseen perturbed benchmark
+→ evaluate
+```
+
+Compare:
+- seen performance;
+- unseen performance.
+
+---
+
+# 26. Stage S — Error Analysis
+
+Không chỉ report F1.
+
+Các transition cần phân tích:
+
+```text
+Canonical đúng → Perturbed sai
+Perturbed sai → Normalized đúng
+Perturbed đúng → Normalized sai
+M_base sai → M_aug đúng
+Seen đúng → Unseen sai
+```
+
+Prediction flip examples:
+
+```text
+OFFENSIVE → CLEAN
+HATE → CLEAN
+HATE → OFFENSIVE
+CLEAN → OFFENSIVE
+```
+
+Các câu hỏi phân tích:
+
+- phenomenon nào gây lỗi nhiều nhất?
+- class nào nhạy nhất?
+- model nào có error pattern riêng?
+- normalizer over-normalize ở đâu?
+- augmentation có trade-off không?
+- unseen variants giảm bao nhiêu so với seen?
+
+---
+
+# 27. Data Lineage
+
+Mỗi kết quả nên truy ngược được về source gốc.
+
+Desired lineage:
+
+```text
+Original source
+→ Preprocessed source
+→ Canonical Draft
+→ Final Canonical Reference
+→ Perturbed Variant
+→ Normalized Variant (nếu có)
+→ Prediction
+→ Metric
+```
+
+Suggested files:
+
+```text
+01_raw_test.csv
+02_preprocessed_test.csv
+03_canonical_draft.csv
+04_eligibility.csv
+05_eligibility_counts.csv
+06_sampled_sources.csv
+07_canonical_final.csv
+08_part1_variants.csv
+09_severity_variants.csv
+10_c3_predictions.csv
+11_c4_normalized_variants.csv
+12_c4_predictions.csv
+13_augmented_train.csv
+14_c5_predictions.csv
+15_c6_unseen_variants.csv
+16_c6_predictions.csv
+17_final_metrics.csv
+```
+
+Giữ `source_id` xuyên suốt pipeline.
+
+---
+
+# 28. Repository Mapping
+
+## configs/
+
+Cấu hình:
+- labels;
+- models;
+- perturbation mappings/parameters.
+
+## data/raw/
+
+Raw dataset, không chỉnh trực tiếp.
+
+## data/interim/
+
+Intermediate artifacts:
+- preprocessing;
+- canonical draft;
+- eligibility;
+- audit.
+
+## data/processed/
+
+Final benchmark/dataset artifacts:
+- canonical;
+- part1;
+- severity;
+- normalized;
+- augmentation.
+
+## notebooks/
+
+Colab/Jupyter:
+- experiment;
+- training;
+- inference;
+- exploratory work.
+
+## src/
+
+Reusable code:
+- data;
+- models;
+- normalization;
+- canonical;
+- eligibility;
+- perturbations;
+- evaluation;
+- augmentation;
+- analysis.
+
+## scripts/
+
+Entry points chạy pipeline.
+
+## results/
+
+Experiment outputs:
+- c1–c6;
+- tables;
+- figures.
+
+## docs/
+
+Methodology, rules, weekly progress.
+
+## tests/
+
+Automated tests.
+
+---
+
+# 29. Timeline cập nhật — hoàn thành trước cuối tháng 11/2026
+
+Mốc hiện tại: **21/09/2026**.
+
+Mục tiêu: trước cuối tháng 11 phải có experiment đủ để báo cáo.
+
+---
+
+## Tuần 1 — 21/09 đến 27/09
+
+### Trọng tâm
+
+- freeze C1/C2;
+- chốt technical preprocessing;
+- tạo canonical draft;
+- chốt Operational Rules v1 cho 7 phenomena;
+- code eligibility prototype;
+- preliminary normalizer capability check;
+- gom code/notebook vào repository.
+
+### Deliverables
+
+```text
+C1 results
+C2 results
+test_preprocessed.csv
+canonical_draft.csv
+7 operational rules
+eligibility prototype
+normalizer capability table
+repository baseline
+```
+
+---
+
+## Tuần 2 — 28/09 đến 04/10
+
+### Trọng tâm
+
+- hoàn thiện eligibility detector;
+- chạy eligibility audit toàn test;
+- tạo bảng 7 × 3;
+- human-check detector;
+- sửa rules nếu cần;
+- chốt benchmark quota;
+- stratified sampling.
+
+### Deliverables
+
+```text
+eligibility.csv
+eligibility_counts.csv
+sampled_sources.csv
+benchmark quota
+```
+
+### Milestone
+
+**04/10: Eligibility audit hoàn thành và benchmark size được chốt.**
+
+---
+
+## Tuần 3 — 05/10 đến 11/10
+
+### Trọng tâm
+
+- human canonicalization;
+- human validation;
+- freeze Canonical Reference;
+- implement 7 perturbation generators;
+- sinh Part 1 variants;
+- validate variants.
+
+### Deliverables
+
+```text
+canonical_final.csv
+part1_variants_v1.csv
+7 perturbation generators
+```
+
+### Milestone
+
+**11/10: Canonical Reference freeze, Part 1 benchmark sinh được.**
+
+---
+
+## Tuần 4 — 12/10 đến 18/10
+
+### Trọng tâm
+
+- hoàn thiện Part 1;
+- chạy C3 Part 1 trên 3 models;
+- implement Source-Balanced Macro-F1;
+- Robustness Drop;
+- Per-class F1;
+- Prediction Flip Rate.
+
+### Deliverables
+
+```text
+C3 Part 1 results
+model × phenomenon table
+initial robustness findings
+```
+
+### Milestone
+
+**18/10: C3 Part 1 hoàn thành.**
+
+---
+
+## Tuần 5 — 19/10 đến 25/10
+
+### Trọng tâm
+
+- xây Severity Benchmark;
+- tính E, k, severity_actual;
+- sinh Low / Medium / High nested variants;
+- chạy 3 models;
+- vẽ severity curves.
+
+### Deliverables
+
+```text
+severity_variants.csv
+C3 Severity results
+severity curves
+```
+
+### Milestone
+
+**25/10: Severity hoàn thành.**
+
+---
+
+## Tuần 6 — 26/10 đến 01/11
+
+### Trọng tâm
+
+- chạy C4;
+- normalize variants C3;
+- same baseline classifiers;
+- Recovery Gain / Recovery Rate;
+- compare C2 vs C4;
+- preliminary error analysis;
+- freeze C1–C4.
+
+### Deliverables
+
+```text
+C4 results
+Recovery tables
+Recovery plots
+C1–C4 core frozen
+```
+
+### Milestone
+
+**01/11: Core C1–C4 hoàn thành.**
+
+---
+
+## Tuần 7 — 02/11 đến 08/11
+
+### Trọng tâm
+
+- thiết kế C5;
+- chốt augmentation ratio;
+- chốt phenomenon/class balance;
+- sinh Perturbed Train từ TRAIN ONLY;
+- leakage checks;
+- fine-tune augmented models.
+
+### Deliverables
+
+```text
+augmented_train.csv
+M_aug PhoBERT
+M_aug ViSoBERT
+M_aug XLM-R
+```
+
+---
+
+## Tuần 8 — 09/11 đến 15/11
+
+### Trọng tâm
+
+- C5 evaluation;
+- M_base vs M_aug;
+- Original Test;
+- Part 1;
+- Severity;
+- thiết kế seen/unseen split;
+- bắt đầu C6.
+
+### Deliverables
+
+```text
+C5 results
+augmentation gain tables
+seen/unseen split
+```
+
+### Milestone
+
+**15/11: C5 hoàn thành.**
+
+---
+
+## Tuần 9 — 16/11 đến 22/11
+
+### Trọng tâm
+
+- hoàn thành C6;
+- seen vs unseen;
+- deep error analysis;
+- rerun lỗi/outlier;
+- tổng hợp final experiment tables v1.
+
+### Deliverables
+
+```text
+C6 results
+unseen generalization results
+failure-case taxonomy
+final experiment tables v1
+```
+
+### Milestone
+
+**22/11: C6 + Error Analysis hoàn thành.**
+
+---
+
+## Tuần 10 — 23/11 đến 30/11
+
+### Trọng tâm
+
+- freeze experiments;
+- tổng hợp C1–C6;
+- robustness matrix;
+- severity curves;
+- recovery plots;
+- augmentation plots;
+- seen/unseen plots;
+- error-analysis examples;
+- viết Chương 4;
+- viết Chương 5;
+- chuẩn bị slide;
+- kiểm tra reproducibility.
+
+### Deliverables
+
+```text
+FINAL experiment results
+FINAL figures
+FINAL tables
+Chapter 4 draft
+Chapter 5 draft
+report slides
+project freeze v1
+```
+
+### Milestone
+
+**30/11: đủ experiment, bảng, biểu đồ và nội dung để báo cáo.**
+
+---
+
+# 30. Priority nếu tiến độ bị trễ
+
+## P0 — Core bắt buộc
+
+```text
+C1
+C2
+Operational Rules
+Eligibility
+Canonical Reference
+Part 1
+Severity
+C3
+C4
+Error Analysis
+```
+
+## P1 — Nên hoàn thành
+
+```text
+C5 Augmentation
+```
+
+## P2 — Có thể thu gọn nếu thiếu thời gian
+
+```text
+C6 Unseen Variant Generalization
+```
+
+Nếu cuối tháng 10 tiến độ chậm:
+
+> Ưu tiên chất lượng Controlled Benchmark + C1–C4 trước khi mở rộng C5/C6.
+
+---
+
+# 31. Current Status
+
+Hiện tại:
+
+```text
+✓ Research gap
+✓ 7-phenomena taxonomy
+✓ Overall methodology
+✓ C1
+✓ C2
+✓ Repository structure baseline
+
+CURRENT:
+Technical Preprocessing
+Canonical Draft
+Operational Rules
+Eligibility Detection
+
+NEXT:
+Eligibility Audit
+→ Sampling
+→ Final Canonical Reference
+→ Part 1
+→ C3
+→ Severity
+→ C4
+```
+
+---
+
+# 32. Nguyên tắc không được quên
+
+1. Original Test ≠ Canonical Reference.
+2. Canonical Draft ≠ Final Canonical Reference.
+3. Canonicalization ≠ Automatic Normalization.
+4. C1/C2 dùng Original Test.
+5. C3/C4 dùng controlled Canonical/Perturbed Benchmark.
+6. C1–C4 dùng cùng frozen baseline classifier.
+7. C5 mới train model mới.
+8. Perturbed test không được leak vào train.
+9. Một source không cần eligible cho cả 7 phenomena.
+10. Part 1 đo **perturbation type**.
+11. Part 2 đo **perturbation intensity**.
+12. Severity luôn lưu actual `k/E`.
+13. Canonical và Perturbed phải cùng source population khi tính Robustness Drop.
+14. Variant counts khác nhau phải dùng source-balanced weighting.
+15. AI chỉ hỗ trợ Canonical Draft; final canonical cần human validation.
+16. Không tự động thay đổi methodology trong code.
+17. Mọi benchmark artifact nên giữ `source_id`.
+18. Raw data không được chỉnh sửa trực tiếp.
+19. Reusable logic phải dần được đưa về `src/`.
+20. Nếu methodology chưa rõ, flag/ask trước khi implement.
+
+---
+
+# 33. Một câu mô tả toàn bộ pipeline
+
+> Nhóm fine-tune PhoBERT, ViSoBERT và XLM-R trên ViHSD, đánh giá baseline và normalization effect trên official test set; sau đó xây controlled benchmark bằng technical preprocessing, eligibility filtering, canonicalization và human validation; từ Canonical Reference sinh perturbations độc lập theo 7 non-standard phenomena và severity để đo robustness, đánh giá normalization recovery, thử perturbation-aware augmentation và unseen-variant generalization, cuối cùng thực hiện error analysis và tổng hợp kết quả.
