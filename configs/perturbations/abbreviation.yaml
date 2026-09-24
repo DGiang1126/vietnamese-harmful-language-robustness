@@ -1,0 +1,16 @@
+version: "pilot-v1"
+status: "provisional"
+phenomenon: "abbreviation"
+
+# Candidate mappings explicitly present in docs/rules/abbreviation.md.
+# Includes token-level and approved multi-token span examples.
+mappings:
+  "không":
+    - "k"
+    - "ko"
+    - "kh"
+  "được":
+    - "đc"
+    - "dc"
+  "mọi người":
+    - "mn"
