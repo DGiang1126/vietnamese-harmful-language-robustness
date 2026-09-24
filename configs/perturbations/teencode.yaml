@@ -1,0 +1,14 @@
+version: "pilot-v1"
+status: "provisional"
+phenomenon: "teencode"
+
+# Candidate mappings explicitly present in docs/rules/teencode.md.
+# Expand only after team review; do not silently add variants.
+mappings:
+  "không":
+    - "khum"
+    - "hong"
+    - "hok"
+    - "hem"
+  "yêu":
+    - "iu"
