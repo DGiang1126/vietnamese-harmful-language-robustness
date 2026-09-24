@@ -117,6 +117,7 @@ def detect_mapping_candidates(
                         "phenomenon": rule.phenomenon,
                         "subtype": "",
                         "position_id": (
+                            f"{source_id}:"
                             f"{rule.phenomenon}:"
                             f"{match.start(1)}-{match.end(1)}:"
                             f"{match_index}"
