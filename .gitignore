@@ -37,3 +37,6 @@ temp/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+
+# Optional: generated PDF
+thesis/main.pdf
