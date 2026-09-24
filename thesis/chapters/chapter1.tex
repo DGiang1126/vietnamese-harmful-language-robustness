@@ -1,0 +1,78 @@
+\chapter{GIỚI THIỆU}
+
+\section{Bối cảnh nghiên cứu}
+Sự phát triển của các nền tảng mạng xã hội tạo ra lượng lớn nội dung văn bản tiếng Việt
+mang tính tự phát, ngắn gọn và giàu biến thể. Bên cạnh ngôn ngữ chuẩn, người dùng thường
+sử dụng teencode, viết tắt, kéo dài ký tự, bỏ dấu, lỗi bộ gõ, chèn ký tự và thay đổi khoảng trắng.
+Các dạng biểu đạt này có thể làm thay đổi bề mặt văn bản trong khi ý nghĩa độc hại cốt lõi
+vẫn được giữ nguyên.
+
+Các mô hình phát hiện ngôn ngữ độc hại hiện đại có thể đạt kết quả tốt trên dữ liệu kiểm thử
+cùng phân phối với dữ liệu huấn luyện. Tuy nhiên, một mô hình có hiệu năng cao trên tập kiểm thử
+chuẩn chưa đồng nghĩa với việc mô hình bền vững trước các biến thể ngôn ngữ ngoài thực tế.
+Do đó, việc đánh giá robustness dưới các biến đổi ngôn ngữ không chuẩn là cần thiết.
+
+\section{Phát biểu vấn đề}
+Đề tài đặt ra bài toán: khi cùng một nội dung được viết dưới các hình thức không chuẩn khác nhau,
+hiệu năng của mô hình phát hiện ngôn ngữ độc hại tiếng Việt thay đổi như thế nào?
+
+Nghiên cứu không chỉ đo kết quả phân loại trên tập dữ liệu gốc, mà còn xây dựng các cặp dữ liệu
+đối chiếu giữa câu tham chiếu và câu đã perturb để cô lập ảnh hưởng của từng hiện tượng.
+
+\section{Mục tiêu nghiên cứu}
+
+\subsection{Mục tiêu tổng quát}
+Đánh giá một cách có hệ thống độ bền vững của các mô hình phát hiện ngôn ngữ độc hại tiếng Việt
+trước các biến thể ngôn ngữ không chuẩn trên mạng xã hội, đồng thời khảo sát khả năng phục hồi
+hiệu năng bằng normalization và data augmentation.
+
+\subsection{Mục tiêu cụ thể}
+\begin{enumerate}[label=\arabic*.]
+    \item Fine-tune và xây dựng baseline cho PhoBERT, ViSoBERT và XLM-R trên ViHSD.
+    \item Xây dựng bộ perturbation có kiểm soát cho các hiện tượng ngôn ngữ không chuẩn.
+    \item Đánh giá mức suy giảm Macro-F1 theo từng hiện tượng và theo mức độ severity.
+    \item Đánh giá ảnh hưởng của normalization đối với dữ liệu gốc và dữ liệu perturb.
+    \item Đánh giá perturbation-aware augmentation nhằm cải thiện robustness.
+    \item Phân tích lỗi để làm rõ các trường hợp mô hình dễ thất bại.
+\end{enumerate}
+
+\section{Câu hỏi nghiên cứu}
+\begin{itemize}
+    \item \textbf{RQ1:} Ba mô hình PhoBERT, ViSoBERT và XLM-R đạt hiệu năng baseline như thế nào trên ViHSD?
+    \item \textbf{RQ2:} Hiện tượng ngôn ngữ không chuẩn nào gây suy giảm hiệu năng lớn nhất?
+    \item \textbf{RQ3:} Khi severity tăng, hiệu năng mô hình suy giảm theo xu hướng nào?
+    \item \textbf{RQ4:} Normalization có thể phục hồi bao nhiêu phần hiệu năng đã mất?
+    \item \textbf{RQ5:} Perturbation-aware augmentation có cải thiện robustness mà vẫn duy trì hiệu năng trên dữ liệu gốc hay không?
+\end{itemize}
+
+\section{Đối tượng và phạm vi nghiên cứu}
+Đối tượng nghiên cứu là các mô hình phân loại văn bản dựa trên pretrained language model
+cho bài toán phát hiện ngôn ngữ độc hại tiếng Việt.
+
+Phạm vi chính:
+\begin{itemize}
+    \item Ngôn ngữ: tiếng Việt.
+    \item Dữ liệu chính: ViHSD.
+    \item Nhãn: CLEAN, OFFENSIVE và HATE.
+    \item Mô hình: PhoBERT, ViSoBERT và XLM-R.
+    \item Biến thể không chuẩn: teencode/social spelling, viết tắt, lỗi bộ gõ/typo,
+    kéo dài ký tự, bỏ dấu, obfuscation và spacing manipulation.
+    \item Độ đo chính: Macro-F1.
+\end{itemize}
+
+\section{Đóng góp dự kiến}
+Các đóng góp dự kiến của khóa luận gồm:
+\begin{enumerate}[label=\arabic*.]
+    \item Một quy trình đánh giá robustness có kiểm soát cho phát hiện ngôn ngữ độc hại tiếng Việt.
+    \item Bộ dữ liệu perturbation dạng paired test theo hiện tượng và severity.
+    \item Phân tích so sánh ba PLM tiếng Việt/đa ngôn ngữ trong điều kiện ngôn ngữ không chuẩn.
+    \item Đánh giá định lượng tác động của normalization và augmentation lên robustness.
+\end{enumerate}
+
+\section{Cấu trúc khóa luận}
+Chương 1 trình bày bối cảnh, vấn đề, mục tiêu, câu hỏi nghiên cứu và phạm vi.
+Chương 2 trình bày cơ sở lý thuyết cần thiết.
+Chương 3 tổng hợp các nghiên cứu liên quan và xác định research gap.
+Chương 4 mô tả phương pháp, pipeline và thiết kế thực nghiệm.
+Chương 5 trình bày kết quả và phân tích.
+Chương 6 tổng kết, nêu hạn chế và hướng phát triển.

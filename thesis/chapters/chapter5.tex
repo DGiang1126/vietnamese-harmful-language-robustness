@@ -1,0 +1,86 @@
+\chapter{THỰC NGHIỆM VÀ ĐÁNH GIÁ}
+
+\section{Môi trường thực nghiệm}
+Bổ sung CPU, GPU, RAM, hệ điều hành, Python, PyTorch, Transformers,
+CUDA và phiên bản các thư viện.
+
+\section{Thống kê dữ liệu}
+\subsection{Phân bố ViHSD}
+Bổ sung bảng số lượng CLEAN/OFFENSIVE/HATE cho train/dev/test.
+
+\subsection{Tập paired test}
+Bổ sung số câu đủ điều kiện cho từng hiện tượng và từng severity.
+
+\section{Kết quả baseline}
+
+\begin{table}[H]
+\centering
+\caption{Kết quả baseline trên original test}
+\begin{tabular}{lcccc}
+\toprule
+Model & Accuracy & Macro Precision & Macro Recall & Macro-F1 \\
+\midrule
+PhoBERT & TBD & TBD & TBD & TBD \\
+ViSoBERT & TBD & TBD & TBD & TBD \\
+XLM-R & TBD & TBD & TBD & TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Ảnh hưởng của normalization trên original test}
+Phân tích C1 so với C2 để xác định normalization có cải thiện hay làm suy giảm
+hiệu năng trên dữ liệu vốn chưa được perturb.
+
+\section{Robustness theo hiện tượng}
+
+\begin{table}[H]
+\centering
+\caption{Khung kết quả robustness theo hiện tượng}
+\begin{tabular}{lccc}
+\toprule
+Phenomenon & Macro-F1 Reference & Macro-F1 Perturbed & $\Delta$F1 \\
+\midrule
+Teencode & TBD & TBD & TBD \\
+Abbreviation & TBD & TBD & TBD \\
+Keyboard/Input error & TBD & TBD & TBD \\
+Elongation & TBD & TBD & TBD \\
+Missing diacritics & TBD & TBD & TBD \\
+Obfuscation & TBD & TBD & TBD \\
+Spacing manipulation & TBD & TBD & TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Robustness theo severity}
+Trình bày kết quả Mild, Medium và Severe cho từng model trên cùng tập câu.
+
+\section{Khả năng phục hồi bằng normalization}
+So sánh:
+\[
+C3 \rightarrow C4
+\]
+và báo cáo mức phục hồi theo phenomenon, severity và model.
+
+\section{Kết quả perturbation-aware augmentation}
+Đánh giá đồng thời:
+\begin{itemize}
+    \item hiệu năng trên original test;
+    \item hiệu năng trên perturbed test;
+    \item mức robustness gain;
+    \item trade-off nếu original performance giảm.
+\end{itemize}
+
+\section{Phân tích lỗi}
+Nên chia ít nhất:
+\begin{itemize}
+    \item false positive;
+    \item false negative;
+    \item nhầm OFFENSIVE và HATE;
+    \item mẫu chứa nhiều hiện tượng không chuẩn;
+    \item mẫu có perturbation làm tokenizer phân mảnh mạnh.
+\end{itemize}
+
+\section{Thảo luận}
+Liên kết trực tiếp kết quả với RQ1--RQ5.
+Không chỉ nêu model nào cao hơn mà cần giải thích nguyên nhân khả dĩ,
+điều kiện mà kết luận đúng và các yếu tố gây nhiễu.

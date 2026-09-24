@@ -1,0 +1,210 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% =========================
+% GÓI CƠ BẢN
+% =========================
+\usepackage{fontspec}
+
+% Dùng Babel thay Polyglossia để tránh lỗi tương thích
+% giữa Polyglossia mới và LaTeX3/MiKTeX cũ.
+% Ngôn ngữ cuối cùng trong danh sách là ngôn ngữ chính.
+\usepackage[english,vietnamese]{babel}
+
+% Windows + XeLaTeX
+\setmainfont{Times New Roman}
+
+\usepackage[
+    top=2.5cm,
+    bottom=2.5cm,
+    left=3.5cm,
+    right=2.0cm
+]{geometry}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage[numbers,sort&compress]{natbib}
+
+% =========================
+% THÔNG TIN KHÓA LUẬN
+% =========================
+\newcommand{\thesistitlevn}{
+Đánh giá độ bền vững của các mô hình phát hiện ngôn ngữ độc hại tiếng Việt
+trước các biến thể ngôn ngữ không chuẩn trên mạng xã hội
+}
+
+\newcommand{\thesistitleen}{
+Robustness Evaluation of Vietnamese Harmful Language Detection Models
+under Non-standard Social Media Variations
+}
+
+\newcommand{\studentone}{Đỗ Đông Giang -- 22646851}
+\newcommand{\studenttwo}{Trần Minh Tín - 22697711}
+\newcommand{\advisor}{TS. Nguyễn Thanh Chuyên}
+\newcommand{\university}{TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP TP. HỒ CHÍ MINH}
+\newcommand{\faculty}{KHOA CÔNG NGHỆ THÔNG TIN}
+
+\begin{document}
+
+% =========================
+% BÌA TẠM
+% Sau này thay bằng đúng mẫu chính thức của Khoa
+% =========================
+
+\begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+
+    {\large\textbf{\university}\par}
+    \vspace{0.25cm}
+    {\large\textbf{\faculty}\par}
+
+    \vspace{0.8cm}
+
+    % Đặt logo trường tại figures/logo_iuh.png
+    % Nếu chưa có file logo thì project vẫn compile bình thường.
+    \IfFileExists{figures/logo_iuh.png}{
+        \includegraphics[width=3.2cm]{figures/logo_iuh.png}\par
+    }{
+        \vspace{3.2cm}
+    }
+
+    \vspace{0.8cm}
+
+    {\Large\textbf{KHÓA LUẬN TỐT NGHIỆP}\par}
+
+    \vspace{1.1cm}
+
+    \rule{0.9\textwidth}{0.5pt}\par
+    \vspace{0.45cm}
+
+    {\LARGE\bfseries\thesistitlevn\par}
+
+    \vspace{0.45cm}
+
+    {\large\itshape\thesistitleen\par}
+
+    \vspace{0.45cm}
+    \rule{0.9\textwidth}{0.5pt}\par
+
+    \vfill
+
+    \begin{tabular}{@{}p{4.5cm}p{8.2cm}@{}}
+        \textbf{Sinh viên thực hiện:} & \studentone \\
+                                      & \studenttwo \\[0.45cm]
+        \textbf{Giảng viên hướng dẫn:} & \advisor \\
+    \end{tabular}
+
+    \vfill
+
+    {\large TP. HỒ Chí Minh, năm 2026\par}
+\end{titlepage}
+
+
+% =========================
+% PHẦN ĐẦU
+% =========================
+\pagenumbering{roman}
+
+\chapter*{LỜI CAM ĐOAN}
+\addcontentsline{toc}{chapter}{LỜI CAM ĐOAN}
+Nội dung sẽ được hoàn thiện ở bản chính thức.
+
+\chapter*{LỜI CẢM ƠN}
+\addcontentsline{toc}{chapter}{LỜI CẢM ƠN}
+Nội dung sẽ được hoàn thiện ở bản chính thức.
+
+\chapter*{TÓM TẮT}
+\addcontentsline{toc}{chapter}{TÓM TẮT}
+Khóa luận nghiên cứu độ bền vững của các mô hình phát hiện ngôn ngữ độc hại tiếng Việt
+khi đầu vào chứa các biến thể ngôn ngữ không chuẩn thường xuất hiện trên mạng xã hội.
+Nghiên cứu dự kiến sử dụng bộ dữ liệu ViHSD, fine-tune ba mô hình ngôn ngữ tiền huấn luyện
+gồm PhoBERT, ViSoBERT và XLM-R làm các mô hình nền, sau đó đánh giá sự suy giảm hiệu năng
+trước nhiều dạng perturbation có kiểm soát. Bên cạnh đánh giá theo từng hiện tượng và mức độ
+nhiễu, khóa luận khảo sát khả năng phục hồi thông qua normalization và perturbation-aware
+data augmentation. Macro-F1 được sử dụng làm độ đo chính do đặc điểm phân bố lớp của bài toán.
+Kết quả định lượng sẽ được bổ sung sau khi hoàn tất toàn bộ thực nghiệm.
+
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+This thesis investigates the robustness of Vietnamese harmful language detection models
+under non-standard linguistic variations commonly found in social media text. The study
+is designed around ViHSD and three pretrained language models: PhoBERT, ViSoBERT, and XLM-R.
+The models are fine-tuned for harmful language classification and evaluated on controlled
+perturbations at different severity levels. The study further examines recovery through
+normalization and perturbation-aware data augmentation. Macro-F1 is used as the primary
+evaluation metric. Quantitative findings will be reported after the experimental phase is completed.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{DANH MỤC TỪ VIẾT TẮT}
+\addcontentsline{toc}{chapter}{DANH MỤC TỪ VIẾT TẮT}
+
+\begin{longtable}{p{3cm}p{10cm}}
+\toprule
+\textbf{Viết tắt} & \textbf{Nghĩa đầy đủ} \\
+\midrule
+NLP & Natural Language Processing -- Xử lý ngôn ngữ tự nhiên \\
+HSD & Harmful/Hate Speech Detection \\
+PLM & Pretrained Language Model \\
+F1 & F1-score \\
+RQ & Research Question \\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\pagenumbering{arabic}
+
+% =========================
+% CÁC CHƯƠNG
+% =========================
+\include{chapters/chapter1}
+\include{chapters/chapter2}
+\include{chapters/chapter3}
+\include{chapters/chapter4}
+\include{chapters/chapter5}
+\include{chapters/chapter6}
+
+% =========================
+% TÀI LIỆU THAM KHẢO
+% =========================
+\bibliographystyle{IEEEtranN}
+\bibliography{references}
+
+% =========================
+% PHỤ LỤC
+% =========================
+\appendix
+
+\chapter{Hướng dẫn cài đặt và tái lập thực nghiệm}
+Bổ sung môi trường Python, phiên bản thư viện, cấu hình chạy, lệnh huấn luyện và lệnh đánh giá.
+
+\chapter{Bảng kết quả thực nghiệm chi tiết}
+Đưa các bảng kết quả đầy đủ theo model, hiện tượng, severity, normalization và augmentation.
+
+\chapter{Một số đoạn mã quan trọng}
+Trình bày các đoạn mã cốt lõi: perturbation generator, normalization, evaluation pipeline và sampling.
+
+\chapter{Phân công nhiệm vụ và nhật ký tiến độ}
+Bổ sung bảng phân công hai thành viên và nhật ký làm việc theo tuần.
+
+\end{document}
