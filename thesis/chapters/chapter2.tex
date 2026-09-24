@@ -1,0 +1,80 @@
+\chapter{CƠ SỞ LÝ THUYẾT}
+
+\section{Xử lý ngôn ngữ tự nhiên và phân loại văn bản}
+Trình bày khái niệm NLP, bài toán text classification và cách biểu diễn bài toán phân loại
+ba lớp CLEAN/OFFENSIVE/HATE.
+
+\section{Phát hiện ngôn ngữ độc hại}
+\subsection{Khái niệm harmful language}
+Làm rõ các khái niệm liên quan như hate speech, offensive language và clean content,
+đồng thời đối chiếu với định nghĩa nhãn trong dataset ViHSD.
+
+\subsection{Đặc thù của ngôn ngữ mạng xã hội tiếng Việt}
+Trình bày hiện tượng phi chuẩn, tính linh hoạt chính tả, từ lóng, viết tắt và cơ chế né kiểm duyệt.
+
+\section{Pretrained Language Models}
+\subsection{Transformer}
+Trình bày self-attention, encoder và cơ chế contextual representation ở mức cần thiết cho đề tài.
+
+\subsection{PhoBERT}
+Trình bày nguồn gốc, đặc điểm tiền huấn luyện và lý do chọn làm baseline.
+
+\subsection{ViSoBERT}
+Trình bày đặc điểm mô hình hướng tới tiếng Việt trên mạng xã hội và lý do phù hợp với đề tài.
+
+\subsection{XLM-R}
+Trình bày kiến trúc đa ngôn ngữ và vai trò như một baseline mạnh để so sánh.
+
+\section{Fine-tuning cho bài toán phân loại}
+Mô tả đầu vào, tokenizer, classification head, cross-entropy loss, optimizer,
+learning rate, batch size và quá trình cập nhật tham số.
+
+\section{Ngôn ngữ không chuẩn và perturbation}
+\subsection{Teencode / social spelling}
+\subsection{Abbreviation}
+\subsection{Keyboard/Input error}
+\subsection{Elongation}
+\subsection{Missing diacritics}
+\subsection{Obfuscation}
+\subsection{Spacing manipulation}
+
+\section{Normalization}
+Trình bày normalization như phép biến đổi đưa biểu thức không chuẩn về dạng chuẩn hoặc gần chuẩn.
+Cần phân biệt normalization theo từng hiện tượng với việc chuẩn hóa toàn bộ câu một cách không kiểm soát.
+
+\section{Robustness trong NLP}
+Định nghĩa robustness trong bối cảnh khóa luận là khả năng duy trì hiệu năng dự đoán
+khi đầu vào chịu các biến đổi bề mặt nhưng ý nghĩa và nhãn mục tiêu được giữ ổn định.
+
+\section{Độ đo đánh giá}
+\subsection{Precision, Recall và F1-score}
+Với từng lớp $c$:
+\[
+P_c = \frac{TP_c}{TP_c + FP_c}, \qquad
+R_c = \frac{TP_c}{TP_c + FN_c}
+\]
+\[
+F1_c = \frac{2P_cR_c}{P_c + R_c}
+\]
+
+\subsection{Macro-F1}
+Với $C$ lớp:
+\[
+MacroF1 = \frac{1}{C}\sum_{c=1}^{C}F1_c
+\]
+
+Macro-F1 được chọn làm metric chính vì cho trọng số ngang nhau giữa các lớp.
+
+\subsection{Robustness Drop}
+Một cách biểu diễn mức suy giảm:
+\[
+\Delta F1 = MacroF1_{reference} - MacroF1_{perturbed}
+\]
+
+\subsection{Recovery sau normalization}
+Có thể báo cáo mức phục hồi tuyệt đối:
+\[
+Recovery = MacroF1_{normalized} - MacroF1_{perturbed}
+\]
+
+Tỷ lệ phục hồi tương đối sẽ được định nghĩa chính thức khi chốt cách báo cáo ở Chương 4.

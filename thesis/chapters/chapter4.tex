@@ -1,0 +1,99 @@
+\chapter{PHƯƠNG PHÁP NGHIÊN CỨU}
+
+\section{Tổng quan pipeline}
+Pipeline nghiên cứu gồm năm điều kiện đánh giá chính:
+\begin{enumerate}[label=\textbf{C\arabic*:}]
+    \item Original Test $\rightarrow$ Baseline Classifier.
+    \item Original Test $\rightarrow$ Normalize $\rightarrow$ Baseline Classifier.
+    \item Perturbed Test $\rightarrow$ Baseline Classifier.
+    \item Perturbed Test $\rightarrow$ Normalize $\rightarrow$ Baseline Classifier.
+    \item Original + Perturbed Train $\rightarrow$ Augmented Classifier
+    $\rightarrow$ đánh giá trên Original và Perturbed Test.
+\end{enumerate}
+
+\section{Dữ liệu ViHSD}
+Trình bày nguồn dữ liệu, số lượng mẫu train/dev/test, định nghĩa ba nhãn,
+phân bố lớp và các vấn đề chất lượng dữ liệu.
+Các số liệu chính thức sẽ lấy trực tiếp từ phiên bản dataset mà nhóm sử dụng.
+
+\section{Xây dựng baseline}
+\subsection{PhoBERT}
+\subsection{ViSoBERT}
+\subsection{XLM-R}
+
+Mỗi mô hình sử dụng cùng protocol đánh giá để đảm bảo so sánh công bằng.
+Cần lưu đầy đủ seed, learning rate, batch size, số epoch, optimizer,
+checkpoint selection và tokenizer.
+
+\section{Thiết kế paired evaluation}
+Mỗi câu được chọn làm reference cần có nhãn mục tiêu giữ nguyên.
+Perturbation chỉ tác động lên các span đủ điều kiện và cố gắng giữ nguyên nghĩa.
+
+\section{Các hiện tượng perturbation}
+\begin{enumerate}[label=\arabic*.]
+    \item Teencode / social spelling.
+    \item Abbreviation.
+    \item Keyboard/Input error.
+    \item Elongation.
+    \item Missing diacritics.
+    \item Obfuscation.
+    \item Spacing manipulation.
+\end{enumerate}
+
+\section{Thiết kế severity}
+Ba mức chính:
+\begin{itemize}
+    \item Mild: $a = 0.25$.
+    \item Medium: $a = 0.50$.
+    \item Severe: $a \geq 0.75$.
+\end{itemize}
+
+Tỷ lệ $a$ được tính trên số vị trí/span đủ điều kiện của từng câu.
+Đối với thí nghiệm severity, cần giữ cùng tập câu giữa các mức để so sánh paired.
+
+\section{Chiến lược sampling}
+Đối với phân tích theo hiện tượng, mỗi câu sinh một biến thể trong một lần chạy
+để tránh câu có nhiều khả năng biến đổi bị over-represented.
+Nếu một span có nhiều variant, có thể dùng random seed cố định hoặc lặp nhiều run
+rồi lấy trung bình và độ lệch chuẩn.
+
+\section{Normalization}
+Normalization được đánh giá riêng cho từng hiện tượng khi có thể.
+Mục tiêu là kiểm tra normalization có giúp phục hồi dự đoán của baseline hay không,
+không mặc định biến toàn bộ ViHSD thành ``standard'' trước khi thiết kế perturbation.
+
+\section{Perturbation-aware augmentation}
+Tập train tăng cường được tạo từ dữ liệu train gốc cộng thêm các mẫu perturb đủ điều kiện.
+Cần kiểm soát augmentation ratio để tránh thay đổi mạnh phân phối dữ liệu.
+
+\section{Thiết kế thực nghiệm}
+\subsection{Experiment 1 -- Baseline}
+So sánh ba mô hình trên original test.
+
+\subsection{Experiment 2 -- Ảnh hưởng của normalization trên dữ liệu gốc}
+So sánh C1 và C2.
+
+\subsection{Experiment 3 -- Robustness theo từng hiện tượng}
+So sánh reference và perturbed test cho từng hiện tượng.
+
+\subsection{Experiment 4 -- Robustness theo severity}
+So sánh Mild, Medium và Severe trên cùng tập câu.
+
+\subsection{Experiment 5 -- Normalization recovery}
+So sánh C3 và C4.
+
+\subsection{Experiment 6 -- Perturbation-aware augmentation}
+So sánh baseline classifier và augmented classifier trên cả original test và perturbed test.
+
+\section{Khả năng tái lập}
+Mỗi experiment cần lưu:
+\begin{itemize}
+    \item config;
+    \item seed;
+    \item dataset version;
+    \item generated sample IDs;
+    \item model checkpoint;
+    \item prediction file;
+    \item metric summary;
+    \item log huấn luyện.
+\end{itemize}
