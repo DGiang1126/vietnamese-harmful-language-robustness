@@ -6,6 +6,8 @@ Trong phạm vi đề tài, **Teencode / Social Spelling** được định ngh�
 
 Teencode trong đề tài tập trung vào **respelling / social spelling**, không dùng tiêu chí “khó đọc” hay “dễ đọc” làm tiêu chí phân loại chính vì tiêu chí này mang tính chủ quan.
 
+Về mặt operational, Teencode được hiểu là trường hợp variant **viết lại cấu trúc chính tả của canonical form**, thay vì chỉ lược bỏ / nén các ký tự có sẵn. Variant có thể thay thế hoặc đưa vào chuỗi ký tự khác để biểu diễn cách đọc, cách phát âm gần đúng hoặc một social convention đã được cộng đồng sử dụng.
+
 Ví dụ:
 
 - `không` → `khum`
@@ -28,10 +30,13 @@ Nếu biến thể chủ yếu được tạo bằng cách:
 
 - rút ngắn;
 - lược bỏ ký tự;
-- giữ một phần ký tự đại diện;
-- dùng một shorthand convention;
+- giữ lại một **orthographic skeleton** có thể nhận ra từ canonical form;
+- lấy initial / ký tự đại diện của multi-token span;
+- dùng shorthand convention nhưng cơ chế chính vẫn là **compression / deletion / initialization** từ canonical form;
 
 thì được xếp vào **Abbreviation**.
+
+Abbreviation không bao gồm trường hợp variant phải thay bằng các ký tự mới không thể giải thích chỉ bằng deletion/compression của canonical form.
 
 Ví dụ:
 
@@ -43,7 +48,7 @@ Ví dụ:
 
 ### 2.2. Teencode
 
-Nếu biến thể cần **respell** lại từ canonical form, thường phản ánh cách phát âm, social spelling hoặc convention mạng xã hội, thì được xếp vào **Teencode**.
+Nếu biến thể cần **respell** lại canonical form, tức cấu trúc chính tả bị viết lại thay vì chỉ bị rút gọn, thường phản ánh cách phát âm, social spelling hoặc social convention, thì được xếp vào **Teencode**.
 
 Ví dụ:
 
@@ -52,15 +57,37 @@ Ví dụ:
 - `không` → `hok`
 - `không` → `hem`
 - `yêu` → `iu`
+- `vợ` → `vk`
+- `với` → `vs`
 
 ### 2.3. Boundary Rule v1
 
+Ưu tiên xác định **transformation mechanism chính**, không chỉ nhìn độ dài output.
+
 ```text
-shortening / compression
+deletion / compression / initialization
+và variant vẫn kế thừa trực tiếp orthographic skeleton
+hoặc initial của canonical form
 → Abbreviation
 
-respelling / social spelling
+substitution / respelling / social coding
+làm cấu trúc chính tả bị viết lại,
+không thể giải thích chỉ bằng deletion/compression
 → Teencode
+```
+
+Ví dụ quyết định:
+
+- `làm → lm` → **Abbreviation**: lược bỏ `à`, vẫn giữ skeleton `l-m`.
+- `vợ → vk` → **Teencode**: `k` không đến từ orthographic skeleton của `vợ`; đây là social spelling.
+- `với → vs` → **Teencode**: `s` không phải ký tự còn lại sau deletion/compression của `với`; variant là social coding/respelling.
+- `không → hong` → **Teencode**: dù output ngắn hơn, cơ chế được benchmark freeze là social/phonetic respelling, không phải abbreviation.
+
+Nếu cơ chế không thể xác định chắc chỉ từ surface form:
+
+```text
+status = uncertain
+→ human review
 ```
 
 Mỗi mapping sau khi freeze chỉ được thuộc **một phenomenon duy nhất** để tránh double-counting.
@@ -351,8 +378,11 @@ Ví dụ:
 - `không → k`
 - `không → ko`
 - `được → đc`
+- `làm → lm`
 
-Thuộc **Abbreviation**.
+Thuộc **Abbreviation** vì cơ chế chính là deletion/compression từ canonical form.
+
+Ngược lại, việc output ngắn hơn **không tự động** làm nó trở thành Abbreviation. Ví dụ `vợ → vk` và `với → vs` vẫn thuộc Teencode theo boundary v1 vì cần social respelling/social coding.
 
 ### 11.2. Missing Diacritics
 
@@ -766,10 +796,26 @@ Không bắt buộc review toàn bộ candidate pool nếu mapping không đư�
 ## 21. Final Boundary Summary
 
 ```text
-Shortening / compression
+Deletion / compression / initialization
+that preserves a recognizable orthographic skeleton
+or canonical initials
 → Abbreviation
 
-Intentional respelling / social spelling
+Intentional social / phonetic respelling
+that rewrites the orthographic form rather than merely deleting it
+→ Teencode
+```
+
+Ví dụ:
+
+```text
+làm → lm
+→ Abbreviation
+
+vợ → vk
+→ Teencode
+
+với → vs
 → Teencode
 ```
 

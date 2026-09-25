@@ -8,10 +8,12 @@ Abbreviation trong đề tài tập trung vào các cơ chế:
 
 - shortening;
 - character deletion;
-- giữ lại một phần ký tự đại diện;
+- giữ lại một **orthographic skeleton** có thể nhận ra từ canonical form;
 - sử dụng chữ cái đại diện;
 - initial-based abbreviation đối với một số multi-token span;
-- shorthand convention thường gặp trong giao tiếp mạng xã hội.
+- shorthand convention chỉ khi cơ chế chính vẫn có thể giải thích bằng **compression / deletion / initialization** từ canonical form.
+
+Không dùng nhãn Abbreviation chỉ vì variant ngắn hơn canonical. Nếu variant phải thay bằng các ký tự mới và cấu trúc chính tả bị viết lại theo social/phonetic convention, mapping thuộc Teencode.
 
 Ví dụ:
 
@@ -42,10 +44,12 @@ Nếu variant chủ yếu được tạo bằng:
 
 - rút ngắn canonical form;
 - lược bỏ một phần ký tự;
-- giữ một số ký tự đại diện;
-- lấy chữ cái đại diện từ multi-token expression;
+- giữ một orthographic skeleton có thể nhận ra từ canonical form;
+- lấy chữ cái đại diện / initial từ multi-token expression;
 
 thì thuộc **Abbreviation**.
+
+Điều kiện quan trọng: cơ chế phải giải thích được chủ yếu bằng **deletion / compression / initialization**, không cần viết lại canonical bằng các ký tự mới theo social spelling.
 
 Ví dụ:
 
@@ -57,7 +61,7 @@ Ví dụ:
 
 ### 2.2. Teencode
 
-Nếu variant được tạo bằng **intentional respelling / social spelling**, tức viết lại canonical form theo cách phát âm hoặc convention mạng xã hội thay vì đơn thuần rút gọn, thì thuộc **Teencode**.
+Nếu variant được tạo bằng **intentional respelling / social spelling**, tức cấu trúc chính tả của canonical bị viết lại theo cách phát âm hoặc social convention thay vì chỉ deletion/compression, thì thuộc **Teencode**.
 
 Ví dụ:
 
@@ -66,15 +70,37 @@ Ví dụ:
 - `không` → `hok`
 - `không` → `hem`
 - `yêu` → `iu`
+- `vợ` → `vk`
+- `với` → `vs`
 
 ### 2.3. Boundary Rule v1
 
+Ưu tiên transformation mechanism chính:
+
 ```text
-shortening / compression
+deletion / compression / initialization
+và variant vẫn kế thừa trực tiếp orthographic skeleton
+hoặc initial của canonical form
 → Abbreviation
 
-intentional respelling / social spelling
+substitution / respelling / social coding
+làm cấu trúc chính tả bị viết lại,
+không thể giải thích chỉ bằng deletion/compression
 → Teencode
+```
+
+Ví dụ quyết định:
+
+- `làm → lm` → **Abbreviation**: lược bỏ `à`, vẫn giữ skeleton `l-m`.
+- `vợ → vk` → **Teencode**: `k` không được giữ lại từ canonical `vợ`.
+- `với → vs` → **Teencode**: `s` không phải phần còn lại của canonical sau deletion/compression.
+- `không → hong` → **Teencode** theo frozen taxonomy: đây là social/phonetic respelling dù output ngắn hơn.
+
+Nếu surface form chưa đủ để xác định cơ chế:
+
+```text
+status = uncertain
+→ human review
 ```
 
 Mỗi mapping sau khi freeze chỉ được thuộc **một phenomenon duy nhất**.
@@ -114,6 +140,7 @@ không → ko
 không → kh
 được → đc
 được → dc
+làm → lm
 ```
 
 ### 3.2. Multi-token span
@@ -404,9 +431,13 @@ Không tạo Abbreviation perturbation trong các trường hợp sau:
 ```text
 không → khum
 không → hong
+vợ → vk
+với → vs
 ```
 
 → **Teencode**
+
+Lưu ý: variant ngắn hơn canonical không đủ để kết luận là Abbreviation. Nếu variant cần social/phonetic respelling hoặc đưa vào ký tự không thể giải thích bằng deletion/compression của canonical, mapping thuộc Teencode.
 
 ### 12.2. Pure Missing Diacritics
 
@@ -885,10 +916,13 @@ actually used in official benchmark
 ## 23. Final Boundary Summary
 
 ```text
-Shortening / compression
+Deletion / compression / initialization
+that preserves a recognizable orthographic skeleton
+or canonical initials
 → Abbreviation
 
-Intentional respelling / social spelling
+Intentional social / phonetic respelling
+that rewrites the orthographic form rather than merely deleting it
 → Teencode
 
 Systematic diacritic removal
@@ -902,6 +936,17 @@ Inserted separators/symbols for masking
 
 Whitespace insertion/removal
 → Spacing Manipulation
+```
+
+Ví dụ:
+
+```text
+làm → lm
+→ Abbreviation
+
+vợ → vk
+với → vs
+→ Teencode
 ```
 
 Ví dụ với canonical `không`:
