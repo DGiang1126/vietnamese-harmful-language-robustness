@@ -4,16 +4,24 @@
 
 Trong phạm vi đề tài, **Abbreviation / Shortening** được định nghĩa là hình thức **rút ngắn (shortening / compression)** một từ hoặc cụm từ canonical bằng cách lược bỏ một phần biểu diễn hoặc sử dụng các ký tự đại diện theo quy ước viết tắt, trong khi **lexical meaning và ground-truth label vẫn được giữ nguyên**.
 
-Abbreviation trong đề tài tập trung vào các cơ chế:
+Abbreviation trong đề tài được hiểu rộng hơn theo hướng **Abbreviation / Orthographic Shortening**: variant được tạo chủ yếu bằng deletion/compression nhưng vẫn bảo toàn structural skeleton của canonical form.
 
-- shortening;
-- character deletion;
-- giữ lại một **orthographic skeleton** có thể nhận ra từ canonical form;
-- sử dụng chữ cái đại diện;
-- initial-based abbreviation đối với một số multi-token span;
-- shorthand convention chỉ khi cơ chế chính vẫn có thể giải thích bằng **compression / deletion / initialization** từ canonical form.
+Để kiểm tra boundary, đề tài dùng structural form:
 
-Không dùng nhãn Abbreviation chỉ vì variant ngắn hơn canonical. Nếu variant phải thay bằng các ký tự mới và cấu trúc chính tả bị viết lại theo social/phonetic convention, mapping thuộc Teencode.
+```text
+S(x) = lowercase
+     + remove Vietnamese diacritics
+     + remove whitespace for multi-token span
+```
+
+Một mapping là **Abbreviation Candidate** khi:
+
+1. `S(variant)` là subsequence theo đúng thứ tự của `S(canonical)`;
+2. `S(variant)` giữ **initial anchor** của `S(canonical)`;
+3. mapping không thuộc phenomenon deterministic khác;
+4. variant đến từ mapping có evidence và được human-review trước khi freeze.
+
+Việc chuẩn hóa này chỉ dùng để phân định taxonomy, không dùng để biến đổi dữ liệu đầu vào cho classifier.
 
 Ví dụ:
 
@@ -40,68 +48,80 @@ Hai phenomenon được phân biệt dựa trên **transformation mechanism từ
 
 ### 2.1. Abbreviation
 
-Nếu variant chủ yếu được tạo bằng:
+Nếu variant là một dạng shortening/compression vẫn giữ structural skeleton theo rule `subsequence + initial anchor`, thì thuộc **Abbreviation / Orthographic Shortening**.
 
-- rút ngắn canonical form;
-- lược bỏ một phần ký tự;
-- giữ một orthographic skeleton có thể nhận ra từ canonical form;
-- lấy chữ cái đại diện / initial từ multi-token expression;
+Ví dụ token-level:
 
-thì thuộc **Abbreviation**.
+- `không → k / ko / kh`
+- `được → đc / dc`
+- `làm → lm`
+- `nhiều → nhìu`
+- `cười → cừi`
+- `tiếp → típ`
+- `muốn → mún`
+- `điểm → đỉm`
+- `người → ngừi`
+- `hiểu → hỉu`
+- `buồn → bùn`
+- `tuổi → tủi`
 
-Điều kiện quan trọng: cơ chế phải giải thích được chủ yếu bằng **deletion / compression / initialization**, không cần viết lại canonical bằng các ký tự mới theo social spelling.
+Ví dụ multi-token:
 
-Ví dụ:
+- `mọi người → mn`
+- `người ta → ngta`
+- `người yêu → ny`
+- `anh em → ae`
 
-- `không` → `k`
-- `không` → `ko`
-- `không` → `kh`
-- `được` → `đc`
-- `mọi người` → `mn`
+Các mapping này giữ thứ tự skeleton sau structural normalization.
 
 ### 2.2. Teencode
 
-Nếu variant được tạo bằng **intentional respelling / social spelling**, tức cấu trúc chính tả của canonical bị viết lại theo cách phát âm hoặc social convention thay vì chỉ deletion/compression, thì thuộc **Teencode**.
+Nếu variant phá structural skeleton và có evidence là social spelling / social coding, mapping thuộc **Teencode**.
 
 Ví dụ:
 
-- `không` → `khum`
-- `không` → `hong`
-- `không` → `hok`
-- `không` → `hem`
-- `yêu` → `iu`
-- `vợ` → `vk`
-- `với` → `vs`
+- `không → hong`: mất initial anchor `k`;
+- `không → khum / hok / hem`: không thể giải thích bằng pure deletion/compression;
+- `yêu → iu`: không phải subsequence giữ initial;
+- `vợ → vk`: đưa vào `k` mới;
+- `với → vs`: đưa vào `s` mới.
+
+Nếu mapping structure-breaking nhưng có thể là typo/error hoặc chưa có evidence social usage, không tự động gán Teencode; đặt `uncertain / needs_review`.
 
 ### 2.3. Boundary Rule v1
 
-Ưu tiên transformation mechanism chính:
+Operational boundary dùng structural comparison:
 
 ```text
-deletion / compression / initialization
-và variant vẫn kế thừa trực tiếp orthographic skeleton
-hoặc initial của canonical form
-→ Abbreviation
+S(x) = lowercase
+     + remove Vietnamese diacritics
+     + remove whitespace for multi-token span
 
-substitution / respelling / social coding
-làm cấu trúc chính tả bị viết lại,
-không thể giải thích chỉ bằng deletion/compression
-→ Teencode
+S(V) is a subsequence of S(C)
+AND keeps the initial anchor
+→ Abbreviation / Orthographic Shortening Candidate
+
+Otherwise, if mapping has evidence of social spelling / social coding
+→ Teencode Candidate
+
+Otherwise
+→ uncertain / needs_review
 ```
 
 Ví dụ quyết định:
 
-- `làm → lm` → **Abbreviation**: lược bỏ `à`, vẫn giữ skeleton `l-m`.
-- `vợ → vk` → **Teencode**: `k` không được giữ lại từ canonical `vợ`.
-- `với → vs` → **Teencode**: `s` không phải phần còn lại của canonical sau deletion/compression.
-- `không → hong` → **Teencode** theo frozen taxonomy: đây là social/phonetic respelling dù output ngắn hơn.
-
-Nếu surface form chưa đủ để xác định cơ chế:
-
-```text
-status = uncertain
-→ human review
-```
+| Mapping | Structural comparison | Phenomenon |
+|---|---|---|
+| `làm → lm` | `lam → lm` | Abbreviation |
+| `nhiều → nhìu` | `nhieu → nhiu` | Abbreviation |
+| `cười → cừi` | `cuoi → cui` | Abbreviation |
+| `muốn → mún` | `muon → mun` | Abbreviation |
+| `người → ngừi` | `nguoi → ngui` | Abbreviation |
+| `người ta → ngta` | `nguoita → ngta` | Abbreviation |
+| `không → hong` | subsequence nhưng mất initial `k` | Teencode |
+| `yêu → iu` | không giữ structural skeleton | Teencode |
+| `vợ → vk` | có ký tự `k` mới | Teencode |
+| `với → vs` | có ký tự `s` mới | Teencode |
 
 Mỗi mapping sau khi freeze chỉ được thuộc **một phenomenon duy nhất**.
 
@@ -194,9 +214,9 @@ và sample không được tự động đưa vào official benchmark.
 
 Abbreviation v1 gồm hai nhóm transformation chính.
 
-### 5.1. Word Shortening
+### 5.1. Word / Orthographic Shortening
 
-Rút ngắn một canonical token.
+Rút ngắn một canonical token trong khi giữ structural skeleton theo rule `subsequence + initial anchor`.
 
 Ví dụ:
 
@@ -206,17 +226,32 @@ không → ko
 không → kh
 được → đc
 được → dc
+làm → lm
+nhiều → nhìu
+cười → cừi
+tiếp → típ
+muốn → mún
+điểm → đỉm
+người → ngừi
+hiểu → hỉu
+buồn → bùn
+tuổi → tủi
 ```
 
 ### 5.2. Multi-token Abbreviation
 
-Rút ngắn một multi-token span bằng các ký tự đại diện.
+Rút ngắn một multi-token span bằng deletion/compression nhưng vẫn giữ structural skeleton sau khi bỏ khoảng trắng.
 
 Ví dụ:
 
 ```text
 mọi người → mn
+người ta → ngta
+người yêu → ny
+anh em → ae
 ```
+
+Multi-token span vẫn được tính là **một transformation unit**.
 
 ### Important Rule
 
@@ -426,18 +461,21 @@ không → ko
 
 Không tạo Abbreviation perturbation trong các trường hợp sau:
 
-### 12.1. Respelling thay vì shortening
+### 12.1. Structure-breaking social spelling
 
 ```text
 không → khum
 không → hong
+không → hok
+không → hem
+yêu → iu
 vợ → vk
 với → vs
 ```
 
 → **Teencode**
 
-Lưu ý: variant ngắn hơn canonical không đủ để kết luận là Abbreviation. Nếu variant cần social/phonetic respelling hoặc đưa vào ký tự không thể giải thích bằng deletion/compression của canonical, mapping thuộc Teencode.
+Lưu ý: variant ngắn hơn canonical không đủ để kết luận là Abbreviation. `không → hong` là case đặc biệt quan trọng: `hong` có thể là subsequence của `khong`, nhưng mapping mất initial anchor `k`, nên không thuộc structure-preserving shortening.
 
 ### 12.2. Pure Missing Diacritics
 
@@ -916,14 +954,19 @@ actually used in official benchmark
 ## 23. Final Boundary Summary
 
 ```text
-Deletion / compression / initialization
-that preserves a recognizable orthographic skeleton
-or canonical initials
-→ Abbreviation
+Structure-preserving deletion / compression:
+S(V) is a subsequence of S(C)
+AND keeps the initial anchor
+→ Abbreviation / Orthographic Shortening
 
-Intentional social / phonetic respelling
-that rewrites the orthographic form rather than merely deleting it
+Structure-breaking social spelling / social coding:
+loses the initial anchor, introduces new alphabetic symbols,
+changes skeleton order, or otherwise cannot be explained
+by pure deletion/compression
 → Teencode
+
+Unclear / possible typo / unsupported social form
+→ uncertain / needs_review
 
 Systematic diacritic removal
 → Missing Diacritics
@@ -942,12 +985,21 @@ Ví dụ:
 
 ```text
 làm → lm
-→ Abbreviation
+nhiều → nhìu
+cười → cừi
+muốn → mún
+người → ngừi
+người ta → ngta
+→ Abbreviation / Orthographic Shortening
 
+không → hong
+yêu → iu
 vợ → vk
 với → vs
 → Teencode
 ```
+
+Lưu ý: structural normalization chỉ phục vụ taxonomy/boundary; official perturbation vẫn được sinh từ Canonical Reference và mapping đã review/freeze.
 
 Ví dụ với canonical `không`:
 
