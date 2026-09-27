@@ -650,12 +650,26 @@ severity = k / E
 Target chung:
 
 ```text
-Mild   ≈ 25%
+Low    ≈ 25%
 Medium ≈ 50%
-Severe = 75–100% / theo rule cụ thể đã freeze
+High   = 100%
 ```
 
-Nếu Operational Rule của phenomenon định nghĩa severity family riêng theo subtype thì phải tuân theo file rule đó.
+Nếu Operational Rule của phenomenon định nghĩa cách chọn eligible positions riêng theo subtype thì vẫn tuân theo rule đó, nhưng mức severity chung của benchmark được cố định là:
+
+```text
+Low    ≈ 25%
+Medium ≈ 50%
+High   = 100%
+```
+
+Luôn lưu:
+
+```text
+severity_actual = k / E
+```
+
+để phản ánh tỷ lệ perturb thực tế, vì với một số giá trị `E` không thể đạt chính xác 25% hoặc 50%.
 
 Official Severity subset chỉ dùng source có đủ eligible positions để tạo các mức severity có ý nghĩa.
 
