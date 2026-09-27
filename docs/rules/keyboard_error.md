@@ -784,7 +784,7 @@ input-method representation
 
 ```text
 không → kh0ng
-→ Obfuscation / SUB
+→ Obfuscation / OBF_SUB_LEET
 ```
 
 Trong khi:
@@ -794,16 +794,15 @@ không → khoong
 → KEY_IME
 ```
 
-Và:
+Alphabetic-only substitutions không còn được dùng như Obfuscation `SUB_ALPHA`.
+
+Ví dụ:
 
 ```text
 địt → djt
-→ Obfuscation / SUB_ALPHA
 ```
 
-nếu lexical mapping đã freeze.
-
----
+nếu có evidence là social coding và qua human review thì được chuyển sang Teencode; nếu chưa đủ căn cứ thì `needs_review`.
 
 ## 32. Boundary với Abbreviation
 
