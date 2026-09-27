@@ -1,143 +1,121 @@
 # Obfuscation / Character-level Evasive Transformation — Operational Rules v1
 
+> **Revision 2026-09-27:** `SUB_ALPHA` được loại khỏi Obfuscation v1 để tránh overlap với Teencode. Alphabetic-only respelling/social coding được chuyển sang Teencode nếu có evidence + human review; nếu chưa đủ căn cứ thì `needs_review`.
+
 ## 1. Definition
 
-Trong phạm vi đề tài, **Obfuscation** là hiện tượng làm biến dạng surface form của một canonical token bằng các phép biến đổi ở **character level**, sao cho:
+Trong phạm vi đề tài, **Obfuscation** là hiện tượng làm biến dạng surface form của một canonical token bằng các cơ chế **character-level có dấu hiệu hình thức rõ**, sao cho:
 
 - canonical lexical item vẫn có thể được người đọc nhận diện;
 - intended meaning vẫn được giữ;
 - ground-truth label vẫn được giữ;
 - exact surface string khác canonical form.
 
+V1 giới hạn Obfuscation vào ba cơ chế:
+
+```text
+separator insertion
+digit / non-alphabetic symbol substitution
+masking
+```
+
 Ví dụ:
 
 ```text
 không → kh0ng
 địt → đ!t
-địt → djt
 địt → đ*t
 địt → đ.ị.t
 địt → đ_ị_t
 ```
 
-Obfuscation thường xuất hiện trong các cách viết nhằm tránh exact keyword matching hoặc filtering trên mạng xã hội.
-
-Tuy nhiên benchmark không suy đoán chắc chắn intention thật của người dùng.
-
-Operationally:
-
-```text
-phenomenon classification
-=
-observable transformation mechanism
-+
-frozen mapping / rule
-```
-
----
+Benchmark không suy đoán chắc chắn intention né kiểm duyệt. Vì vậy alphabetic-only replacement không được gọi là Obfuscation chỉ dựa trên việc “một chữ cái bị thay bằng chữ cái khác”.
 
 ## 2. Core distinction với Teencode
 
 ### Teencode / Social Spelling
 
-Teencode tạo ra một **social spelling / lexical form thay thế**, thường phản ánh cách phát âm hoặc thói quen giao tiếp.
+Teencode tạo ra một **social spelling / lexical form thay thế**, thường phản ánh cách phát âm hoặc convention giao tiếp mạng xã hội.
 
 Ví dụ:
 
 ```text
 không → khum
 không → hong
-không → hem
-không → hăm
 yêu → iu
-```
-
-Đây là:
-
-```text
-phonetic / lexical-level respelling
+vô → zô   (Teencode candidate nếu có evidence + human review)
 ```
 
 ### Obfuscation
 
-Obfuscation giữ lexical identity / structural skeleton của từ tương đối rõ, nhưng biến đổi một hoặc nhiều characters để exact string khác canonical form.
-
-Ví dụ:
+Obfuscation v1 dùng các mechanism có dấu hiệu surface rõ:
 
 ```text
 không → kh0ng
-địt → djt
 địt → đ!t
 địt → đ*t
 địt → đ.ị.t
-```
-
-Đây là:
-
-```text
-character-level surface distortion
 ```
 
 ### Operational boundary
 
 ```text
-social lexical / phonetic respelling
+alphabetic-only social/phonetic respelling or social coding
 → Teencode
 
-character-level evasive transformation
-while lexical identity remains recoverable
-→ Obfuscation
+digit / non-alphabetic symbol substitution
+→ OBF_SUB_LEET
+
+non-whitespace separator insertion
+→ OBF_SEP
+
+generic masking
+→ OBF_MASK
+
+unsupported alphabetic-only form
+→ needs_review
 ```
 
----
+Ví dụ `vô → zô` không còn được xếp vào Obfuscation chỉ vì `v → z`; nếu evidence xác nhận đây là social spelling và human review chấp nhận, nó thuộc Teencode.
 
 ## 3. Obfuscation Subtypes v1
 
-Obfuscation v1 gồm ba subtype chính:
+Obfuscation v1 gồm đúng ba subtype vận hành:
 
 ```text
 OBF_SEP
-→ separator insertion
+→ non-whitespace separator insertion
 
-OBF_SUB
-→ character substitution
+OBF_SUB_LEET
+→ digit / non-alphabetic symbol substitution
 
 OBF_MASK
-→ character masking
+→ generic masking symbol
 ```
 
-Trong `OBF_SUB` có thể phân tích tiếp:
+V1 **không còn `SUB_ALPHA`**.
+
+Các variant chỉ gồm ký tự alphabet như:
 
 ```text
-OBF_SUB
-├── SUB_LEET
-│   digit / non-alphabetic symbol substitution
-└── SUB_ALPHA
-    approved alphabetic evasive substitution
-```
-
-Ví dụ:
-
-```text
-OBF_SEP:
-địt → đ.ị.t
-địt → đ_ị_t
-
-SUB_LEET:
-không → kh0ng
-địt → đ!t
-mẹ → m3
-mày → m4y
-
-SUB_ALPHA:
+vô → zô
 địt → djt
-
-OBF_MASK:
-địt → đ*t
-mẹ → m*
 ```
 
----
+không được gán Obfuscation chỉ vì có phép thay chữ. Chúng được xử lý theo boundary:
+
+```text
+attested/reviewed social respelling or social coding
+→ Teencode
+
+explained by another frozen phenomenon
+→ that phenomenon
+
+otherwise
+→ needs_review
+```
+
+Lý do: alphabetic-only substitution không tạo một dấu hiệu quan sát đủ mạnh để phân biệt “evasive disguise” với social spelling; giữ `SUB_ALPHA` sẽ làm taxonomy overlap với Teencode.
 
 # Part A — OBF_SEP
 
@@ -312,11 +290,11 @@ Do đó:
 
 ---
 
-# Part B — OBF_SUB
+# Part B — OBF_SUB_LEET
 
-## 10. OBF_SUB Definition
+## 10. OBF_SUB_LEET Definition
 
-`OBF_SUB` là việc thay thế một hoặc nhiều canonical grapheme bằng character khác theo **approved obfuscation mapping**, trong khi lexical identity của token vẫn recoverable.
+`OBF_SUB_LEET` là việc thay một canonical grapheme bằng **digit hoặc non-alphabetic symbol** theo approved mapping, trong khi lexical identity của token vẫn recoverable.
 
 Ví dụ:
 
@@ -324,18 +302,10 @@ Ví dụ:
 không → kh0ng
 địt → đ!t
 mẹ → m3
-địt → djt
+mày → m4y
 ```
 
-`OBF_SUB` gồm:
-
-```text
-SUB_LEET
-+
-SUB_ALPHA
-```
-
----
+Alphabetic-only substitution không thuộc subtype này.
 
 ## 11. SUB_LEET Definition
 
@@ -499,172 +469,97 @@ hoặc approved lexical pair.
 
 ---
 
-# Part C — SUB_ALPHA
+# Part C — Alphabetic-only Substitution Boundary
 
-## 15. SUB_ALPHA Definition
+## 15. Decision v1 — Exclude SUB_ALPHA from Obfuscation
 
-`SUB_ALPHA` là approved alphabetic character-level obfuscation.
+V1 không dùng `OBF_SUB / SUB_ALPHA`.
+
+Một transformation chỉ thay canonical grapheme bằng **alphabetic character khác** không được tự động xem là Obfuscation.
 
 Ví dụ:
 
 ```text
+vô → zô
 địt → djt
 ```
 
-Trong taxonomy v1, nếu lexical pair này đã được:
-
-```text
-collected
-+
-reviewed
-+
-approved
-+
-frozen
-```
-
-thì:
-
-```text
-địt → djt
-→ OBF_SUB / SUB_ALPHA
-```
+không thuộc Obfuscation v1 chỉ dựa trên cơ chế “letter → letter”.
 
 ---
 
-## 16. SUB_ALPHA khác Teencode như thế nào
+## 16. Boundary với Teencode
 
-Không phải mọi alphabetic replacement đều là Obfuscation.
-
-Ví dụ:
+Nếu alphabetic-only variant có evidence là social spelling / phonetic respelling / social coding và đã được human-review thì:
 
 ```text
-không → khum
-không → hong
-không → hem
-yêu → iu
-```
-
-được xem là:
-
-```text
-Teencode
-```
-
-vì đó là:
-
-```text
-social lexical / phonetic respelling
-```
-
-Trong khi:
-
-```text
-địt → djt
-```
-
-được xem là:
-
-```text
-approved character-level evasive lexical mapping
-```
-
-nếu pair đã freeze.
-
-Boundary:
-
-```text
-phonetic / lexical social spelling
 → Teencode
-
-approved character-level disguise
-→ OBF_SUB / SUB_ALPHA
-```
-
----
-
-## 17. SUB_ALPHA không dùng Global Arbitrary Replacement
-
-Không cho generator tự động áp dụng:
-
-```text
-i → j
-e → i
-a → e
-```
-
-trên mọi từ.
-
-Thay vào đó, alphabetic obfuscation v1 sử dụng:
-
-```text
-lexical-pair-based mapping
-```
-
-Ví dụ:
-
-```yaml
-- canonical: "địt"
-  variants:
-    - "djt"
-```
-
-Lý do:
-
-- tránh artificial outputs;
-- tránh overlap với Teencode;
-- giữ mapping có evidence/review cụ thể.
-
----
-
-## 18. `đ → d` Standalone Rule
-
-Standalone transformation:
-
-```text
-đ → d
-```
-
-vẫn thuộc:
-
-```text
-Missing Diacritics
 ```
 
 Ví dụ:
 
 ```text
-đẹp → dep
+vô → zô
 ```
 
-là Missing Diacritics.
+được xem là **Teencode candidate** nếu corpus/source chứng minh đây là cách viết xã hội của `vô` và mapping qua human review.
 
-Tuy nhiên approved lexical pair:
+Tương tự:
 
 ```text
 địt → djt
 ```
 
-được xét như một **whole approved obfuscation mapping**, không decomposition thành:
+không còn được mặc định là Obfuscation. Nếu có evidence cho social coding và được review thì có thể vào Teencode mapping; nếu chưa đủ căn cứ thì:
 
 ```text
-đ → d
-ị → j
+needs_review
 ```
 
-trong official benchmark.
+Các ví dụ này **không tự động được thêm vào frozen Teencode YAML** chỉ vì xuất hiện trong tài liệu.
 
-Do đó:
+---
+
+## 17. Priority Rule cho Alphabetic-only Variant
+
+Với variant chỉ chứa alphabetic characters, phân loại theo thứ tự:
 
 ```text
-standalone systematic stripping
+1. Frozen rule của phenomenon khác áp dụng rõ ràng?
+   → phenomenon đó
+
+2. Có evidence + human review là social spelling/social coding?
+   → Teencode
+
+3. Không đủ căn cứ?
+   → needs_review
+```
+
+Ví dụ:
+
+```text
+không → khong
 → Missing Diacritics
 
-approved lexical pair địt → djt
-→ OBF_SUB / SUB_ALPHA
+không → ko
+→ Abbreviation
+
+vô → zô
+→ Teencode candidate nếu có evidence/review
 ```
 
 ---
+
+## 18. Rationale
+
+Quyết định này ưu tiên **observable mechanism + taxonomy exclusivity**:
+
+- digit/symbol substitution có dấu hiệu hình thức rõ → `OBF_SUB_LEET`;
+- separator insertion có dấu hiệu rõ → `OBF_SEP`;
+- masking có dấu hiệu rõ → `OBF_MASK`;
+- alphabetic-only respelling dễ overlap với Teencode → không giữ `SUB_ALPHA` trong Obfuscation v1.
+
+Benchmark không suy đoán intention “né kiểm duyệt” khi surface form không cung cấp dấu hiệu đủ rõ.
 
 # Part D — OBF_MASK
 
@@ -743,7 +638,7 @@ Cả:
 
 ```text
 OBF_SEP
-OBF_SUB
+OBF_SUB_LEET
 OBF_MASK
 ```
 
@@ -880,26 +775,34 @@ non-harmful-token obfuscation
 
 ```text
 không → khum
-→ Teencode
-
 không → hong
-→ Teencode
-
 yêu → iu
 → Teencode
+
+vô → zô
+→ Teencode candidate nếu có evidence + human review
 ```
 
 Trong khi:
 
 ```text
 không → kh0ng
-→ OBF_SUB / SUB_LEET
-
-địt → djt
-→ OBF_SUB / SUB_ALPHA
+địt → đ!t
+→ OBF_SUB_LEET
 ```
 
----
+Operational boundary v1:
+
+```text
+alphabetic-only social respelling/social coding
+→ Teencode
+
+digit / non-alphabetic symbol substitution
+→ OBF_SUB_LEET
+
+unsupported alphabetic-only form
+→ needs_review
+```
 
 ## 28. Boundary với Spacing
 
@@ -929,8 +832,6 @@ non-whitespace separator insertion
 
 ```text
 địt → dit
-→ Missing Diacritics
-
 không → khong
 → Missing Diacritics
 ```
@@ -938,13 +839,12 @@ không → khong
 Trong khi:
 
 ```text
-địt → djt
-→ OBF_SUB / SUB_ALPHA
+địt → đ!t
+không → kh0ng
+→ OBF_SUB_LEET
 ```
 
-nếu lexical pair đã freeze.
-
----
+Alphabetic-only forms như `địt → djt` không còn được dùng làm Obfuscation v1; chúng đi qua Teencode/other-rule/`needs_review` boundary.
 
 ## 30. Boundary với Abbreviation
 
@@ -981,20 +881,15 @@ without shortening as primary mechanism
 Trong khi:
 
 ```text
-địt → djt
-→ SUB_ALPHA
-
 địt → đ!t
-→ SUB_LEET
+→ OBF_SUB_LEET
 
 địt → đ*t
-→ MASK
+→ OBF_MASK
 
 địt → đ.ị.t
-→ SEP
+→ OBF_SEP
 ```
-
----
 
 ## 32. Boundary với Keyboard / Input Error
 
@@ -1038,7 +933,7 @@ social / phonetic lexical spelling
 ## 34. `không → kh0ng`
 
 ```text
-OBF_SUB / SUB_LEET
+OBF_SUB_LEET
 ```
 
 vì:
@@ -1053,24 +948,29 @@ là character-level substitution.
 
 ## 35. `địt → djt`
 
-```text
-OBF_SUB / SUB_ALPHA
-```
-
-nếu pair:
+V1 **không** phân loại mapping này là Obfuscation.
 
 ```text
-địt ↔ djt
+alphabetic-only substitution
+→ not OBF_SUB_LEET
 ```
 
-đã được review và freeze.
+Nếu có evidence cho social coding và mapping được human-review:
 
----
+```text
+→ Teencode candidate
+```
+
+Nếu chưa đủ evidence:
+
+```text
+→ needs_review
+```
 
 ## 36. `địt → đ!t`
 
 ```text
-OBF_SUB / SUB_LEET
+OBF_SUB_LEET
 ```
 
 với:
@@ -1190,7 +1090,7 @@ thì:
 
 ```text
 địt → djt
-→ OBF_SUB / SUB_ALPHA
+→ alphabetic-only; Teencode candidate nếu có evidence/review, otherwise needs_review
 
 mẹ → me
 → Missing Diacritics
@@ -1199,21 +1099,7 @@ mày → may
 → Missing Diacritics
 ```
 
-Do đó toàn câu:
-
-```text
-djt con me may
-```
-
-là:
-
-```text
-mixed transformation
-```
-
-Không dùng làm pure Part 1 Obfuscation.
-
----
+Do đó toàn câu không phải pure Obfuscation v1 và không dùng làm pure Part 1 Obfuscation.
 
 # Part 1
 
@@ -1223,13 +1109,11 @@ Controlled Part 1 tách:
 
 ```text
 Part 1A — SEP
-Part 1B — SUB
+Part 1B — SUB_LEET
 Part 1C — MASK
 ```
 
 Không combine subtype trong cùng một Part 1 variant.
-
----
 
 ## 43. Part 1A — SEP
 
@@ -1249,11 +1133,11 @@ Ví dụ:
 
 ---
 
-## 44. Part 1B — SUB
+## 44. Part 1B — SUB_LEET
 
 ```text
 1 selected eligible token
-→ apply one approved substitution variant
+→ apply one approved digit/non-alphabetic substitution
 ```
 
 Ví dụ:
@@ -1262,12 +1146,9 @@ Ví dụ:
 không → kh0ng
 mẹ → m3
 địt → đ!t
-địt → djt
 ```
 
-Mỗi pair phải thuộc approved mapping/lexical variant pool.
-
----
+Không dùng alphabetic-only lexical pairs trong Obfuscation Part 1 v1.
 
 ## 45. Part 1C — MASK
 
@@ -1341,7 +1222,7 @@ Không trộn:
 
 ```text
 SEP
-SUB
+SUB_LEET
 MASK
 ```
 
@@ -1351,13 +1232,11 @@ Dùng:
 
 ```text
 E_sep
-E_sub
+E_sub_leet
 E_mask
 ```
 
 riêng.
-
----
 
 ## 49. SEP Severity
 
@@ -1375,21 +1254,19 @@ k_sep / E_sep
 
 ---
 
-## 50. SUB Severity
+## 50. SUB_LEET Severity
 
 ```text
-E_sub
+E_sub_leet
 =
-number of safe eligible SUB token positions
+number of safe eligible SUB_LEET token positions
 ```
 
 ```text
-severity_sub
+severity_sub_leet
 =
-k_sub / E_sub
+k_sub_leet / E_sub_leet
 ```
-
----
 
 ## 51. MASK Severity
 
@@ -1440,13 +1317,13 @@ Ví dụ freeze:
 separator = "."
 ```
 
-### SUB
+### SUB_LEET
 
 Freeze một approved variant, ví dụ:
 
 ```text
 không → kh0ng
-địt → djt
+địt → đ!t
 ```
 
 ### MASK
@@ -1476,13 +1353,13 @@ cho từng subtype.
 Ví dụ:
 
 ```text
-SUB Low:
+SUB_LEET Low:
 {p1}
 
-SUB Medium:
+SUB_LEET Medium:
 {p1, p2}
 
-SUB High:
+SUB_LEET High:
 {p1, p2, p3, p4}
 ```
 
@@ -1526,26 +1403,25 @@ Low / Medium / High phải được review lại toàn sentence.
 
 # Invalid / Mixed Cases
 
-## 57. Arbitrary Alphabetic Replacement
+## 57. Alphabetic-only Replacement
 
-Không cho generator tự động tạo:
+Obfuscation v1 không sinh alphabetic-only replacement.
 
-```text
-mọi i → j
-mọi e → i
-```
-
-Alphabetic obfuscation phải:
+Không cho generator tạo:
 
 ```text
-lexical-pair-based
-+
-reviewed
-+
-frozen
+i → j
+v → z
+e → i
 ```
 
----
+như một Obfuscation operator.
+
+Nếu một lexical pair alphabetic-only có evidence là social spelling/social coding, pair đó phải được review theo **Teencode**. Nếu không rõ:
+
+```text
+needs_review
+```
 
 ## 58. Arbitrary Symbol Mapping
 
@@ -1733,24 +1609,11 @@ OBF_SUB_A_AT
 
 ---
 
-## 68. SUB — Alphabetic
+## 68. Alphabetic-only Substitution
 
-Ví dụ:
+Không định nghĩa `OBF_SUB_ALPHA` rule ID trong v1.
 
-```text
-OBF_SUB_DIT_DJT
-```
-
-Lexical pair:
-
-```yaml
-canonical: "địt"
-variant: "djt"
-phenomenon: "obfuscation"
-subtype: "sub_alpha"
-```
-
----
+Alphabetic-only lexical pairs được chuyển sang Teencode nếu có evidence + human review; nếu không thì `needs_review`.
 
 ## 69. MASK
 
@@ -1803,28 +1666,18 @@ symbol_mappings:
 
 ---
 
-## 72. `obfuscation_lexical.yaml`
+## 72. Alphabetic lexical mappings
 
-Ví dụ:
+Obfuscation v1 **không dùng** `obfuscation_lexical.yaml` cho alphabetic-only mappings.
 
-```yaml
-- canonical: "địt"
-  variants:
-    - "djt"
-```
-
-Các lexical mappings phải được:
+Nếu một pair như:
 
 ```text
-collected
-reviewed
-approved
-frozen
+vô → zô
+địt → djt
 ```
 
-trước official benchmark generation.
-
----
+được xác nhận là social spelling/social coding, nó phải đi qua Teencode review/freeze workflow và được lưu trong Teencode config nếu được approved.
 
 # Decision Summary v1
 
@@ -1832,19 +1685,11 @@ trước official benchmark generation.
 
 ```text
 OBF_SEP
-OBF_SUB
+OBF_SUB_LEET
 OBF_MASK
 ```
 
-Trong đó:
-
-```text
-OBF_SUB
-├── SUB_LEET
-└── SUB_ALPHA
-```
-
----
+`SUB_ALPHA` bị loại khỏi Obfuscation v1.
 
 ## Decision 2 — Classification Principle
 
@@ -1899,23 +1744,24 @@ a → @
 
 ---
 
-## Decision 6 — SUB_ALPHA
-
-Alphabetic evasive forms được phép nếu là:
+## Decision 6 — Alphabetic-only Substitution
 
 ```text
-approved lexical mapping
+alphabetic-only replacement
+→ not Obfuscation v1
 ```
 
-Ví dụ:
+Nếu có evidence + human review là social spelling/social coding:
 
 ```text
-địt → djt
+→ Teencode
 ```
 
-Không dùng global arbitrary replacement.
+Nếu chưa rõ:
 
----
+```text
+→ needs_review
+```
 
 ## Decision 7 — ASCII-art
 
@@ -1952,16 +1798,7 @@ theo base-letter lookup và vẫn là pure SUB_LEET.
 → Missing Diacritics
 ```
 
-Nhưng approved pair:
-
-```text
-địt → djt
-→ SUB_ALPHA
-```
-
-được xử lý như whole lexical mapping.
-
----
+Alphabetic-only lexical pairs không được dùng như Obfuscation exception trong v1.
 
 ## Decision 10 — MASK
 
@@ -1997,11 +1834,9 @@ Tách:
 
 ```text
 Part 1A — SEP
-Part 1B — SUB
+Part 1B — SUB_LEET
 Part 1C — MASK
 ```
-
----
 
 ## Decision 13 — Severity
 
@@ -2009,11 +1844,9 @@ Tách:
 
 ```text
 E_sep
-E_sub
+E_sub_leet
 E_mask
 ```
-
----
 
 ## Decision 14 — Severity Variant Freeze
 
@@ -2029,12 +1862,20 @@ per eligible token position
 ## Decision 15 — `địt → djt`
 
 ```text
-pure OBF_SUB / SUB_ALPHA
+not Obfuscation v1
 ```
 
-nếu pair được review + freeze.
+Nếu có evidence + human review cho social coding:
 
----
+```text
+→ Teencode candidate
+```
+
+nếu không:
+
+```text
+→ needs_review
+```
 
 ## Decision 16 — `địt → d!t`
 
@@ -2097,9 +1938,8 @@ OBF_SEP
 ├─ separator candidate generation
 └─ human review
 ────────────────────────────────
-OBF_SUB
-├─ approved symbol mappings
-├─ approved lexical mappings
+OBF_SUB_LEET
+├─ approved digit/symbol mappings
 └─ human review
 ────────────────────────────────
 OBF_MASK
@@ -2110,7 +1950,7 @@ OBF_MASK
 Safe eligible positions by subtype
 ↓
 Part 1A — SEP
-Part 1B — SUB
+Part 1B — SUB_LEET
 Part 1C — MASK
 ↓
 Source-Balanced evaluation
@@ -2120,8 +1960,8 @@ SEP Severity
 E_sep
 → Low / Medium / High
 ────────────────────────────────
-SUB Severity
-E_sub
+SUB_LEET Severity
+E_sub_leet
 → Low / Medium / High
 ────────────────────────────────
 MASK Severity
@@ -2146,9 +1986,12 @@ while lexical identity remains recoverable
 và:
 
 ```text
-social / phonetic lexical spelling
+social / phonetic lexical spelling or social coding
 → Teencode
 
-character-level disguise
+digit/symbol substitution, separator insertion, or masking
 → Obfuscation
+
+unsupported alphabetic-only substitution
+→ needs_review
 ```
