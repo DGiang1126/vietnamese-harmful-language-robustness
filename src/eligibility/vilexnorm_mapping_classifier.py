@@ -15,6 +15,8 @@ TEENCODE_SEED = {
     ("không", "hok"),
     ("không", "hem"),
     ("yêu", "iu"),
+    ("vợ", "vk"),
+    ("với", "vs"),
 }
 
 ABBREVIATION_SEED = {
@@ -114,10 +116,24 @@ def _last_alpha(text: str) -> str | None:
 def _shared_edge_punctuation_removed(canonical: str, variant: str) -> tuple[str, str]:
     """
     ViLexNorm often contains pairs such as 'được,' -> 'đc,'.
-    Attached punctuation is not part of the transformation mechanism,
-    so compare the lexical cores.
+    Remove only matching punctuation at the same outer edge of both strings.
+    Unmatched punctuation may be part of the transformation mechanism.
     """
-    return strip_outer_punctuation(canonical), strip_outer_punctuation(variant)
+    canonical = str(canonical).strip()
+    variant = str(variant).strip()
+    while (
+        canonical and variant
+        and canonical[0] == variant[0]
+        and unicodedata.category(canonical[0]).startswith("P")
+    ):
+        canonical, variant = canonical[1:], variant[1:]
+    while (
+        canonical and variant
+        and canonical[-1] == variant[-1]
+        and unicodedata.category(canonical[-1]).startswith("P")
+    ):
+        canonical, variant = canonical[:-1], variant[:-1]
+    return canonical, variant
 
 
 def _exact_missing_diacritics(canonical: str, variant: str) -> bool:
@@ -339,53 +355,34 @@ def _exact_key_ime(canonical: str, variant: str) -> bool:
     return _casefold(vietnamese_to_telex_raw(canonical)) == _casefold(variant)
 
 
+def normalize_for_structure(text: str) -> str:
+    """Structural comparison only; never modify the source/model input."""
+    normalized = unicodedata.normalize("NFC", str(text)).lower()
+    return re.sub(r"\s+", "", remove_vietnamese_diacritics(normalized))
+
+
+def has_same_initial_anchor(canonical: str, variant: str) -> bool:
+    """Compare the first alphabetic characters of structural forms."""
+    c_initial = next((ch for ch in canonical if ch.isalpha()), None)
+    v_initial = next((ch for ch in variant if ch.isalpha()), None)
+    return c_initial is not None and c_initial == v_initial
+
+
 def _abbreviation_candidate(canonical: str, variant: str) -> bool:
-    """
-    High-precision abbreviation heuristic.
-
-    It only auto-proposes Abbreviation when the variant is clearly shorter
-    and its letters can be read as a compressed subsequence of the canonical
-    representation. Ambiguous social spellings are left for review.
-    """
-    if not _letters_only(canonical) or not _letters_only(variant):
-        return False
-
-    c = _compact(remove_vietnamese_diacritics(canonical))
-    v = _compact(remove_vietnamese_diacritics(variant))
-
-    if not c or not v or len(v) >= len(c):
-        return False
-
-    ratio = len(v) / len(c)
-
-    # Conservative boundary: mappings such as không -> hong (4/5) should
-    # not be auto-labelled abbreviation just because they are subsequences.
-    if ratio > 0.65:
-        return False
-
-    return _is_subsequence(v, c)
+    """Strict shortening + ordered subsequence + preserved initial anchor."""
+    c = normalize_for_structure(canonical)
+    v = normalize_for_structure(variant)
+    return (
+        bool(v)
+        and len(v) < len(c)
+        and _is_subsequence(v, c)
+        and has_same_initial_anchor(c, v)
+    )
 
 
 def _teencode_candidate(canonical: str, variant: str) -> bool:
-    """
-    Broad candidate proposal, not a final label.
-
-    Only one-token alphabetic mappings with similar lengths reach this branch.
-    They must still be human reviewed before entering teencode.yaml.
-    """
-    if len(canonical.split()) != 1 or len(variant.split()) != 1:
-        return False
-    if not canonical.isalpha() or not variant.isalpha():
-        return False
-
-    c = _compact(remove_vietnamese_diacritics(canonical))
-    v = _compact(remove_vietnamese_diacritics(variant))
-
-    if not c or not v:
-        return False
-
-    ratio = len(v) / len(c)
-    return 0.55 <= ratio <= 1.50
+    """Structure-breaking alone is insufficient: require frozen evidence."""
+    return (_casefold(canonical), _casefold(variant)) in TEENCODE_SEED
 
 
 def classify_mapping(canonical: str, variant: str) -> Classification:
@@ -398,13 +395,6 @@ def classify_mapping(canonical: str, variant: str) -> Classification:
 
     if c_key == v_key:
         return Classification("Ignore", "NO_CHANGE_AFTER_NORMALIZATION", "high")
-
-    # Explicit Operational Rules v1 examples take precedence.
-    if (c_key, v_key) in TEENCODE_SEED:
-        return Classification("Teencode Candidate", "FROZEN_RULE_V1_TEENCODE_EXAMPLE", "high")
-
-    if (c_key, v_key) in ABBREVIATION_SEED:
-        return Classification("Abbreviation Candidate", "FROZEN_RULE_V1_ABBREVIATION_EXAMPLE", "high")
 
     # Deterministic/high-precision mechanisms.
     if _exact_spacing_only(canonical, variant):
@@ -429,7 +419,7 @@ def classify_mapping(canonical: str, variant: str) -> Classification:
         return Classification("Obfuscation", "OBF_MASK_SINGLE_POSITION", "high")
 
     if _is_obfuscation_sub(canonical, variant):
-        return Classification("Obfuscation", "OBF_SUB_SINGLE_SYMBOL_OR_DIGIT", "medium")
+        return Classification("Obfuscation", "OBF_SUB_SINGLE_SYMBOL_OR_DIGIT", "high")
 
     # Detect repeated-tail cases that are not pure v1 transformations.
     repeat = _final_repeat_info(variant)
@@ -455,17 +445,18 @@ def classify_mapping(canonical: str, variant: str) -> Classification:
         return Classification(
             "Needs Review",
             f"REPEAT_LENGTH_OUTSIDE_V1_RUN_{run_len}",
-            "medium",
+            "low",
         )
 
-    # Conservative abbreviation proposal.
-    if _abbreviation_candidate(canonical, variant):
-        return Classification("Abbreviation Candidate", "SHORTENING_SUBSEQUENCE_HEURISTIC", "medium")
+    # Frozen evidence and structural candidates follow deterministic mechanisms.
+    if (c_key, v_key) in ABBREVIATION_SEED:
+        return Classification("Abbreviation Candidate", "FROZEN_RULE_V1_ABBREVIATION_EXAMPLE", "high")
 
-    # Remaining same-token social respellings are Teencode candidates only,
-    # never automatically approved.
+    if _abbreviation_candidate(canonical, variant):
+        return Classification("Abbreviation Candidate", "STRUCTURAL_SUBSEQUENCE_WITH_INITIAL_ANCHOR", "medium")
+
     if _teencode_candidate(canonical, variant):
-        return Classification("Teencode Candidate", "SINGLE_TOKEN_SOCIAL_RESPELLING_CANDIDATE", "low")
+        return Classification("Teencode Candidate", "FROZEN_RULE_V1_TEENCODE_EXAMPLE", "high")
 
     return Classification("Needs Review", "NO_HIGH_PRECISION_RULE_MATCH", "low")
 

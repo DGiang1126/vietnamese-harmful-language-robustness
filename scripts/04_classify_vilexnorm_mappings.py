@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+# Allow direct execution via python scripts/04_classify_vilexnorm_mappings.py.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.eligibility.vilexnorm_mapping_classifier import classify_dataframe
 
