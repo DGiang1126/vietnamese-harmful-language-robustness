@@ -1,5 +1,7 @@
 # Teencode / Social Spelling — Operational Rules v1
 
+> **Revision 2026-09-27:** alphabetic-only social respelling/social coding được ưu tiên về Teencode thay vì Obfuscation `SUB_ALPHA`. Ví dụ `vô → zô` là Teencode candidate nếu có evidence + human review; chưa tự động thêm vào frozen mapping.
+
 ## 1. Definition
 
 Trong phạm vi đề tài, **Teencode / Social Spelling** được định nghĩa là hình thức **cố ý viết lại (intentional respelling)** một từ canonical thành một cách viết phi chuẩn thường gặp trong giao tiếp mạng xã hội, trong đó **lexical meaning và ground-truth label vẫn được giữ nguyên**.
@@ -152,6 +154,50 @@ khong     → Missing Diacritics
 khoong    → Keyboard / Input Error
 k.h.ô.n.g → Obfuscation
 ```
+
+### 2.4. Boundary với Obfuscation alphabetic-only
+
+Trong taxonomy v1, **alphabetic-only substitution không còn là một subtype của Obfuscation**.
+
+Nếu variant chỉ dùng alphabetic characters và có evidence là social spelling / phonetic respelling / social coding, sau human review nó thuộc:
+
+```text
+Teencode
+```
+
+Ví dụ:
+
+```text
+vô → zô
+→ Teencode candidate nếu có evidence + human review
+```
+
+Một alphabetic-only pair như:
+
+```text
+địt → djt
+```
+
+cũng không được mặc định là Obfuscation. Nếu evidence cho thấy đây là social coding và reviewer chấp nhận thì có thể là Teencode; nếu chưa đủ căn cứ:
+
+```text
+needs_review
+```
+
+Ngược lại, Obfuscation v1 giữ các mechanism có dấu hiệu surface rõ:
+
+```text
+không → kh0ng
+→ OBF_SUB_LEET
+
+địt → đ.ị.t
+→ OBF_SEP
+
+địt → đ*t
+→ OBF_MASK
+```
+
+**Lưu ý:** ví dụ `vô → zô` trong rules chỉ minh họa taxonomy; mapping này chưa tự động thuộc frozen `teencode.yaml` nếu chưa qua evidence + Human Review.
 
 ---
 
@@ -456,11 +502,20 @@ Thuộc **Keyboard / Input Error** nếu được tạo theo rule lỗi nhập l
 
 ### 11.4. Obfuscation
 
-Ví dụ:
+Obfuscation v1 dùng explicit non-alphabetic surface mechanisms, ví dụ:
 
-`không → k.h.ô.n.g`
+```text
+không → kh0ng
+→ OBF_SUB_LEET
 
-Thuộc **Obfuscation**.
+không → k.h.ô.n.g
+→ OBF_SEP
+
+địt → đ*t
+→ OBF_MASK
+```
+
+Alphabetic-only social respelling như `vô → zô` không bị loại khỏi Teencode chỉ vì có phép thay chữ; nếu có evidence + human review, nó được xử lý như Teencode. Unsupported alphabetic-only forms đi vào `needs_review`.
 
 ### 11.5. Spacing Manipulation
 
@@ -901,5 +956,20 @@ khoong
 k.h.ô.n.g
 → Obfuscation
 ```
+
+Bổ sung boundary với Obfuscation v1:
+
+```text
+Alphabetic-only social spelling / social coding
+→ Teencode nếu có evidence + human review
+
+Digit/symbol substitution, separator insertion, masking
+→ Obfuscation
+
+Unsupported alphabetic-only form
+→ needs_review
+```
+
+Ví dụ `vô → zô` là Teencode candidate theo rule này, nhưng chưa tự động được thêm vào frozen mapping.
 
 “Dễ đọc / khó đọc” chỉ dùng để mô tả hiện tượng, **không dùng làm operational criterion** vì mang tính chủ quan.
