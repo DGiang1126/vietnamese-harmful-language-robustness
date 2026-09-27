@@ -361,11 +361,13 @@ Candidate phải được xác định theo từng subtype được rule cho ph�
 
 ```text
 OBF_SEP
-OBF_SUB
+OBF_SUB_LEET
 OBF_MASK
 ```
 
 Các subtype phải được theo dõi riêng khi cần.
+
+Trong v1, `OBF_SUB_LEET` chỉ dùng digit / non-alphabetic symbol substitution. **Alphabetic-only forms do not become Obfuscation candidates**: nếu có evidence + human review là social spelling/social coding thì chuyển sang Teencode; nếu chưa rõ thì `needs_review`.
 
 Một token có nhiều obfuscation variants vẫn chỉ được tính là **một eligible position** cho cùng subtype/family tương ứng.
 
