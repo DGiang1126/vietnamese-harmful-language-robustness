@@ -1,9 +1,9 @@
-version: "pilot-v1"
-status: "provisional"
+version: "v1"
+status: "frozen"
 phenomenon: "teencode"
 
-# Candidate mappings explicitly present in docs/rules/teencode.md.
-# Expand only after team review; do not silently add variants.
+# Benchmark v1 mappings approved by human review on 2026-09-27.
+# Any future expansion requires a new review/version decision.
 mappings:
   "không":
     - "khum"
@@ -12,3 +12,7 @@ mappings:
     - "hem"
   "yêu":
     - "iu"
+  "vợ":
+    - "vk"
+  "với":
+    - "vs"

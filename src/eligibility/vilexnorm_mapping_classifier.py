@@ -7,6 +7,10 @@ from dataclasses import dataclass
 
 import pandas as pd
 
+from src.perturbations.keyboard import (
+    _base_letter, _last_alpha, duplicate_final_grapheme, vietnamese_to_telex_raw,
+)
+
 
 # Frozen examples explicitly defined in Operational Rules v1.
 TEENCODE_SEED = {
@@ -26,20 +30,6 @@ ABBREVIATION_SEED = {
     ("được", "đc"),
     ("được", "dc"),
     ("mọi người", "mn"),
-}
-
-TONE_TO_TELEX = {
-    "\u0301": "s",  # acute
-    "\u0300": "f",  # grave
-    "\u0309": "r",  # hook above
-    "\u0303": "x",  # tilde
-    "\u0323": "j",  # dot below
-}
-
-STRUCTURAL_MARKS = {
-    "\u0306": "breve",
-    "\u0302": "circumflex",
-    "\u031b": "horn",
 }
 
 OBFUSCATION_SEPARATORS = {".", "-", "_"}
@@ -96,23 +86,6 @@ def _is_subsequence(shorter: str, longer: str) -> bool:
     return all(any(ch == x for x in it) for ch in shorter)
 
 
-def _base_letter(ch: str) -> str:
-    if ch in {"đ", "Đ"}:
-        return "d" if ch == "đ" else "D"
-    decomposed = unicodedata.normalize("NFD", ch)
-    for c in decomposed:
-        if unicodedata.category(c).startswith("L"):
-            return c
-    return ch
-
-
-def _last_alpha(text: str) -> str | None:
-    for ch in reversed(text):
-        if ch.isalpha():
-            return ch
-    return None
-
-
 def _shared_edge_punctuation_removed(canonical: str, variant: str) -> tuple[str, str]:
     """
     ViLexNorm often contains pairs such as 'được,' -> 'đc,'.
@@ -163,10 +136,8 @@ def _exact_key_dup(canonical: str, variant: str) -> bool:
     """
     c = _casefold(canonical)
     v = _casefold(variant)
-    last = _last_alpha(c)
-    if not last:
-        return False
-    return v == c + _casefold(_base_letter(last))
+    generated = duplicate_final_grapheme(c)
+    return generated is not None and v == _casefold(generated)
 
 
 def _exact_elongation_v1(canonical: str, variant: str) -> bool:
@@ -256,97 +227,6 @@ def _is_obfuscation_sub(canonical: str, variant: str) -> bool:
         else:
             return False
     return diff == 1
-
-
-def _char_structure(ch: str) -> tuple[str, str | None, str | None]:
-    """
-    Return (base_letter, structural_mark, tone_key) for a Vietnamese letter.
-    structural_mark is one of: breve/circumflex/horn/None.
-    """
-    if ch in {"đ", "Đ"}:
-        return ("d" if ch == "đ" else "D", "stroke", None)
-
-    dec = unicodedata.normalize("NFD", ch)
-    base = ""
-    structural = None
-    tone = None
-
-    for c in dec:
-        if unicodedata.category(c).startswith("L") and not base:
-            base = c
-        elif c in STRUCTURAL_MARKS:
-            structural = STRUCTURAL_MARKS[c]
-        elif c in TONE_TO_TELEX:
-            tone = TONE_TO_TELEX[c]
-
-    return base or ch, structural, tone
-
-
-def _telex_piece(ch: str) -> tuple[str, str | None, str | None]:
-    base, structural, tone = _char_structure(ch)
-
-    if structural == "stroke":
-        piece = "dd" if base == "d" else "DD"
-    elif structural == "breve":
-        piece = base + ("w" if base.islower() else "W")
-    elif structural == "circumflex":
-        piece = base + base
-    elif structural == "horn":
-        piece = base + ("w" if base.islower() else "W")
-    else:
-        piece = base
-
-    return piece, structural, tone
-
-
-def vietnamese_to_telex_raw(token: str) -> str:
-    """
-    Convert one canonical Vietnamese token to the frozen KEY_IME-style
-    raw Telex form used by Operational Rules v1.
-
-    Special ươ sequence is encoded as uow, e.g.:
-    người -> nguowif
-    đường -> dduowngf
-    """
-    chars = list(str(token))
-    out: list[str] = []
-    tone_key: str | None = None
-    i = 0
-
-    while i < len(chars):
-        ch = chars[i]
-        piece, structural, tone = _telex_piece(ch)
-
-        # Special canonical ươ -> Telex uow rather than uwow.
-        if (
-            i + 1 < len(chars)
-            and ch.isalpha()
-            and chars[i + 1].isalpha()
-        ):
-            base1, struct1, tone1 = _char_structure(ch)
-            base2, struct2, tone2 = _char_structure(chars[i + 1])
-            if (
-                base1.casefold() == "u"
-                and struct1 == "horn"
-                and base2.casefold() == "o"
-                and struct2 == "horn"
-            ):
-                if base1.isupper():
-                    out.append("UOW")
-                else:
-                    out.append("uow")
-                tone_key = tone1 or tone2 or tone_key
-                i += 2
-                continue
-
-        out.append(piece)
-        tone_key = tone or tone_key
-        i += 1
-
-    if tone_key:
-        out.append(tone_key)
-
-    return "".join(out)
 
 
 def _exact_key_ime(canonical: str, variant: str) -> bool:

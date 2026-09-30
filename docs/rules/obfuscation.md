@@ -2,6 +2,8 @@
 
 > **Revision 2026-09-27:** `SUB_ALPHA` được loại khỏi Obfuscation v1 để tránh overlap với Teencode. Alphabetic-only respelling/social coding được chuyển sang Teencode nếu có evidence + human review; nếu chưa đủ căn cứ thì `needs_review`.
 
+> **Frozen mapping authority / Milestone 6:** Candidate pools và suggested configs dưới đây là ví dụ review, không phải runtime approvals. [`obfuscation_substitution.yaml`](../../configs/perturbations/obfuscation_substitution.yaml) v1 chỉ approve `a→4`, `e→3`, `i→1/!`, `o→0`, `s→5`, `t→7`; không dùng `a→@`, `s→$` hoặc deferred mappings khác. Part 1 MASK proposals bao gồm mọi single-grapheme position theo §21, không thêm min-length/edge heuristic; recognizability của edge/one-grapheme cases vẫn cần Human Review. Deterministic Severity variant chưa được chọn ở milestone này.
+
 ## 1. Definition
 
 Trong phạm vi đề tài, **Obfuscation** là hiện tượng làm biến dạng surface form của một canonical token bằng các cơ chế **character-level có dấu hiệu hình thức rõ**, sao cho:

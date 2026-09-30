@@ -40,3 +40,20 @@ temp/
 
 # Optional: generated PDF
 thesis/main.pdf
+
+
+# Spreadsheet inspection/debug artifacts
+*.inspect.ndjson
+
+# Temporary Excel files
+~$*.xlsx
+
+# Python artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Interim research data - keep locally for now
+data/interim/*.xlsx
+data/interim/*.csv
+data/interim/pilot/

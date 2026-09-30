@@ -28,6 +28,21 @@ hôm nay → hômnay
 
 Spacing Manipulation được xem là một **surface-form variation**.
 
+Các ví dụ ngoài frozen lists dưới đây chỉ minh họa cơ chế/boundary, không tự động là approved targets hoặc spans.
+
+### 1.1. Frozen Human Review Resources v1
+
+Source of truth: `data/interim/spacing_target_review_final.xlsx`, sheets `SPLIT Review` và `MERGE Review`. Reviewer **Đỗ Đông Giang**, review date **2026-09-29** (review rows ghi `29/09/2026`). Chỉ chọn `review_status == approved`, không thay đổi quyết định Human Review.
+
+| Subtype | Frozen config | Reviewed | Approved | Rejected | Approved canonical units |
+|---|---|---:|---:|---:|---|
+| SPLIT | [`spacing_split_targets.yaml`](../../configs/perturbations/spacing_split_targets.yaml) | 3 | 3 | 0 | `chó`, `xác`, `ngu` |
+| MERGE | [`spacing_merge.yaml`](../../configs/perturbations/spacing_merge.yaml) | 4 | 3 | 1 | `1 tháng`, `chia tay`, `con chó` |
+
+Rejected MERGE span `mà tui` không nằm trong config. Cả hai configs lưu canonical units và provenance (gồm workbook SHA-256), không lưu observed/generated variant mappings.
+
+**Target/span approval ≠ occurrence-level eligibility; Candidate ≠ Eligible.** SPLIT approval chỉ cho phép detector đề xuất one-space candidates cho occurrences của target. MERGE approval chỉ cho phép đề xuất whitespace-removal candidates cho đúng cohesive span đã approve. Human Review theo sentence/context vẫn bắt buộc trước benchmark final.
+
 ---
 
 ## 2. Input Scope
@@ -108,6 +123,8 @@ Sao m ng u vậy.
 
 Về mặt kỹ thuật, một token có thể có nhiều internal split points.
 
+SPLIT v1 trước hết phải match một approved canonical target trong `spacing_split_targets.yaml`; không áp dụng cho mọi token có internal boundary. Mỗi generated Part-1 variant chỉ chèn **đúng một whitespace tại đúng một internal grapheme boundary**.
+
 Ví dụ:
 
 ```text
@@ -130,6 +147,8 @@ automatically valid split point
 ```
 
 Automatic generator có thể tạo candidate variants, nhưng các candidates phải được review trước khi trở thành official variants.
+
+Observed ViLexNorm forms như `ch ó`, `x á c`, `n g u`, `ng u` chỉ là empirical evidence của target review. Multi-space forms `x á c`, `n g u` không phải one-operation Part-1 production variants. Operator đề xuất `ngu → n gu / ng u`, `xác → x ác / xá c`; không lưu các variants này trong YAML và không mặc định mọi occurrence/split point đều eligible.
 
 ---
 
@@ -325,21 +344,22 @@ candidate cohesive spans
 → freeze
 ```
 
-Có thể lưu tại:
+Frozen approved-span allowlist được lưu tại:
 
 ```text
 configs/perturbations/spacing_merge.yaml
 ```
 
-Ví dụ:
+Canonical spans được Human Review approved:
 
 ```yaml
-- "mọi người"
-- "hôm nay"
-- "đi học"
+spans:
+  - "1 tháng"
+  - "chia tay"
+  - "con chó"
 ```
 
-Đây là danh sách minh họa; official list phải được nhóm review trước khi benchmark freeze.
+Đây là toàn bộ MERGE span allowlist v1. Không bao gồm rejected span `mà tui`; không mở rộng sang arbitrary adjacent pairs. Config không lưu merged outputs (`1tháng`, `chiatay`, `conchó`); whitespace-removal variants phải do operator sinh theo rule. Span approval không thay thế occurrence-level Human Review.
 
 ---
 
@@ -362,15 +382,15 @@ Một cohesive span trở thành eligible khi:
 Canonical:
 
 ```text
-Mọi người hôm nay đi học.
+Sau 1 tháng chia tay, con chó vẫn ở đây.
 ```
 
 Ba independent Part 1 variants có thể là:
 
 ```text
-Mọingười hôm nay đi học.
-Mọi người hômnay đi học.
-Mọi người hôm nay đihọc.
+Sau 1tháng chia tay, con chó vẫn ở đây.
+Sau 1 tháng chiatay, con chó vẫn ở đây.
+Sau 1 tháng chia tay, conchó vẫn ở đây.
 ```
 
 Không merge cả ba vị trí cùng lúc trong Part 1.
@@ -384,7 +404,7 @@ Không merge cả ba vị trí cùng lúc trong Part 1.
 Cả SPLIT và MERGE đều tuân theo:
 
 ```text
-technically transformable
+approved target/span match + technical spacing rule
 → candidate
 
 readable enough
@@ -742,13 +762,13 @@ Sao m ng u vậy.
 
 ```text
 Canonical:
-Mọi người hôm nay đi học.
+Con chó vẫn ở đây.
 
 Selected span:
-mọi người
+Con chó
 
 Perturbed:
-Mọingười hôm nay đi học.
+Conchó vẫn ở đây.
 ```
 
 Không thực hiện SPLIT và MERGE cùng lúc trong một Part 1 variant.
@@ -776,8 +796,8 @@ Một approved two-token merge span thường có đúng một deterministic var
 Ví dụ:
 
 ```text
-mọi người
-→ mọingười
+con chó
+→ conchó
 ```
 
 Do đó:
@@ -1240,7 +1260,7 @@ Trong đó:
 
 ```text
 candidate
-= technically possible spacing operation
+= approved target/span match + technically possible spacing operation
 
 eligible
 = approved controlled perturbation
@@ -1267,7 +1287,7 @@ Ví dụ record:
 ```text
 source_id: S040
 phenomenon: spacing_manipulation
-subtype: split
+subtype: SPLIT
 rule_id: SPC_SPLIT_TOKEN
 canonical: ngu
 variant: ng u
@@ -1286,10 +1306,10 @@ Ví dụ record:
 ```text
 source_id: S041
 phenomenon: spacing_manipulation
-subtype: merge
+subtype: MERGE
 rule_id: SPC_MERGE_SPAN
-canonical: mọi người
-variant: mọingười
+canonical: con chó
+variant: conchó
 status: eligible
 ```
 
@@ -1308,7 +1328,7 @@ Candidate generation:
 ```json
 {
   "phenomenon": "spacing_manipulation",
-  "subtype": "split",
+  "subtype": "SPLIT",
   "candidate_positions": [
     {
       "canonical": "ngu",
@@ -1340,7 +1360,7 @@ Sau review có thể chỉ giữ:
 Input:
 
 ```text
-Mọi người hôm nay đi học.
+Sau 1 tháng chia tay, con chó vẫn ở đây.
 ```
 
 Sau approved-span detection:
@@ -1348,19 +1368,19 @@ Sau approved-span detection:
 ```json
 {
   "phenomenon": "spacing_manipulation",
-  "subtype": "merge",
+  "subtype": "MERGE",
   "candidate_positions": [
     {
-      "canonical": "Mọi người",
-      "variant": "Mọingười"
+      "canonical": "1 tháng",
+      "variant": "1tháng"
     },
     {
-      "canonical": "hôm nay",
-      "variant": "hômnay"
+      "canonical": "chia tay",
+      "variant": "chiatay"
     },
     {
-      "canonical": "đi học",
-      "variant": "đihọc"
+      "canonical": "con chó",
+      "variant": "conchó"
     }
   ]
 }
@@ -1505,6 +1525,15 @@ human eligibility validation
 human severity validation
 ```
 
+### Decision 14 — Frozen Target/Span Restrictions
+
+```text
+SPLIT: chỉ chó, xác, ngu trong spacing_split_targets.yaml v1
+MERGE: chỉ 1 tháng, chia tay, con chó trong spacing_merge.yaml v1
+observed forms = empirical evidence only
+target/span approval ≠ occurrence eligibility
+```
+
 ---
 
 ## 50. Final Operational Pipeline
@@ -1515,7 +1544,7 @@ Canonical sentence from test.csv
 ─────────────────────────────────
 SPLIT candidate generation
 │
-├─ detect canonical tokens
+├─ match approved canonical targets in spacing_split_targets.yaml v1
 ├─ generate one-space internal split candidates
 └─ human review
 ─────────────────────────────────
@@ -1570,3 +1599,30 @@ same intended meaning
 +
 same ground-truth label
 ```
+
+---
+
+## 51. Milestone 7 — Stage A Implementation
+
+- `src/perturbations/spacing.py`: `split_token_variants()` chèn một ASCII SPACE
+  ở từng internal alphabetic grapheme boundary; `merge_span()` chỉ xóa internal
+  whitespace. Hai pure operators không đọc YAML/label và không quyết định eligibility.
+- `src/eligibility/spacing_detector.py`: load cả hai frozen configs bằng dedicated
+  loader, match whole tokens/spans NFC + casefold, preserve original casing.
+  MERGE chỉ nhận non-empty whitespace-only gaps (cùng convention lexical matching),
+  không vượt punctuation/emoji; actual spacing vẫn nằm trong emitted canonical text
+  và `canonical_unit`. Atypical input spacing cần canonical/context Human Review.
+- Reuse shared special-token excluded spans, kể cả partial overlap. Offsets tham
+  chiếu emitted NFC text. Records dùng common 16-column schema, phenomenon
+  `spacing_manipulation`, uppercase subtypes `SPLIT`/`MERGE`, rule IDs ở §46,
+  `config_version=v1` từ YAML tương ứng và luôn `eligibility_status=candidate`.
+- Một token SPLIT hoặc một approved-span MERGE occurrence là một physical position;
+  alternative variants và whitespace count không làm tăng E. Overlapping candidates
+  được giữ riêng, không combine. §40 áp dụng khi chọn positions cho Severity sau review.
+- Runner nhận `--detectors spacing` và combined 7 detectors. Phenomenon/subtype audit
+  CSVs phân biệt `candidate_records`, numeric `candidate_variants`, `unique_positions`;
+  common candidate schema và physical-count API giữ nguyên.
+
+Implementation không thay thế Human Review ở §44, chưa chọn official Part-1
+positions/variants, chưa freeze Severity variant choice ở §35, và không tự
+resolve overlap conflicts hay tạo benchmark từ raw/noisy text.

@@ -1,7 +1,12 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 import pandas as pd
 
@@ -10,6 +15,11 @@ from src.eligibility.mapping_detector import (
     detect_mapping_candidates,
     load_mapping_rules,
 )
+from src.eligibility.missing_diacritics_detector import detect_missing_diacritics_candidates
+from src.eligibility.keyboard_detector import detect_keyboard_candidates
+from src.eligibility.elongation_detector import detect_elongation_candidates
+from src.eligibility.obfuscation_detector import detect_obfuscation_candidates
+from src.eligibility.spacing_detector import detect_spacing_candidates
 
 
 DEFAULT_CONFIGS = [
@@ -18,10 +28,24 @@ DEFAULT_CONFIGS = [
 ]
 
 
+def audit_counts(candidates: pd.DataFrame, *, by_subtype: bool = False) -> pd.DataFrame:
+    """Keep physical counts and append record/variant volumes for the CLI audit."""
+    counts = build_candidate_counts(candidates, by_subtype=by_subtype)
+    if candidates.empty:
+        return counts.assign(candidate_records=pd.Series(dtype="int64"),
+                             candidate_variants=pd.Series(dtype="int64"))
+    groups = ["phenomenon"] + (["subtype"] if by_subtype else []) + ["label"]
+    volumes = candidates.groupby(groups, dropna=False).agg(
+        candidate_records=("position_id", "size"),
+        candidate_variants=("num_candidate_variants", "sum"),
+    ).reset_index()
+    return counts.merge(volumes, on=groups, validate="one_to_one")
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Run mapping-based Candidate Detection. "
+            "Run selected Stage A candidate detectors. "
             "This does not perform final human eligibility validation."
         )
     )
@@ -39,8 +63,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--configs",
         nargs="+",
-        default=DEFAULT_CONFIGS,
-        help="Mapping YAML configs to load",
+        default=None,
+        help="Frozen lexical configs (default: config for each selected lexical detector)",
+    )
+    parser.add_argument(
+        "--detectors", nargs="+",
+        choices=["teencode", "abbreviation", "missing_diacritics", "keyboard", "elongation", "obfuscation", "spacing"],
+        default=["teencode", "abbreviation"],
+        help=("Detectors to run; Missing Diacritics/Keyboard do not use YAML; "
+              "Elongation/Obfuscation/Spacing use their dedicated frozen configs"),
+    )
+    parser.add_argument(
+        "--subtype-counts-output", default=None,
+        help="Optional phenomenon x subtype x label candidate counts CSV",
     )
     parser.add_argument(
         "--text-col",
@@ -53,19 +88,33 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
 
-    df = pd.read_csv(args.input)
-    rules = []
-    for config in args.configs:
-        rules.extend(load_mapping_rules(config))
-
-    candidates = detect_mapping_candidates(
-        df,
-        rules,
-        text_col=args.text_col,
-        source_id_col="source_id",
-        label_col="label",
-    )
-    counts = build_candidate_counts(candidates)
+    if len(set(args.detectors)) != len(args.detectors):
+        raise ValueError("Duplicate detector selection")
+    df = pd.read_csv(args.input, dtype={"source_id": str})
+    lexical = set(args.detectors) & {"teencode", "abbreviation"}
+    frames = []
+    if args.configs and not lexical:
+        raise ValueError("--configs is only for selected lexical detectors")
+    if lexical:
+        configs = args.configs if args.configs is not None else [
+            path for path in DEFAULT_CONFIGS if Path(path).stem in lexical
+        ]
+        rules = [rule for config in configs for rule in load_mapping_rules(config)]
+        if {rule.phenomenon for rule in rules} != lexical:
+            raise ValueError("Lexical configs must match the selected detectors")
+        frames.append(detect_mapping_candidates(df, rules, text_col=args.text_col))
+    if "missing_diacritics" in args.detectors:
+        frames.append(detect_missing_diacritics_candidates(df, text_col=args.text_col))
+    if "keyboard" in args.detectors:
+        frames.append(detect_keyboard_candidates(df, text_col=args.text_col))
+    if "elongation" in args.detectors:
+        frames.append(detect_elongation_candidates(df, text_col=args.text_col))
+    if "obfuscation" in args.detectors:
+        frames.append(detect_obfuscation_candidates(df, text_col=args.text_col))
+    if "spacing" in args.detectors:
+        frames.append(detect_spacing_candidates(df, text_col=args.text_col))
+    candidates = pd.concat(frames, ignore_index=True)
+    counts = audit_counts(candidates)
 
     output_path = Path(args.output)
     counts_path = Path(args.counts_output)
@@ -74,9 +123,19 @@ def main() -> None:
 
     candidates.to_csv(output_path, index=False, encoding="utf-8-sig")
     counts.to_csv(counts_path, index=False, encoding="utf-8-sig")
+    if args.subtype_counts_output:
+        subtype_counts_path = Path(args.subtype_counts_output)
+        subtype_counts_path.parent.mkdir(parents=True, exist_ok=True)
+        audit_counts(candidates, by_subtype=True).to_csv(
+            subtype_counts_path, index=False, encoding="utf-8-sig",
+        )
+        print(f"Saved subtype counts: {subtype_counts_path}")
 
     print(f"Input rows: {len(df)}")
-    print(f"Candidate positions: {len(candidates)}")
+    print(f"Candidate records: {len(candidates)}")
+    print(f"Candidate variants: {int(candidates.num_candidate_variants.sum())}")
+    print(f"Unique candidate positions: {candidates.position_id.nunique()}")
+    print(f"Unique candidate sources: {candidates.source_id.nunique()}")
     print(f"Saved candidates: {output_path}")
     print(f"Saved counts: {counts_path}")
     if not counts.empty:

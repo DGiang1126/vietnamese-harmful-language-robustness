@@ -1,0 +1,26 @@
+# Approved cohesive-span allowlist for MERGE candidate proposal only.
+# Span approval does not establish occurrence eligibility. Human sentence/
+# context review remains required; arbitrary adjacent-token MERGE is forbidden.
+version: "v1"
+status: "frozen"
+phenomenon: "Spacing Manipulation"
+subtype: "MERGE"
+
+provenance:
+  source: "data/interim/spacing_target_review_final.xlsx"
+  sheet: "MERGE Review"
+  source_range: "A4:Q8"
+  source_sha256: "76bafe3a8da96ce46ece872f6a216e92726e0dbe2ed9bd3ebfc89b2f3bea8076"
+  reviewer: "Đỗ Đông Giang"
+  # Review rows store 29/09/2026; Method records the same date as 2026-09-29.
+  review_date: "2026-09-29"
+  selection: "review_status == approved"
+  reviewed_spans: 4
+  approved_spans: 3
+  rejected_spans: 1
+
+# Preserve approved row order; store canonical spans, not merged variants.
+spans:
+  - "1 tháng"
+  - "chia tay"
+  - "con chó"

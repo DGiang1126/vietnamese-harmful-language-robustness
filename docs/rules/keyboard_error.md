@@ -248,6 +248,20 @@ Token là candidate khi:
 
 ## 10. Candidate vs Eligible
 
+### Stage A repeated-input guard — decision chốt tại Milestone 4
+
+Chỉ tự động loại KEY_DUP candidate khi **hai final alphabetic graphemes giống
+nhau** sau NFC/casefold (ví dụ `đẹpp`, `ngonn`, `quáaaa`). Không so sánh base
+letters để tự động reject: `cứu` / `ưu` có thể là canonical token chuẩn dù
+hai graphemes cuối cùng có cùng base `u`.
+
+Nếu hai final graphemes khác nhau nhưng cùng base letter (ví dụ `cứu`, `ưu`,
+`ừu`, `quáa`), giữ Stage A `candidate` và ghi `review_note` yêu cầu human
+canonical-input review. Detector không đủ thông tin để phân biệt diphthong
+chuẩn với input đã bị duplicate; không tự normalize hoặc gán eligible/rejected.
+Constraint “chưa ở dạng duplicated hoặc elongated” phải được xác nhận ở
+Human Review cho các case này trước official generation.
+
 ```text
 technically duplicable
 → candidate

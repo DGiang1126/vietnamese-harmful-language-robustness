@@ -170,6 +170,34 @@ candidate audit
 → sampling pool
 ```
 
+### 4.1.1. Global special-token policy v1 — frozen
+
+Quyết định của nhóm: **URL, @mention, #hashtag và placeholder đều excluded**
+khỏi Stage A candidate detection cho mọi detector, gồm Teencode,
+Abbreviation, Missing Diacritics, Keyboard, Elongation, Obfuscation và Spacing. Candidate span chỉ cần overlap
+một phần với excluded span cũng bị bỏ qua; lexical text bên ngoài vẫn detect
+theo rule bình thường. Không thay đổi canonical text hoặc offset để loại token.
+
+Shared implementation duy nhất nằm trong `src/eligibility/candidate_utils.py`:
+`excluded_special_token_spans()` và `overlaps_excluded_span()`. Spans được tìm
+trên NFC text, dùng half-open Python string offsets như common candidate schema.
+
+- URL: `http://`, `https://`, `www.`; span đến whitespace hoặc angle bracket.
+- Mention / hashtag: `@` / `#` ở word boundary, body gồm Unicode word characters
+  và combining marks. Punctuation bên ngoài không phải body.
+- Placeholder: `<URL>` / `<USER>` (case-insensitive, cho phép whitespace bên
+  trong angle brackets), theo examples đã được nhóm cung cấp.
+
+Inspection tại Milestone 4: `src/data/`, `src/canonical/` và `notebooks/` chỉ có
+`.gitkeep`; chưa có preprocessing implementation/config hoặc placeholder
+registry riêng. Vì vậy chưa suy đoán các placeholder khác hoặc coi mọi
+`<lexical text>` là placeholder. Khi upstream cung cấp syntax khác, cập nhật
+registry/policy chung và regression tests trước khi audit chính thức.
+
+Không mở rộng policy này sang email hoặc entity khác. Ví dụ `đẹp` vẫn có thể
+là candidate; `@đẹp`, `#đẹp`, `https://x.vn/đẹp`, `<URL>`, `<USER>` bị excluded.
+Đây là technical exclusion, không phải quyết định semantic eligibility.
+
 ### 4.2. Giai đoạn B — Human validation trên source được chọn
 
 Sau stratified sampling và final canonicalization:
@@ -219,6 +247,17 @@ mọi người → mn
 ```
 
 toàn bộ span được tính là **1 eligible Abbreviation position**.
+
+`position_id` đại diện cho `(source_id, phenomenon, start_char, end_char)`;
+subtype không tham gia identity. Cùng occurrence `đẹp` có hai Keyboard records
+`KEY_DUP` / `KEY_IME` nhưng share một physical position ID. Hai occurrences
+`đẹp` có hai IDs khác nhau. Các phenomena khác nhau vẫn có pool vị trí riêng.
+16 cột common schema và JSON-list `candidate_variants` được giữ nguyên.
+
+`build_candidate_counts()` đếm unique IDs theo phenomenon × label;
+`by_subtype=True` tạo bảng phenomenon × subtype × label khi cần. Không cộng
+subtype counts để suy ra phenomenon-level positions. Severity tiếp tục dùng
+riêng `E_dup` / `E_ime` theo Operational Rule, sau human validation.
 
 ---
 
@@ -288,6 +327,27 @@ KEY_IME
 
 Candidate phải thỏa precondition riêng của subtype.
 
+Milestone 4 implementation dùng `phenomenon = keyboard_error`, các subtype
+`KEY_DUP` / `KEY_IME`, và provenance `config_version = rules/keyboard_error/v1`.
+Không có lexical Keyboard YAML. Operators dùng chung với ViLexNorm classifier
+trong `src/perturbations/keyboard.py`; detector chỉ phát hiện Stage A candidates.
+
+`KEY_DUP`: token alphabetic (giữ attached combining marks), append đúng một
+copy ở cuối; nguyên âm có dấu append base Latin letter, consonant giữ grapheme
+(kể cả `đ → đđ`). Guard Stage A chỉ loại hai final graphemes giống nhau sau
+NFC/casefold. Nếu final graphemes khác nhau nhưng cùng base letter (ví dụ
+`cứu`, `ưu`, `ừu`, `quáa`), giữ `candidate` và ghi `review_note` cho human
+canonical-input review, theo quyết định nhóm chốt tại Milestone 4 và §10 của
+Keyboard rule. Không tự normalize hoặc xác nhận đây là duplicated input.
+`KEY_IME`: token chỉ gồm ASCII letters / Vietnamese letters, có tối đa một
+tone-bearing grapheme; encode toàn token theo frozen Telex, loại no-op và
+malformed input. Đây là kiểm tra kỹ thuật, không xác nhận token là từ có nghĩa.
+
+Reuse encoder hiện có: structural expansion giữ case từng grapheme (`Đ → DD`,
+`Ô → OO`), `ươ → uow` (uppercase theo grapheme đầu), tone key lowercase ở cuối.
+ALL-CAPS/mixed-case vẫn là candidate để human review theo §57 của rule;
+không tự gán eligible. `trời → trowif` theo §24 (`ơ → ow`), không phải `troiwf`.
+
 Ví dụ:
 
 ```text
@@ -301,6 +361,13 @@ không → khoong
 
 Không tự tạo adjacent-key substitution hoặc typo ngoài scope v1.
 
+Runner hỗ trợ `--detectors keyboard` hoặc kết hợp
+`--detectors teencode abbreviation missing_diacritics keyboard`.
+`--configs` chỉ dành cho lexical MappingRule loaders, không dành cho Keyboard.
+`--counts-output` giữ bảng phenomenon × label; tùy chọn
+`--subtype-counts-output` lưu thêm bảng phenomenon × subtype × label.
+Console phân biệt số candidate records và số unique physical positions.
+
 ---
 
 ### 6.4. Elongation
@@ -309,19 +376,48 @@ Source rule:
 
 `docs/rules/elongation.md`
 
-Candidate là canonical token thỏa điều kiện elongation v1 và chưa ở dạng elongated.
+Milestone 5 dùng `src/eligibility/elongation_detector.py` và pure operator
+`src/perturbations/elongation.py`. Runtime chỉ load frozen target config
+`configs/perturbations/elongation_targets.yaml`, không đọc workbook provenance.
+Loader kiểm tra `version = v1`, `status = frozen`, `phenomenon = Elongation`,
+đúng 20 non-empty alphabetic targets, unique theo NFC/casefold; không dùng
+lexical MappingRule loader.
 
-V1 sử dụng final alphabetic grapheme theo rule đã freeze.
+Candidate chỉ được đề xuất cho whole-token occurrence match một approved target,
+ngoài global excluded spans, và thỏa technical Elongation rule. Lookup dùng
+NFC/casefold, không fuzzy/substring match; output giữ capitalization. Mỗi
+occurrence có một variant, `phenomenon = elongation`, subtype rỗng,
+`rule_id = ELONG_FINAL_PLUS3`, `config_version = v1` theo YAML convention.
+
+V1 sử dụng final alphabetic grapheme + đúng 3 copies; nguyên âm có dấu giữ
+grapheme gốc và append base Latin letter, consonant giữ complete grapheme.
+Operator không đọc config, label hoặc context và không quyết định eligibility.
 
 Ví dụ:
 
 ```text
 đẹp → đẹpppp
-hay  → hayyyy
+luôn → luônnnn
 quá  → quáaaa
 ```
 
 Số lượng position quyết định severity; không thay đổi repeat count theo severity.
+
+Exact approved-target lookup đã loại các spellings elongated như `đẹpppp`,
+`quáaaa` (kể cả uppercase/NFD); detector không strip repeated tails và không
+suy ra already-elongated từ same base Latin letter. §18 của Elongation rule
+chưa định nghĩa general heuristic cho ambiguous patterns ngoài target pool;
+Milestone 5 không bổ sung heuristic đó. Non-target tokens không được đề xuất.
+
+Target-level approval **không** xác nhận occurrence-level eligibility. Ví dụ
+`Hôm nay tôi đã được đi chơi` vẫn đề xuất `đã → đãaaa` với status `candidate`;
+detector không semantic-classify hoặc tự reject theo naturalness. Human Review
+sentence/context vẫn bắt buộc trước official benchmark.
+
+Runner hỗ trợ `--detectors elongation` hoặc
+`--detectors teencode abbreviation missing_diacritics keyboard elongation`.
+`--configs` tiếp tục chỉ dành cho Teencode/Abbreviation lexical mappings;
+Elongation tự load dedicated target config, không thay đổi default detector set.
 
 ---
 
@@ -357,7 +453,8 @@ Source rule:
 
 `docs/rules/obfuscation.md`
 
-Candidate phải được xác định theo từng subtype được rule cho phép, ví dụ:
+Milestone 6 triển khai đúng ba subtype trong `src/eligibility/obfuscation_detector.py`,
+với pure operators ở `src/perturbations/obfuscation.py`:
 
 ```text
 OBF_SEP
@@ -365,13 +462,54 @@ OBF_SUB_LEET
 OBF_MASK
 ```
 
-Các subtype phải được theo dõi riêng khi cần.
+`OBF_SEP`: token có ít nhất một internal grapheme boundary; chèn cùng một
+separator tại mọi internal boundary, sinh ba variants theo thứ tự `.`, `-`, `_`.
+Không chèn whitespace, `*`, hoặc partial separators.
+
+`OBF_SUB_LEET`: chỉ load approved base-letter mappings từ frozen config
+`configs/perturbations/obfuscation_substitution.yaml`. Một variant chỉ thay đúng
+một whole grapheme, dùng base Latin letter để lookup; các graphemes khác giữ
+nguyên. Runtime mappings là `a→4`, `e→3`, `i→1/!`, `o→0`, `s→5`, `t→7`.
+Không hard-code pairs, không dùng workbook lúc runtime, không thêm mappings
+từ candidate pools/ví dụ chưa được approve trong rulebook.
+
+`OBF_MASK`: sinh tất cả variants thay đúng một grapheme bằng `*`, theo thứ tự
+trái sang phải, không chọn một deterministic mask position cho Part 1. Vị trí
+biên và token một grapheme vẫn là technical proposals để human review; không
+thêm min-length/recognizability heuristic. Token một grapheme có preview `*`;
+đây **không** phải xác nhận lexical identity/meaning/label được giữ. Tính hợp lệ
+của các cases này và deterministic Severity variant phải chốt ở review/freeze
+sau, không phải ở Stage A.
+
+Các subtype có records riêng nhưng share `position_id` của cùng physical token
+occurrence (reuse Keyboard architecture). `E_sep`, `E_sub_leet`, `E_mask` được
+đếm riêng bằng subtype summary; không cộng chúng thành phenomenon-level E.
 
 Trong v1, `OBF_SUB_LEET` chỉ dùng digit / non-alphabetic symbol substitution. **Alphabetic-only forms do not become Obfuscation candidates**: nếu có evidence + human review là social spelling/social coding thì chuyển sang Teencode; nếu chưa rõ thì `needs_review`.
 
-Một token có nhiều obfuscation variants vẫn chỉ được tính là **một eligible position** cho cùng subtype/family tương ứng.
+Một token có nhiều obfuscation variants vẫn chỉ được tính là **một candidate
+position** cho cùng subtype/family tương ứng. Một token có cả ba subtype vẫn
+là một physical position ở phenomenon-level summary.
 
 Không dùng mixed transformation trong pure Part 1.
+
+Detector chỉ xét whole alphabetic token cores (giữ attached combining marks),
+reuse NFC text/offsets, tokenization và global excluded spans. Không có
+harmful-word lexicon; neutral tokens cũng được đề xuất. Mọi record là
+`candidate`; Human Review vẫn kiểm canonical input, recognizability, meaning,
+label và subtype. Already-obfuscated raw input cần canonicalization theo §63
+của rule; Stage A không tự phục hồi lexical identity từ `djt`, `đ!t`, `đ.ị.t`.
+
+Provenance: `OBF_SUB_LEET` dùng `config_version = v1` từ YAML;
+SEP/MASK dùng `rules/obfuscation/v1`. Stable record rule IDs lần lượt là
+`OBF_SEP_ALL_INTERNAL`, `OBF_SUB_LEET_SINGLE_GRAPHEME`, `OBF_MASK_ASTERISK`.
+Multiple single-grapheme choices của LEET/MASK nằm trong cùng JSON variants
+list của token/subtype; không tạo character-level severity positions.
+
+Runner hỗ trợ `--detectors obfuscation` và combined run
+`--detectors teencode abbreviation missing_diacritics keyboard elongation obfuscation`.
+`--configs` vẫn chỉ dành cho lexical Teencode/Abbreviation; Obfuscation tự load
+dedicated LEET config. `--subtype-counts-output` có ba Obfuscation subtype pools.
 
 ---
 
@@ -390,13 +528,16 @@ MERGE
 
 SPLIT candidate:
 
+- chỉ canonical targets `chó`, `xác`, `ngu` trong frozen `spacing_split_targets.yaml` v1;
 - token có internal split point về mặt kỹ thuật;
+- mỗi Part-1 variant chèn đúng một whitespace tại đúng một internal grapheme boundary;
 - candidate variant phải được review về readability / recognizability.
 
 MERGE candidate:
 
-- chỉ approved multi-token cohesive span;
+- chỉ approved multi-token cohesive spans `1 tháng`, `chia tay`, `con chó` trong frozen `spacing_merge.yaml` v1;
 - không merge mọi adjacent token pair.
+- rejected span `mà tui` không được đưa vào config.
 
 Ví dụ:
 
@@ -405,10 +546,59 @@ SPLIT:
 ngu → ng u
 
 MERGE:
-mọi người → mọingười
+1 tháng → 1tháng
+chia tay → chiatay
+con chó → conchó
 ```
 
 Severity của SPLIT và MERGE được theo dõi riêng theo rule.
+
+Pre-Milestone 7 chỉ freeze resources từ `data/interim/spacing_target_review_final.xlsx`:
+SPLIT Review có 3 reviewed/3 approved/0 rejected; MERGE Review có 4 reviewed/
+3 approved/1 rejected. Reviewer Đỗ Đông Giang, review date 2026-09-29; YAMLs
+lưu sheet/range, selection `review_status == approved`, counts và workbook SHA-256.
+
+SPLIT YAML chỉ lưu canonical targets; MERGE YAML chỉ lưu canonical spans,
+không lưu observed/generated mappings. Observed ViLexNorm forms `ch ó`,
+`x á c`, `n g u`, `ng u` là empirical evidence. Multi-space evidence không thay
+đổi frozen one-space Part-1 SPLIT rule; variants phải do operator sinh.
+
+**Candidate ≠ Eligible; target/span approval ≠ occurrence eligibility.** Approval
+chỉ cho phép đề xuất candidate cho occurrence phù hợp, không xác nhận mọi
+occurrence hợp lệ. Sentence/context Human Review vẫn bắt buộc trước benchmark final.
+
+Milestone 7 triển khai `src/perturbations/spacing.py` (pure operators) và
+`src/eligibility/spacing_detector.py` (Stage A). Dedicated loader đọc cả hai YAMLs,
+validate frozen v1 headers/subtypes và canonical units, reject duplicate YAML keys
+hoặc duplicate NFC/casefold units; không dùng lexical `MappingRule` loader và
+không đọc workbook lúc runtime. Config version trong candidate records là `v1`
+của YAML tương ứng; rule IDs là `SPC_SPLIT_TOKEN` và `SPC_MERGE_SPAN`.
+
+SPLIT match whole-token bằng NFC/casefold và sinh tất cả one-space internal
+grapheme alternatives, giữ nguyên casing. MERGE đối chiếu toàn bộ token sequence
+của approved span; gaps phải không rỗng và chỉ chứa whitespace, theo convention
+multi-token matching hiện có. Không vượt punctuation/emoji, không match substring,
+không collapse/rewrite internal spacing của canonical text. `canonical_unit` giữ
+đúng actual matched span, kể cả whitespace gốc; Human Review phải xác nhận
+canonical input/context trước official generation. Shared special-token exclusions
+được áp dụng cho toàn bộ SPLIT/MERGE span, kể cả partial overlap.
+
+Output dùng common 16-column schema; `phenomenon=spacing_manipulation`,
+`subtype=SPLIT/MERGE`, `eligibility_status=candidate`. Offsets là half-open Python
+string indices trên emitted NFC text. Một SPLIT token occurrence có nhiều
+variants nhưng chỉ một position; một MERGE span occurrence chỉ một position,
+không đếm số whitespace bị xóa. Candidate overlaps được giữ riêng, không tự
+combine hay resolve; lựa chọn conflict-free Severity positions thuộc bước sau.
+
+Runner `scripts/05_run_eligibility.py` hỗ trợ `--detectors spacing` hoặc cả 7
+detectors; default vẫn là Teencode + Abbreviation. `--subtype-counts-output`
+cho phép audit SPLIT/MERGE riêng. Audit CSVs giữ `unique_sources`,
+`unique_positions` và thêm `candidate_records`, `candidate_variants` (numeric
+sum của `num_candidate_variants`); console cũng tách ba số records/variants/
+positions. Common candidate schema và shared physical-count API không đổi.
+Counts vẫn là Stage A candidate counts, không phải final eligible E hay
+quyết định benchmark size; không sum subtype counts để suy ra physical counts
+cho phenomena có nhiều subtype records tại cùng một token.
 
 ---
 

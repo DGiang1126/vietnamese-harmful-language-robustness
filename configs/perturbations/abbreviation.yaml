@@ -1,8 +1,8 @@
-version: "pilot-v1"
-status: "provisional"
+version: "v1"
+status: "frozen"
 phenomenon: "abbreviation"
 
-# Candidate mappings explicitly present in docs/rules/abbreviation.md.
+# Benchmark v1 mappings approved by human review on 2026-09-27.
 # Includes token-level and approved multi-token span examples.
 mappings:
   "không":

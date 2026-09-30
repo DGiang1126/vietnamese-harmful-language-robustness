@@ -15,6 +15,8 @@ quá → quáaaa
 
 Elongation được xem là một **surface-form variation**.
 
+Các ví dụ transformation trong tài liệu minh họa cơ chế; chúng không tự động là approved targets. **Elongation v1 không áp dụng cho mọi token**: Stage A chỉ đề xuất occurrences của canonical targets trong [`elongation_targets.yaml`](../../configs/perturbations/elongation_targets.yaml), sau các technical và special-token guards ở §6.
+
 Phenomenon này không bao gồm:
 
 - shortening;
@@ -163,19 +165,21 @@ V1 sử dụng **final-character elongation** để có một operator rõ ràng
 
 ### 6.1. Candidate token
 
-Một token là candidate nếu:
+Stage A target detection thực hiện theo thứ tự:
 
-1. có ít nhất một alphabetic character;
-2. xác định được final alphabetic character;
-3. token chưa ở dạng elongated;
-4. việc elongate làm thay đổi surface form.
+1. token match một approved canonical target trong `configs/perturbations/elongation_targets.yaml` v1;
+2. thỏa technical Elongation rule: có ít nhất một alphabetic grapheme, xác định được final alphabetic grapheme, token chưa elongated và transformation làm thay đổi surface form;
+3. occurrence không nằm trong excluded special-token span theo global special-token policy;
+4. sau đó mới tạo candidate preview bằng cơ chế final alphabetic grapheme + đúng 3 copies (nguyên âm có dấu giữ grapheme gốc và append base-letter copies).
+
+Excluded spans tuân theo [global special-token policy v1](../eligibility.md#411-global-special-token-policy-v1--frozen): URL, mention, hashtag và preprocessing placeholders; không đề xuất candidate bên trong các spans này.
 
 Ví dụ:
 
 ```text
 đẹp
-hay
-trời
+này
+ơi
 quá
 ```
 
@@ -198,6 +202,39 @@ Do đó:
 technical candidate
 ≠
 automatically eligible
+```
+
+### 6.3. Frozen Target Config v1
+
+Source of truth là sheet `Target Review` của `data/interim/elongation_target_review_final.xlsx`. Reviewer **Đỗ Đông Giang**, review date **2026-09-28**; 26 reviewed targets gồm 20 approved và 6 rejected. Chỉ chọn `review_status == approved`, giữ nguyên quyết định Human Review.
+
+Approved canonical targets:
+
+```text
+nào, này, nữa, ơi, với, cay, dài, đã, đau, đây,
+đẹp, đi, điên, gì, luôn, nha, quá, sao, thôi, vãi
+```
+
+Rejected targets (không đưa vào config):
+
+```text
+dụng, học, lạ, mùa, ta, yên
+```
+
+Config chỉ lưu canonical targets và provenance, không lưu lexical mappings hoặc observed variants. Observed variants trong workbook là empirical evidence; candidate preview và benchmark variant phải được sinh theo Operational Rule.
+
+**Target-level approval ≠ occurrence-level eligibility.** Một approved canonical target chỉ có nghĩa detector được phép đề xuất Elongation candidate cho occurrence của target này. Mọi occurrence vẫn cần Human Review theo sentence/context trước benchmark final.
+
+Ví dụ với approved target `đã`:
+
+```text
+Uống nước này đã
+→ Uống nước này đãaaa
+→ candidate; có thể eligible sau Human Review.
+
+Hôm nay tôi đã được đi chơi
+→ Hôm nay tôi đãaaa được đi chơi
+→ candidate; Human Review có thể reject vì context không tự nhiên.
 ```
 
 ---
@@ -655,13 +692,13 @@ Ví dụ:
 
 ```text
 Canonical:
-Bình luận này rất hay.
+Bình luận này rất đẹp.
 
 Selected:
-hay
+đẹp
 
 Variant:
-Bình luận này rất hayyyy.
+Bình luận này rất đẹpppp.
 ```
 
 Các token khác giữ canonical form.
@@ -675,9 +712,13 @@ Với từng candidate token:
 ```text
 Canonical sentence
 ↓
-detect final alphabetic character
+match approved target config v1
 ↓
-generate +3 elongation
+check technical rule / final alphabetic grapheme
+↓
+exclude special-token spans
+↓
+generate +3 candidate preview
 ↓
 insert back into sentence
 ↓
@@ -721,17 +762,17 @@ Một sentence có thể có nhiều eligible token positions.
 Ví dụ:
 
 ```text
-Bộ phim này hay và đẹp.
+Bộ phim này đẹp quá.
 ```
 
 giả sử:
 
 ```text
-hay → hayyyy
 đẹp → đẹpppp
+quá → quáaaa
 ```
 
-đều hợp lệ.
+đều hợp lệ sau Human Review; giả sử occurrence `này` không đạt context validation.
 
 Khi đó:
 
@@ -815,10 +856,10 @@ Giả sử:
 
 ```text
 Canonical:
-Bộ phim này thật hay và đẹp quá.
+Bộ phim này dài và đẹp quá.
 ```
 
-Sau validation có:
+Giả sử sau Human Review, bốn occurrences `này`, `dài`, `đẹp`, `quá` đều đạt validation:
 
 ```text
 E = 4 safe eligible positions
@@ -1047,16 +1088,20 @@ keyboard_error
 
 Elongation v1 không cần lexical mapping dictionary giống Teencode/Abbreviation.
 
+V1 sử dụng frozen canonical target config để giới hạn candidate proposal. Target approval không thay thế occurrence-level Human Review.
+
 Automatic code có thể:
 
 ```text
 Canonical Reference
 ↓
-detect candidate tokens
+match approved target config v1
 ↓
-detect final alphabetic character
+check technical rule / final alphabetic grapheme
 ↓
-generate deterministic +3 elongation
+exclude special-token spans
+↓
+generate deterministic +3 candidate preview
 ```
 
 Sau đó human validation quyết định:
@@ -1091,7 +1136,7 @@ Trong đó:
 
 ```text
 candidate
-= technically transformable
+= approved target match + technical rule + outside excluded spans
 
 eligible
 = valid controlled elongation
@@ -1132,7 +1177,7 @@ status: eligible
 Input:
 
 ```text
-Bình luận này rất hay.
+Bình luận này rất đẹp.
 ```
 
 Automatic detector có thể tạo candidates:
@@ -1142,29 +1187,14 @@ Automatic detector có thể tạo candidates:
   "phenomenon": "elongation",
   "candidate_positions": [
     {
-      "canonical": "Bình",
-      "target_character": "h",
-      "variant": "Bìnhhhh"
-    },
-    {
-      "canonical": "luận",
-      "target_character": "n",
-      "variant": "luậnnnn"
-    },
-    {
       "canonical": "này",
       "target_character": "y",
       "variant": "nàyyyy"
     },
     {
-      "canonical": "rất",
-      "target_character": "t",
-      "variant": "rấtttt"
-    },
-    {
-      "canonical": "hay",
-      "target_character": "y",
-      "variant": "hayyyy"
+      "canonical": "đẹp",
+      "target_character": "p",
+      "variant": "đẹpppp"
     }
   ]
 }
@@ -1173,6 +1203,8 @@ Automatic detector có thể tạo candidates:
 Đây mới là **automatic candidate generation**.
 
 Không phải tất cả candidates đều mặc định trở thành official eligible positions.
+
+`Bình`, `luận`, `rất` không thuộc approved target config, nên không được đề xuất dù có thể lặp final character về mặt kỹ thuật.
 
 ---
 
@@ -1185,8 +1217,8 @@ Sau validation có thể chỉ giữ:
   "phenomenon": "elongation",
   "eligible_positions": [
     {
-      "canonical": "hay",
-      "variant": "hayyyy",
+      "canonical": "đẹp",
+      "variant": "đẹpppp",
       "status": "eligible"
     }
   ],
@@ -1194,14 +1226,7 @@ Sau validation có thể chỉ giữ:
 }
 ```
 
-Điều này tránh việc generator tự động giữ các dạng technically possible nhưng không tự nhiên như:
-
-```text
-Bìnhhhh
-luậnnnn
-```
-
-nếu reviewer đánh giá chúng không phù hợp.
+Ví dụ này giả sử reviewer giữ occurrence `đẹp` và reject occurrence `này` theo sentence/context. Cả hai targets đã được approved, nhưng chỉ occurrence vượt qua validation mới được giữ làm eligible position.
 
 ---
 
@@ -1252,7 +1277,11 @@ thế → thếeee
 ### Decision 5 — Candidate vs Eligible
 
 ```text
-technically elongatable
+approved target match
++
+technical Elongation rule
++
+outside excluded special-token spans
 → candidate
 
 recognizable
@@ -1335,6 +1364,16 @@ human eligibility validation
 human severity validation
 ```
 
+### Decision 13 — Frozen Canonical Targets
+
+```text
+elongation_targets.yaml v1: 20 approved canonical targets
+target-level approval ≠ occurrence-level eligibility
+observed variants = evidence only
+```
+
+Human Review theo sentence/context vẫn bắt buộc trước benchmark final.
+
 ---
 
 ## 39. Final Operational Pipeline
@@ -1342,11 +1381,13 @@ human severity validation
 ```text
 Canonical sentence from test.csv
 ↓
-Detect token candidates
+Match approved canonical target config v1
 ↓
-Find final alphabetic character
+Check technical rule / final alphabetic grapheme
 ↓
-Generate +3 elongation
+Exclude special-token spans
+↓
+Generate +3 candidate preview
 ↓
 Check recognizability / naturalness
 ↓
@@ -1372,7 +1413,7 @@ Freeze valid variants
 Core principle:
 
 ```text
-technically repeatable character
+approved target + technically repeatable character
 ≠
 automatically valid Elongation
 ```
