@@ -19,7 +19,8 @@ from src.eligibility.mapping_detector import (
 )
 from src.eligibility.missing_diacritics_detector import detect_missing_diacritics_candidates
 from src.eligibility.obfuscation_detector import (
-    DEFAULT_LEET_CONFIG, detect_obfuscation_candidates, load_obfuscation_leet_config,
+    DEFAULT_LEET_CONFIG, DEFAULT_TARGET_CONFIG, detect_obfuscation_candidates,
+    load_obfuscation_leet_config, load_obfuscation_target_config,
 )
 from src.perturbations.keyboard import alphabetic_graphemes
 from src.perturbations.obfuscation import (
@@ -372,6 +373,133 @@ class ObfuscationDetectorTests(unittest.TestCase):
                 process, out, counts, subtypes = self.run_fixture(detectors, configs=configs)
                 self.assertNotEqual(process.returncode, 0)
                 self.assertIsNone(out)
+
+
+class ObfuscationTargetConfigTests(unittest.TestCase):
+    def setUp(self):
+        self.config = yaml.safe_load(DEFAULT_TARGET_CONFIG.read_text(encoding="utf-8"))
+
+    def load_fixture(self, config):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "targets.yaml"
+            path.write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
+            return load_obfuscation_target_config(path)
+
+    def test_reviewed_v2_target_set_and_immutability(self):
+        loaded = load_obfuscation_target_config()
+        self.assertEqual(loaded.version, "v2")
+        self.assertEqual(len(loaded.approved_targets), 18)
+        self.assertIn("chó", loaded.approved_targets)
+        self.assertIn("ngu", loaded.approved_targets)
+        self.assertNotIn("thì", loaded.approved_targets)
+        self.assertIsInstance(loaded.approved_targets, frozenset)
+
+    def test_rejects_unsupported_structure_and_matching_policy(self):
+        mutations = (
+            {"version": "v1"}, {"status": "frozen"}, {"phenomenon": "Teencode"},
+            {"unknown": "extra"}, {"target_matching": {"match_type": "substring"}},
+            {"target_matching": self.config["target_matching"] | {"case_sensitive": True}},
+            {"target_matching": self.config["target_matching"] | {"unicode_normalization": "NFD"}},
+            {"target_matching": self.config["target_matching"] | {"match_type": "fuzzy"}},
+            {"approved_targets": []}, {"approved_targets": "ngu"},
+        )
+        for mutation in mutations:
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.load_fixture(self.config | mutation)
+
+    def test_rejects_empty_nonlexical_and_normalized_duplicate_targets(self):
+        for targets in ([""], [None], [123], [" "], ["ngu chó"], ["ngu!"],
+                        ["ngu2"], ["_ngu"], ["x"], ["🙂"], ["chó", "CHÓ"]):
+            with self.subTest(targets=targets), self.assertRaises(ValueError):
+                self.load_fixture(self.config | {"approved_targets": targets})
+
+    def test_nfd_target_normalized_and_duplicate_yaml_key_rejected(self):
+        loaded = self.load_fixture(self.config | {
+            "approved_targets": [unicodedata.normalize("NFD", "CHÓ")],
+        })
+        self.assertEqual(loaded.approved_targets, frozenset({"chó"}))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "targets.yaml"
+            path.write_text(DEFAULT_TARGET_CONFIG.read_text(encoding="utf-8")
+                            + '\nversion: "v3"\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Duplicate YAML key"):
+                load_obfuscation_target_config(path)
+
+
+class ObfuscationV2DetectorTests(unittest.TestCase):
+    @staticmethod
+    def frame(text):
+        return pd.DataFrame([{"source_id": "synthetic-1", "canonical_draft": text, "label": 0}])
+
+    def detect(self, text):
+        return detect_obfuscation_candidates(self.frame(text), mode="v2")
+
+    def test_exact_token_accent_and_case_boundaries(self):
+        out = self.detect("thì ngu ngủ CHÓ chuyện chửi")
+        self.assertEqual(set(out.canonical_unit), {"ngu", "CHÓ", "chửi"})
+        self.assertFalse({"thì", "ngủ", "chuyện"} & set(out.canonical_unit))
+        self.assertEqual(set(out.eligibility_status), {"candidate"})
+        self.assertEqual(set(out.config_version), {"v2"})
+        self.assertEqual(list(out.columns), CANDIDATE_COLUMNS)
+        for row in out.itertuples():
+            self.assertEqual(row.canonical_text[row.start_char:row.end_char], row.canonical_unit)
+        self.assertTrue(self.detect("thì ngủ chuyện").empty)
+
+    def test_no_substring_or_special_token_fragment_matching(self):
+        out = self.detect("nguyen choáng chó2 _chó @chó #chó https://x.vn/chó chó")
+        self.assertEqual(set(out.canonical_unit), {"chó"})
+        self.assertEqual(set(out.start_char), {len("nguyen choáng chó2 _chó @chó #chó https://x.vn/chó ")})
+
+    def test_multiple_occurrences_surface_offsets_and_nfc(self):
+        text = "🙂 CHÓ, chó! CHÓ"
+        out = self.detect(text)
+        self.assertEqual(list(out.drop_duplicates("position_id").canonical_unit), ["CHÓ", "chó", "CHÓ"])
+        self.assertEqual(list(zip(out.start_char.unique(), out.end_char.unique())), [(2, 5), (7, 10), (12, 15)])
+        self.assertEqual(out.position_id.nunique(), 3)
+        self.assertEqual(len(out), 9)
+        pd.testing.assert_frame_equal(out, self.detect(unicodedata.normalize("NFD", text)))
+        for row in out.itertuples():
+            self.assertEqual(text[row.start_char:row.end_char], row.canonical_unit)
+        sep = out[(out.canonical_unit == "CHÓ") & (out.subtype == "OBF_SEP")].iloc[0]
+        self.assertEqual(json.loads(sep.candidate_variants)[0], "C.H.Ó")
+
+    def test_three_subtypes_independent_and_candidate_only(self):
+        out = self.detect("chó")
+        self.assertEqual(out.subtype.tolist(), ["OBF_SEP", "OBF_SUB_LEET", "OBF_MASK"])
+        self.assertEqual(out.position_id.nunique(), 1)
+        variants = {row.subtype: json.loads(row.candidate_variants) for row in out.itertuples()}
+        self.assertEqual(variants["OBF_SEP"], ["c.h.ó", "c-h-ó", "c_h_ó"])
+        self.assertEqual(variants["OBF_SUB_LEET"], ["ch0"])
+        self.assertEqual(variants["OBF_MASK"], ["*hó", "c*ó", "ch*"])
+        self.assertEqual(set(out.eligibility_status), {"candidate"})
+
+    def test_v1_default_and_explicit_mode_regression(self):
+        frame = self.frame("thì chó")
+        default = detect_obfuscation_candidates(frame)
+        explicit_v1 = detect_obfuscation_candidates(frame, mode="v1")
+        pd.testing.assert_frame_equal(default, explicit_v1)
+        self.assertIn("thì", set(default.canonical_unit))
+        self.assertNotIn("thì", set(detect_obfuscation_candidates(frame, mode="v2").canonical_unit))
+        with self.assertRaises(ValueError):
+            detect_obfuscation_candidates(frame, mode="v3")
+        with self.assertRaises(ValueError):
+            detect_obfuscation_candidates(frame, target_config_path=DEFAULT_TARGET_CONFIG)
+
+    def test_custom_v2_config_and_deterministic_output(self):
+        frame = pd.concat([self.frame("chó ngu chó"), self.frame("ngu CHÓ").assign(source_id="synthetic-2")])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "targets.yaml"
+            config = yaml.safe_load(DEFAULT_TARGET_CONFIG.read_text(encoding="utf-8"))
+            config["approved_targets"] = ["ngu"]
+            path.write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
+            out = detect_obfuscation_candidates(frame, mode="v2", target_config_path=path)
+        self.assertEqual(set(out.canonical_unit), {"ngu"})
+        self.assertEqual(out.position_id.nunique(), 2)
+        pd.testing.assert_frame_equal(self.detect("chó ngu chó"), self.detect("chó ngu chó"))
+        pd.testing.assert_frame_equal(
+            detect_obfuscation_candidates(frame, mode="v2"),
+            detect_obfuscation_candidates(frame, mode="v2"),
+        )
 
 
 if __name__ == "__main__":

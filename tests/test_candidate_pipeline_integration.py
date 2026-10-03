@@ -22,7 +22,9 @@ from src.eligibility.mapping_detector import detect_mapping_candidates, load_map
 from src.eligibility.missing_diacritics_detector import detect_missing_diacritics_candidates
 from src.eligibility.keyboard_detector import detect_keyboard_candidates
 from src.eligibility.elongation_detector import detect_elongation_candidates
-from src.eligibility.obfuscation_detector import detect_obfuscation_candidates
+from src.eligibility.obfuscation_detector import (
+    detect_obfuscation_candidates, load_obfuscation_target_config,
+)
 from src.eligibility.spacing_detector import detect_spacing_candidates
 
 
@@ -329,8 +331,25 @@ class CandidatePipelineIntegrationTests(unittest.TestCase):
                 self.assertEqual(r.rule_id, rule_id)
 
     def test_frozen_config_and_workbook_hashes_unchanged(self):
-        self.assertEqual(len([p for p in self.before_hashes if p.endswith(".yaml")]), 6)
+        self.assertIn("configs/perturbations/obfuscation_substitution.yaml", self.before_hashes)
+        self.assertIn("configs/perturbations/obfuscation_targets_v2.yaml", self.before_hashes)
         self.assertEqual(resource_hashes(), self.before_hashes)
+
+    def test_explicit_v2_obfuscation_composes_with_common_candidate_schema(self):
+        v1 = self.outputs["obfuscation"]
+        v2 = detect_obfuscation_candidates(self.frame, mode="v2")
+        approved = load_obfuscation_target_config().approved_targets
+        self.assertFalse(v2.empty)
+        self.assertEqual(list(v2.columns), CANDIDATE_COLUMNS)
+        self.assertTrue(set(v2.position_id).issubset(set(v1.position_id)))
+        self.assertTrue(all(r.canonical_unit.casefold() in approved for r in v2.itertuples()))
+        self.assertNotIn("đẹp", set(v2.canonical_unit))
+        self.assertEqual(set(v2.eligibility_status), {"candidate"})
+        self.assertEqual(set(v2.config_version), {"v2"})
+        combined = pd.concat([self.outputs[name] for name in DETECTORS if name != "obfuscation"]
+                             + [v2], ignore_index=True)
+        self.assertEqual(list(combined.columns), CANDIDATE_COLUMNS)
+        self.assertFalse(combined.duplicated(RECORD_KEY).any())
 
 
 if __name__ == "__main__":
