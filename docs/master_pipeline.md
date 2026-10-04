@@ -754,49 +754,60 @@ note
 
 ## Goal
 
-Đo ảnh hưởng của **perturbation type**.
+Đo ảnh hưởng của **perturbation type** trên controlled variants, đồng thời tránh combinatorial explosion khi một source có nhiều eligible positions và mỗi position có nhiều valid variants.
 
-## Rule
+## Phân biệt Eligibility Detection và official Part 1 generation
 
-Source cần:
+**Eligibility Detection / Pilot Candidate Detection** phải phát hiện và giữ **tất cả candidate positions** theo từng `(source_id, phenomenon)`; Human Validation có thể xác nhận nhiều physical positions là eligible. Detector **không được** tự giới hạn kết quả còn một position chỉ vì Part 1 là single-position.
 
-```text
-E >= 1 eligible position
-```
+- `candidate` chỉ đáp ứng điều kiện kỹ thuật ban đầu, **không đồng nghĩa** với Human-Approved `eligible`.
+- Eligibility/Pilot Review Sample có thể lưu nhiều positions, nhiều subtype records và nhiều variant previews để phục vụ audit/Human QA; các outputs đó **không phải official Part 1 benchmark**.
+- Quy tắc chọn một position chỉ áp dụng tại bước **official Part 1 benchmark construction**, sau Eligibility Human Validation (xem Stage F và `docs/eligibility.md`).
 
-Nhưng Part 1 chỉ perturb:
+## Controlled Perturbation Generation Protocol
 
-```text
-exactly 1 selected eligible position
-```
+Với mỗi `(source_id, phenomenon)` được đưa vào official Part 1:
 
-Tại vị trí đó:
-- generate all valid variants theo operational rules.
+1. Tập hợp **tất cả physical positions đã được xác nhận safe eligible** cho phenomenon đó. Gọi `E` là số physical eligible positions (không đếm alternative variants hoặc subtype records thành positions độc lập). Source chỉ được sử dụng khi `E >= 1`.
+2. Chọn **đúng một physical eligible position** bằng quy tắc deterministic, model-independent được cố định trước inference (fixed seed/selection rule). Ghi lại selection rule, seed nếu có, và selected position ID/offsets trong manifest.
+3. Tại selected position, lấy/sinh **tất cả valid variants đã được phê duyệt** theo frozen Operational Rules và mapping/config version. Các alternatives khác nhau tại **cùng selected position** được phép trở thành nhiều variant rows.
+4. **Không perturb bất kỳ eligible position nào khác** trong cùng `(source_id, phenomenon)`. Mỗi generated sentence chỉ thay đổi **đúng một physical position** so với Final Canonical Reference.
+5. **Không tạo Cartesian product** giữa các positions, không sinh tổ hợp biến đổi nhiều positions và không lựa chọn position/variant theo classifier predictions, confidence hoặc error rate.
+6. Nếu selected position không có valid Human-Approved variant, không tự ý dùng candidate chưa duyệt hoặc cherry-pick position khác sau khi nhìn model outputs; phải giải quyết bằng một fallback/exclusion rule deterministic, được ghi nhận và freeze **trước inference**.
 
-Ví dụ:
+## Minh họa: hai eligible occurrences của cùng một target
 
 ```text
 Canonical:
-Mọi người không đi chơi à
+Tôi không thích nó và tôi không muốn gặp nó
 
-Selected position:
-không
+Teencode eligible positions:
+p1 = "không" (lần xuất hiện thứ nhất)
+p2 = "không" (lần xuất hiện thứ hai)
 
-Variants:
-Mọi người ko đi chơi à
-Mọi người hong đi chơi à
-Mọi người hok đi chơi à
-Mọi người khum đi chơi à
+Giả sử deterministic selection chọn p1. Official Part 1 variants:
+Tôi khum thích nó và tôi không muốn gặp nó
+Tôi hong thích nó và tôi không muốn gặp nó
+Tôi hok thích nó và tôi không muốn gặp nó
+Tôi hem thích nó và tôi không muốn gặp nó
 ```
 
-## Variant validation
+Chỉ bốn valid alternatives tại `p1` được giữ (theo frozen approved mapping trong ví dụ); không tiếp tục sinh variants ở `p2` cho cùng Part 1 source/phenomenon instance, và không biến đổi `p1` + `p2` đồng thời.
 
-Kiểm:
+## Implementation invariants / acceptance checks
 
-- đúng phenomenon;
-- meaning preserved;
-- label preserved;
-- không sinh thêm phenomenon ngoài ý muốn.
+```text
+For each (source_id, phenomenon), selected physical position count == 1.
+```
+
+Invariant trên áp dụng cho **mỗi instance đã đưa vào official Part 1** (`E >= 1` và có approved output). Nhiều rows/variants có cùng `selected_position_id` là hợp lệ; nhiều `selected_position_id` trong cùng `(source_id, phenomenon)` là không hợp lệ.
+
+Kiểm tra thêm:
+
+- Mọi emitted variant của một instance cùng tham chiếu selected position đã freeze, Final Canonical và ground-truth label không đổi.
+- Chỉ selected physical span được thay đổi; mọi span khác giữ nguyên. Không xuất hiện mixed/unintended phenomenon.
+- Mỗi variant đúng frozen Operational Rules, meaning và label được Human Validation xác nhận.
+- Freeze selected source IDs, position/offsets, deterministic selection rule/seed, mapping/config version, generator/rule IDs, approved variants và generation metadata **trước khi chạy model**; dùng **cùng một benchmark** cho PhoBERT, ViSoBERT và XLM-R.
 
 ## Suggested output schema
 
@@ -805,66 +816,62 @@ variant_id
 source_id
 phenomenon
 canonical_text
-target_position
+selected_position_id
+start_char
+end_char
 variant_text
 rule_id
+mapping_or_config_version
 label
 validation_status
+selection_rule
+selection_seed
 ```
 
 ---
 
 # 17. Stage K — Source-Balanced Weighting
 
-Do số variants/source khác nhau, không dùng unweighted variant F1 làm metric chính.
+Các source có thể có số valid variants khác nhau **tại một selected position**, nên không dùng unweighted variant F1 làm metric chính và không cho source có nhiều alternatives chi phối kết quả.
 
-Nếu source i có `n_i` variants:
+Trong một phenomenon's frozen Part 1 subset, nếu source `i` có `n_i >= 1` **valid generated variants** tại position đã chọn, gán cho từng variant `j`:
 
 ```text
 weight_ij = 1 / n_i
+
+sum_j(weight_ij) = 1   (for every included source i)
 ```
 
-Khi đó:
-
-```text
-total weight của mỗi source = 1
-```
+Trọng số được dùng khi tổng hợp weighted confusion counts trước khi tính Per-class F1 và **Source-Balanced Macro-F1 (SB-Macro-F1)**. Một source có 1 variant hay 10 variants đều có tổng đóng góp bằng 1. Canonical subset chỉ có một original Canonical Reference trên mỗi source trong cùng population.
 
 Metric chính:
 
-> Source-Balanced Macro-F1 (SB-Macro-F1)
+> Perturbed Source-Balanced Macro-F1 (SB-Macro-F1).
 
-Có thể giữ unweighted variant F1 như diagnostic metric, nhưng không thay metric chính.
+Unweighted variant F1 có thể báo cáo như diagnostic metric, nhưng **không thay thế** metric chính. Không lấy số variant rows làm số source độc lập.
 
 ---
 
 # 18. Stage L — C3 Part 1 Robustness
 
-Với từng phenomenon và model:
+Với **từng phenomenon và từng frozen C1 classifier**, đánh giá Canonical và Perturbed trên **chính cùng source population** được giữ lại trong frozen Part 1 benchmark:
 
 ```text
-Canonical subset
-→ classifier
-→ Canonical Macro-F1
+Same selected source population
+├── One Final Canonical Reference per source
+│   → frozen C1 classifier
+│   → Canonical Macro-F1
+└── All approved variants at ONE selected position per source
+    → SAME frozen C1 classifier
+    → Perturbed Source-Balanced Macro-F1
 ```
-
-và:
-
-```text
-Perturbed variants
-→ same classifier
-→ SB-Macro-F1
-```
-
-Robustness Drop:
 
 ```text
 Robustness Drop
-=
-Canonical F1
--
-Perturbed SB-F1
+= Canonical Macro-F1 - Perturbed Source-Balanced Macro-F1
 ```
+
+Báo cáo thêm Per-class F1 và Prediction Flip Rate theo C3 methodology. Ba model PhoBERT, ViSoBERT và XLM-R phải nhận **cùng** frozen benchmark (source IDs, selected positions, approved variants, mapping/config version và generation metadata), không tạo hoặc chọn lại variants theo từng model.
 
 Không dùng:
 
@@ -872,7 +879,7 @@ Không dùng:
 Official Test F1 - Perturbed subset F1
 ```
 
-vì khác source population.
+vì khác source population. Không điều chỉnh selected position hoặc variant set sau khi quan sát predictions/model performance.
 
 ---
 
