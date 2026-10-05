@@ -6,6 +6,16 @@
 
 > **M9B — target-restricted proposal v2:** Detector v1 (mặc định) đề xuất kỹ thuật trên mọi token biến đổi được, nên có thể sinh candidate cho từ thông thường như `thì`. Chế độ `mode="v2"` chỉ đề xuất SEP/LEET/MASK khi toàn bộ token canonical khớp một target đã được Human Review approve trong [`obfuscation_targets_v2.yaml`](../../configs/perturbations/obfuscation_targets_v2.yaml), sau NFC và casefold; không khớp substring, bỏ dấu hay mở rộng từ vựng. Surface và offset của token gốc được giữ trong candidate; các operator v1 vẫn được dùng. **Target approval**, **occurrence eligibility** theo ngữ cảnh và **individual variant eligibility** là ba quyết định riêng; detector chỉ xuất `candidate`. Đây là thiết kế benchmark có phạm vi target được review, không phải kết luận rằng từ trung tính không thể bị obfuscate.
 
+
+Ở đầu file cũng nên thêm một note ngắn:
+
+```markdown
+> **M9E MASK refinement — 2026-10-05:** Human Review cho thấy initial-grapheme
+> MASK có systematic low recognizability. Từ lần generation tiếp theo,
+> OBF_MASK chỉ mask một non-initial grapheme, phải giữ initial grapheme
+> anchor và còn ít nhất 2 visible graphemes. Historical M9D/M9E v2
+> artifacts được giữ nguyên làm evidence cho quyết định refinement này.
+
 ## 1. Definition
 
 Trong phạm vi đề tài, **Obfuscation** là hiện tượng làm biến dạng surface form của một canonical token bằng các cơ chế **character-level có dấu hiệu hình thức rõ**, sao cho:
@@ -608,29 +618,58 @@ Không dùng thêm nhiều masking symbols trong v1.
 
 ---
 
-## 21. MASK Part 1 Rule
+## 21. MASK Part 1 Rule - M9E-refined
 
-Trong Part 1:
+M9E Human Review cho thấy masking grapheme đầu tiên tạo ra một
+systematic recognizability problem: việc mất initial grapheme anchor
+khiến nhiều variant khó phục hồi hoặc phụ thuộc quá mạnh vào context.
+
+Vì vậy, với lần generation tiếp theo:
 
 ```text
 1 selected token
-→ replace exactly 1 grapheme with "*"
-```
+→ replace exactly 1 non-initial grapheme with "*"
 
-Ví dụ:
+Các invariant bắt buộc:
+- preserve grapheme đầu tiên của canonical target;
+- chỉ mask đúng 1 grapheme;
+- sau masking phải còn ít nhất 2 grapheme quan sát được;
+- không thay đổi phần ngoài selected target span.
 
-```text
-địt → đ*t
-mẹ → m*
-```
+Do đó:
+target có < 3 grapheme
+→ not eligible for OBF_MASK
 
-Không dùng:
+Ví dụ được phép:
+chửi → c*ửi
+chửi → ch*i
+chửi → chử*
 
-```text
-địt → ***
-```
+bọn  → b*n
+bọn  → bọ*
 
-vì lexical identity bị mất quá nhiều.
+chết → ch*t
+chết → chế*
+
+Không generate:
+chửi → *hửi
+địt  → *ịt
+bọn  → *ọn
+chó  → *hó
+chết → *hết
+lồn  → *ồn
+ngu  → *gu
+sủa  → *ủa
+
+Các target quá ngắn cũng không dùng MASK:
+đĩ → đ*
+đụ → đ*
+ỉa → ỉ*
+
+Final-grapheme masking không bị cấm cứng. Các dạng như bọ*, chế*,
+chử* vẫn là candidate và tiếp tục đi qua Human Review.
+Các artifact M9D/M9E v2 đã sinh theo rule cũ được giữ nguyên làm
+historical evidence và không retroactively rewrite.
 
 ---
 
