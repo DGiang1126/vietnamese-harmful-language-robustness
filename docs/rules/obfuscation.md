@@ -29,7 +29,7 @@ digit / non-alphabetic symbol substitution
 masking
 ```
 
-````
+```
 
 Ví dụ:
 
@@ -679,7 +679,7 @@ Cả:
 OBF_SEP
 OBF_SUB_LEET
 OBF_MASK
-````
+```
 
 đều tuân theo:
 
@@ -1209,10 +1209,12 @@ bọn  → b*n
 Không dùng trong official generation tiếp theo:
 chửi → *hửi
 địt → *ịt
-bọn → _ọn
-đĩ → đ_
+bọn → *ọn
+đĩ → đ*
 đụ → đ*
 ỉa → ỉ*
+
+Final-grapheme masking vẫn được phép nếu thỏa §21 và Human Review xác nhận recognizability.
 
 ---
 
@@ -1872,6 +1874,8 @@ initial-grapheme MASK
 
 target with < 3 graphemes
 → not eligible for OBF_MASK
+
+Final-grapheme MASK vẫn là candidate và tiếp tục cần Human Review.
 
 ---
 
