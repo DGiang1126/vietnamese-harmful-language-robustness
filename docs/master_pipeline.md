@@ -769,11 +769,67 @@ note
 Với mỗi `(source_id, phenomenon)` được đưa vào official Part 1:
 
 1. Tập hợp **tất cả physical positions đã được xác nhận safe eligible** cho phenomenon đó. Gọi `E` là số physical eligible positions (không đếm alternative variants hoặc subtype records thành positions độc lập). Source chỉ được sử dụng khi `E >= 1`.
-2. Chọn **đúng một physical eligible position** bằng quy tắc deterministic, model-independent được cố định trước inference (fixed seed/selection rule). Ghi lại selection rule, seed nếu có, và selected position ID/offsets trong manifest.
+2. Chọn **đúng một physical eligible position** bằng frozen policy **Stable Hash Selection `part1-v1`** được định nghĩa bên dưới. Policy này deterministic và model-independent; **không dùng random seed**.
 3. Tại selected position, lấy/sinh **tất cả valid variants đã được phê duyệt** theo frozen Operational Rules và mapping/config version. Các alternatives khác nhau tại **cùng selected position** được phép trở thành nhiều variant rows.
 4. **Không perturb bất kỳ eligible position nào khác** trong cùng `(source_id, phenomenon)`. Mỗi generated sentence chỉ thay đổi **đúng một physical position** so với Final Canonical Reference.
 5. **Không tạo Cartesian product** giữa các positions, không sinh tổ hợp biến đổi nhiều positions và không lựa chọn position/variant theo classifier predictions, confidence hoặc error rate.
 6. Nếu selected position không có valid Human-Approved variant, không tự ý dùng candidate chưa duyệt hoặc cherry-pick position khác sau khi nhìn model outputs; phải giải quyết bằng một fallback/exclusion rule deterministic, được ghi nhận và freeze **trước inference**.
+
+## Frozen Part 1 Position Selection — Stable Hash (`part1-v1`)
+
+Position selection chỉ được áp dụng tại **Part 1 builder**, sau Eligibility Detection và Human Validation. Eligibility Detector vẫn phải giữ toàn bộ candidate/eligible positions; detector **không được** áp dụng hash selection hoặc cắt xuống một position.
+
+Với mỗi `(source_id, phenomenon)`:
+
+1. Lấy toàn bộ Human-Approved eligible **physical positions**.
+2. Sort ổn định theo tuple:
+
+```text
+(start_char, end_char, position_id)
+```
+
+Trong đó `start_char` và `end_char` được so sánh theo giá trị số; `position_id` là tie-breaker ổn định.
+3. Freeze:
+
+```text
+selection_version = part1-v1
+```
+
+4. Tạo exact UTF-8 key:
+
+```text
+source_id|phenomenon|part1-v1
+```
+
+Không thêm whitespace, seed, model name, label, subtype, prediction hoặc runtime-dependent value vào key.
+5. Tính:
+
+```text
+digest = SHA-256(UTF-8(key))
+H = integer value of the full SHA-256 digest
+```
+
+Tương đương implementation:
+
+```text
+H = int(sha256(key.encode("utf-8")).hexdigest(), 16)
+```
+
+6. Với `E = len(sorted_positions)`:
+
+```text
+selected_index = H % E
+selected_position = sorted_positions[selected_index]
+```
+
+Index là **zero-based**.
+7. Sau khi position đã được chọn, giữ tất cả approved valid variants gắn với đúng physical position đó; loại variants thuộc các position còn lại khỏi official Part 1 instance.
+
+Đây là **stable hash selection**, không phải random sampling mỗi lần chạy. Vì vậy Part 1 position selection **không dùng `random.seed(...)` hay `selection_seed`**. Khi `source_id`, `phenomenon`, `selection_version = part1-v1` và eligible-position set không đổi, rerun phải chọn cùng position. Thêm/bớt source khác trong dataset không được làm thay đổi selection của source hiện tại.
+
+Không dùng `first position` làm policy vì sẽ tạo systematic positional bias về đầu câu. Không dùng classifier prediction, confidence, error rate hoặc bất kỳ model output nào để chọn position.
+
+Lưu ý: `E = 1, 2, 3, ...` chỉ là số lượng eligible physical positions sau sorting; không có ánh xạ cố định kiểu `E=2 → p2`. Position được chọn phụ thuộc stable hash riêng của từng `(source_id, phenomenon)`.
 
 ## Minh họa: hai eligible occurrences của cùng một target
 
@@ -807,7 +863,7 @@ Kiểm tra thêm:
 - Mọi emitted variant của một instance cùng tham chiếu selected position đã freeze, Final Canonical và ground-truth label không đổi.
 - Chỉ selected physical span được thay đổi; mọi span khác giữ nguyên. Không xuất hiện mixed/unintended phenomenon.
 - Mỗi variant đúng frozen Operational Rules, meaning và label được Human Validation xác nhận.
-- Freeze selected source IDs, position/offsets, deterministic selection rule/seed, mapping/config version, generator/rule IDs, approved variants và generation metadata **trước khi chạy model**; dùng **cùng một benchmark** cho PhoBERT, ViSoBERT và XLM-R.
+- Freeze selected source IDs, position/offsets, `selection_version = part1-v1`, exact stable-hash selection key/rule, mapping/config version, generator/rule IDs, approved variants và generation metadata **trước khi chạy model**; dùng **cùng một benchmark** cho PhoBERT, ViSoBERT và XLM-R.
 
 ## Suggested output schema
 
@@ -825,7 +881,10 @@ mapping_or_config_version
 label
 validation_status
 selection_rule
-selection_seed
+selection_version
+selection_key
+selection_hash_sha256
+selected_index
 ```
 
 ---
