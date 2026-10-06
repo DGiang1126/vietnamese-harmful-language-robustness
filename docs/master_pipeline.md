@@ -762,13 +762,36 @@ note
 
 - `candidate` chỉ đáp ứng điều kiện kỹ thuật ban đầu, **không đồng nghĩa** với Human-Approved `eligible`.
 - Eligibility/Pilot Review Sample có thể lưu nhiều positions, nhiều subtype records và nhiều variant previews để phục vụ audit/Human QA; các outputs đó **không phải official Part 1 benchmark**.
+- Candidate detectors giữ toàn bộ candidate physical positions, subtype records và alternative candidate variants trong output audit với `eligibility_status = candidate`; detector không chạy Stable Hash hay đưa ra final Human Approval.
 - Quy tắc chọn một position chỉ áp dụng tại bước **official Part 1 benchmark construction**, sau Eligibility Human Validation (xem Stage F và `docs/eligibility.md`).
+
+## Canonical phenomenon IDs và authority cho C3 Part 1
+
+Giá trị `phenomenon` trong detector output là ID canonical duy nhất được dùng trong Part 1 selection key và manifest:
+
+| Phenomenon | Canonical `phenomenon` ID | Subtypes |
+| --- | --- | --- |
+| Teencode | `teencode` | Không có |
+| Abbreviation | `abbreviation` | Không có |
+| Missing Diacritics | `missing_diacritics` | Không có |
+| Keyboard / Input Error | `keyboard_error` | `KEY_DUP`, `KEY_IME` |
+| Elongation | `elongation` | Không có |
+| Obfuscation | `obfuscation` | `OBF_SEP`, `OBF_SUB_LEET`, `OBF_MASK` |
+| Spacing Manipulation | `spacing_manipulation` | `SPLIT`, `MERGE` |
+
+Chỉ bảy ID trên được thay vào `phenomenon` trong `source_id|phenomenon|part1-v1` và trường `phenomenon` của manifest. Không dùng CLI aliases (`keyboard`, `spacing`), YAML display strings (`Elongation`, `Obfuscation`, `Spacing Manipulation`) hoặc subtype IDs làm phenomenon ID. `docs/master_pipeline.md` là authority chung cho **chọn physical position** của Part 1; `docs/rules/<phenomenon>.md` là authority cho eligibility, transformation mechanism, subtype và valid variant generation của từng phenomenon.
+
+Đơn vị chọn position luôn là `(source_id, phenomenon)`, không phải `(source_id, phenomenon, subtype)`. Physical position được nhận diện ở cấp phenomenon bằng `source_id`, `phenomenon`, `start_char`, `end_char`, `position_id`; nó có thể là một token hoặc một approved multi-token span (ví dụ Abbreviation/MERGE). `position_id` hiện được tạo không có subtype trong physical identity. Nhiều subtype records hoặc nhiều alternatives cùng span vẫn chỉ là **một** physical position trong `E`. Subtype chỉ mô tả transformation family, variant generation và reporting/diagnostic strata; nó không chọn position độc lập.
+
+Ví dụ tại `source_id = test_x`, token `đẹp` có thể có `KEY_DUP → đẹpp` và `KEY_IME → ddepj` nếu cả hai variant được Human-Approved. Đây là hai variant rows của cùng một `keyboard_error` physical position. Stable Hash chạy **một lần** với `test_x|keyboard_error|part1-v1`; mỗi generated sentence chỉ dùng một subtype operation tại selected position.
+
+Các resources hiện có giữ nguyên: Teencode dùng `configs/perturbations/teencode.yaml`; Abbreviation dùng `configs/perturbations/abbreviation.yaml`; Elongation dùng `configs/perturbations/elongation_targets.yaml`; Obfuscation dùng `configs/perturbations/obfuscation_substitution.yaml` và `configs/perturbations/obfuscation_targets_v2.yaml`; Spacing dùng `configs/perturbations/spacing_split_targets.yaml` và `configs/perturbations/spacing_merge.yaml`. Missing Diacritics dùng deterministic operational rule, không cần YAML; Keyboard / Input Error dùng frozen deterministic operational rules, hiện không cần YAML. Không tạo YAML mới chỉ để đồng nhất cấu trúc; khác biệt cấu trúc config không làm thay đổi Part 1 selection contract.
 
 ## Controlled Perturbation Generation Protocol
 
 Với mỗi `(source_id, phenomenon)` được đưa vào official Part 1:
 
-1. Tập hợp **tất cả physical positions đã được xác nhận safe eligible** cho phenomenon đó. Gọi `E` là số physical eligible positions (không đếm alternative variants hoặc subtype records thành positions độc lập). Source chỉ được sử dụng khi `E >= 1`.
+1. Tập hợp **tất cả physical positions đã được xác nhận safe eligible** cho phenomenon đó và deduplicate theo physical identity. Gọi `E` là số physical eligible positions (không đếm alternative variants hoặc subtype records thành positions độc lập). Source chỉ được sử dụng khi `E >= 1`.
 2. Chọn **đúng một physical eligible position** bằng frozen policy **Stable Hash Selection `part1-v1`** được định nghĩa bên dưới. Policy này deterministic và model-independent; **không dùng random seed**.
 3. Tại selected position, lấy/sinh **tất cả valid variants đã được phê duyệt** theo frozen Operational Rules và mapping/config version. Các alternatives khác nhau tại **cùng selected position** được phép trở thành nhiều variant rows.
 4. **Không perturb bất kỳ eligible position nào khác** trong cùng `(source_id, phenomenon)`. Mỗi generated sentence chỉ thay đổi **đúng một physical position** so với Final Canonical Reference.
@@ -781,7 +804,7 @@ Position selection chỉ được áp dụng tại **Part 1 builder**, sau Eligi
 
 Với mỗi `(source_id, phenomenon)`:
 
-1. Lấy toàn bộ Human-Approved eligible **physical positions**.
+1. Lấy toàn bộ Human-Approved eligible **physical positions** duy nhất ở cấp phenomenon, độc lập với subtype.
 2. Sort ổn định theo tuple:
 
 ```text

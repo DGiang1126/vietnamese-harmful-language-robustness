@@ -1142,7 +1142,7 @@ Do đó toàn câu không phải pure Obfuscation v1 và không dùng làm pure 
 
 # Part 1
 
-## 42. Part 1 tách theo Subtype
+## 42. Part 1 variant generation tách theo Subtype
 
 Controlled Part 1 tách:
 
@@ -1152,7 +1152,7 @@ Part 1B — SUB_LEET
 Part 1C — MASK
 ```
 
-Không combine subtype trong cùng một Part 1 variant.
+Các phần 1A/1B/1C quy định cơ chế sinh variant và reporting theo subtype, **không** chọn ba positions riêng. Trong official C3 Part 1, Stable Hash theo `docs/master_pipeline.md` chạy đúng một lần cho `(source_id, obfuscation)`; subtype không nằm trong selection key. Nhiều approved subtype variants có thể cùng gắn với một selected physical position và được giữ thành các variant rows riêng. Mỗi generated sentence chỉ chứa một subtype operation; không combine SEP + SUB_LEET + MASK trong cùng câu.
 
 ## 43. Part 1A — SEP
 
@@ -1231,6 +1231,8 @@ Nhưng:
 ```
 
 Nhiều variants không làm tăng số eligible positions.
+
+Nhiều subtype records tại cùng token cũng không làm tăng số physical eligible positions của Part 1.
 
 ---
 
@@ -1903,6 +1905,8 @@ Part 1B — SUB_LEET
 Part 1C — MASK
 ```
 
+Đây là ba nhánh generation/reporting sau **một lần** chọn physical position ở cấp `obfuscation` theo `docs/master_pipeline.md`, không phải ba lần Stable Hash selection.
+
 ## Decision 13 — Severity
 
 Tách:
@@ -2014,11 +2018,12 @@ OBF_MASK
 └─ human review
 ────────────────────────────────
 ↓
-Safe eligible positions by subtype
+Safe eligible physical positions (subtype records retained)
 ↓
-Part 1A — SEP
-Part 1B — SUB_LEET
-Part 1C — MASK
+One Stable Hash selection for (source_id, obfuscation)
+↓
+Part 1A — SEP / Part 1B — SUB_LEET / Part 1C — MASK
+(separate approved variant rows at the selected position)
 ↓
 Source-Balanced evaluation
 ↓

@@ -385,7 +385,7 @@ Canonical:
 Sau 1 tháng chia tay, con chó vẫn ở đây.
 ```
 
-Ba independent Part 1 variants có thể là:
+Ba MERGE positions khả dĩ và các variant tương ứng là:
 
 ```text
 Sau 1tháng chia tay, con chó vẫn ở đây.
@@ -393,7 +393,7 @@ Sau 1 tháng chiatay, con chó vẫn ở đây.
 Sau 1 tháng chia tay, conchó vẫn ở đây.
 ```
 
-Không merge cả ba vị trí cùng lúc trong Part 1.
+Trong một official Part 1 instance, Stable Hash ở cấp `spacing_manipulation` chọn **đúng một** trong các physical positions này; chỉ variant tại selected position được giữ. Không merge cả ba vị trí cùng lúc.
 
 ---
 
@@ -732,6 +732,8 @@ Các character giữ nguyên case.
 ## 29. Part 1 — Single-operation Robustness
 
 Part 1 chỉ áp dụng **một spacing operation tại một eligible position**.
+
+Official C3 Part 1 dùng Stable Hash của `docs/master_pipeline.md` đúng một lần cho `(source_id, spacing_manipulation)`, không chọn riêng theo subtype. SPLIT token positions và approved MERGE spans cùng thuộc một tập physical positions ở cấp phenomenon; subtype không nằm trong selection key. Sau khi chọn một physical position, chỉ giữ approved subtype variants gắn với position đó thành các variant rows riêng. Mỗi generated sentence chỉ dùng một operation; không combine SPLIT + MERGE.
 
 Operation có thể là:
 
@@ -1451,11 +1453,11 @@ non-whitespace separator
 
 ```text
 1 selected position
-→ exactly 1 subtype
-→ exactly 1 spacing operation
+→ each emitted variant uses exactly 1 subtype
+→ exactly 1 spacing operation in that sentence
 ```
 
-Không combine SPLIT và MERGE trong cùng Part 1 variant.
+Stable Hash chọn position một lần ở cấp `spacing_manipulation`; không chọn một SPLIT position rồi chọn thêm một MERGE position. Không combine SPLIT và MERGE trong cùng Part 1 variant.
 
 ### Decision 8 — Severity tách theo subtype
 
