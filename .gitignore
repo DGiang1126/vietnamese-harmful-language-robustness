@@ -56,4 +56,15 @@ __pycache__/
 # Interim research data - keep locally for now
 data/interim/*.xlsx
 data/interim/*.csv
+data/interim/**/*.json
+data/interim/**/*.ndjson
 data/interim/pilot/
+
+!data/interim/canonical_review/
+!data/interim/canonical_review/final/
+!data/interim/canonical_review/final/pilot200_canonical_final_v1.csv
+
+!data/interim/obfuscation_v2_m9e/
+!data/interim/obfuscation_v2_m9e/final/
+!data/interim/obfuscation_v2_m9e/final/*.csv
+!data/interim/obfuscation_v2_m9e/final/*.json
