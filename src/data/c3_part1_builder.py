@@ -69,7 +69,7 @@ def validate_input(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
     """Validate ALL rows, including positions later not selected. Never filter silently."""
     prepared = []
     seen_rows, seen_variants = set(), set()
-    group_references, position_offsets, span_ids = {}, {}, {}
+    group_references, source_references, position_offsets, span_ids = {}, {}, {}, {}
     for number, raw in enumerate(rows, 1):
         row = dict(raw)
         missing = [column for column in REQUIRED if column not in row]
@@ -106,6 +106,12 @@ def validate_input(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
         if group in group_references and group_references[group] != reference:
             raise BuildValidationError(f"Row {number}: inconsistent canonical/label within group")
         group_references[group] = reference
+        source = row["source_id"]
+        if source in source_references and source_references[source] != reference:
+            raise BuildValidationError(
+                f"Row {number}: inconsistent canonical_text/label across phenomena for source_id {source!r}"
+            )
+        source_references[source] = reference
         identity = (*group, row["position_id"])
         span = (*group, start, end)
         if identity in position_offsets and position_offsets[identity] != (start, end):

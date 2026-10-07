@@ -151,6 +151,55 @@ def test_inconsistent_reference_rejected():
         build_part1(rows)
 
 
+def test_cross_phenomenon_label_mismatch_rejected():
+    source = "synthetic_shared_label"
+    teencode = fixture_rows("teencode", source)
+    abbreviation = fixture_rows("abbreviation", source)
+    for row in abbreviation:
+        row["label"] = "1"
+    assert {row["label"] for row in teencode} == {"2"}
+    assert {row["label"] for row in abbreviation} == {"1"}
+    with pytest.raises(BuildValidationError, match="across phenomena for source_id"):
+        build_part1(teencode + abbreviation)
+
+
+def test_cross_phenomenon_canonical_mismatch_rejected():
+    source = "synthetic_shared_canonical"
+    teencode = fixture_rows("teencode", source)
+    abbreviation = fixture_rows("abbreviation", source)
+    for row in abbreviation:
+        canonical = row["canonical_text"] + "!"
+        start, end = row["start_char"], row["end_char"]
+        row["canonical_text"] = canonical
+        row["generated_variant_sentence"] = canonical[:start] + row["variant"] + canonical[end:]
+    assert {row["canonical_text"] for row in teencode} == {"chui chui chui"}
+    assert {row["canonical_text"] for row in abbreviation} == {"chui chui chui!"}
+    assert all(row["generated_variant_sentence"] ==
+               row["canonical_text"][:row["start_char"]] + row["variant"] +
+               row["canonical_text"][row["end_char"]:] for row in abbreviation)
+    with pytest.raises(BuildValidationError, match="across phenomena for source_id"):
+        build_part1(teencode + abbreviation)
+
+
+def test_keyboard_subtypes_share_one_physical_position():
+    canonical = "đẹp thật"
+    rows = [dict(source_id="synthetic_keyboard", phenomenon="keyboard_error", label="1",
+                 position_id="keyboard_p0", start_char=0, end_char=3,
+                 canonical_text=canonical, matched_surface="đẹp", variant=variant,
+                 generated_variant_sentence=variant + canonical[3:], subtype=subtype,
+                 final_decision="approved")
+            for subtype, variant in (("KEY_DUP", "đẹpp"), ("KEY_IME", "ddepj"))]
+    build = build_part1(rows)
+    assert len(build.manifest) == 1
+    assert build.manifest[0]["eligible_physical_position_count"] == 1
+    assert build.manifest[0]["selected_variant_count"] == 2
+    assert {(row["start_char"], row["end_char"], row["position_id"])
+            for row in build.variants} == {(0, 3, "keyboard_p0")}
+    assert {row["subtype"] for row in build.variants} == {"KEY_DUP", "KEY_IME"}
+    assert all(row["variant_weight"] == 0.5 for row in build.variants)
+    assert sum(row["variant_weight"] for row in build.variants) == 1
+
+
 @pytest.mark.parametrize("corruption", ["leak", "omit", "weight", "manifest"])
 def test_output_audit_detects_corruption(corruption):
     rows = fixture_rows()
