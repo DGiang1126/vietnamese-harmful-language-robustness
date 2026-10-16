@@ -73,3 +73,23 @@ def mask_variants(token: str) -> list[str]:
     return ["".join(graphemes[:position]) + MASK_SYMBOL
             + "".join(graphemes[position + 1:])
             for position in range(len(graphemes))]
+
+
+
+def mask_variants_refined(token: str) -> list[str]:
+    """M9E-refined MASK operator for future generation.
+
+    Preserve the initial grapheme, mask exactly one non-initial
+    grapheme, and leave at least two visible graphemes.
+    """
+    graphemes = alphabetic_graphemes(token)
+
+    if len(graphemes) < 3:
+        return []
+
+    return [
+        "".join(graphemes[:position])
+        + MASK_SYMBOL
+        + "".join(graphemes[position + 1:])
+        for position in range(1, len(graphemes))
+    ]

@@ -24,7 +24,7 @@ from src.eligibility.obfuscation_detector import (
 )
 from src.perturbations.keyboard import alphabetic_graphemes
 from src.perturbations.obfuscation import (
-    MASK_SYMBOL, SEPARATORS, leet_variants, mask_variants, separator_variants,
+    MASK_SYMBOL, SEPARATORS, leet_variants, mask_variants, separator_variants, mask_variants_refined
 )
 
 
@@ -324,15 +324,18 @@ class ObfuscationDetectorTests(unittest.TestCase):
         all_obfuscation = [v for key, values in families.items() if key[1] == "obfuscation" for v in values]
         self.assertFalse({"ng u", "d!t", "djt", "đ.i.t", "***"}.intersection(all_obfuscation))
 
-    def run_fixture(self, detectors, *, text="địt", configs=None):
+    def run_fixture(self, detectors, *, text="địt", configs=None, extra_args=None,
+                    text_col="canonical_draft"):
         with tempfile.TemporaryDirectory() as tmp:
             source, output, counts, subtypes = [Path(tmp) / name for name in ("in.csv", "out.csv", "counts.csv", "subtypes.csv")]
-            self.frame(text).to_csv(source, index=False)
+            self.frame(text).rename(columns={"canonical_draft": text_col}).to_csv(source, index=False)
             command = [sys.executable, str(ROOT / "scripts/05_run_eligibility.py"),
                        "--input", str(source), "--output", str(output), "--counts-output", str(counts),
                        "--subtype-counts-output", str(subtypes), "--detectors", *detectors]
             if configs:
                 command += ["--configs", *configs]
+            if extra_args:
+                command += extra_args
             process = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
             frames = [pd.read_csv(p, dtype={"source_id": str}) if p.exists() else None for p in (output, counts, subtypes)]
             return process, *frames
@@ -373,6 +376,96 @@ class ObfuscationDetectorTests(unittest.TestCase):
                 process, out, counts, subtypes = self.run_fixture(detectors, configs=configs)
                 self.assertNotEqual(process.returncode, 0)
                 self.assertIsNone(out)
+
+    def test_runner_explicit_v2_refined_flags_and_final_canonical_column(self):
+        text = "thì chửi đĩ ngủ đẹp"
+        process, out, counts, subtypes = self.run_fixture(
+            ["obfuscation"], text=text, text_col="final_canonical",
+            extra_args=["--text-col", "final_canonical", "--obfuscation-mode", "v2",
+                        "--obfuscation-mask-policy", "m9e_refined"],
+        )
+        self.assertEqual(process.returncode, 0, process.stderr)
+        frame = self.frame(text).rename(columns={"canonical_draft": "final_canonical"})
+        expected = detect_obfuscation_candidates(
+            frame, text_col="final_canonical", mode="v2", mask_policy="m9e_refined",
+        )
+        pd.testing.assert_frame_equal(expected, out, check_dtype=False)
+        self.assertEqual(set(out.canonical_unit), {"chửi", "đĩ"})
+        self.assertEqual(self.families(out[out.canonical_unit == "chửi"])["OBF_MASK"],
+                         ["c*ửi", "ch*i", "chử*"])
+        self.assertNotIn("OBF_MASK", set(out[out.canonical_unit == "đĩ"].subtype))
+        self.assertEqual(set(out.eligibility_status), {"candidate"})
+        self.assertEqual(counts.candidate_records.sum(), len(out))
+        self.assertEqual(subtypes.candidate_variants.sum(), out.num_candidate_variants.sum())
+        self.assertIn("Obfuscation mode: v2", process.stdout)
+        self.assertIn("Obfuscation MASK policy: m9e_refined", process.stdout)
+
+    def test_runner_v2_default_mask_policy_remains_historical(self):
+        process, out, _, _ = self.run_fixture(
+            ["obfuscation"], text="chửi đĩ", extra_args=["--obfuscation-mode", "v2"],
+        )
+        self.assertEqual(process.returncode, 0, process.stderr)
+        expected = detect_obfuscation_candidates(self.frame("chửi đĩ"), mode="v2")
+        pd.testing.assert_frame_equal(expected, out, check_dtype=False)
+        self.assertEqual(self.families(out[out.canonical_unit == "đĩ"])["OBF_MASK"], ["*ĩ", "đ*"])
+        self.assertIn("Obfuscation MASK policy: historical", process.stdout)
+
+    def test_runner_default_logs_historical_v1(self):
+        process, out, _, _ = self.run_fixture(["obfuscation"], text="thì chửi")
+        self.assertEqual(process.returncode, 0, process.stderr)
+        pd.testing.assert_frame_equal(self.detect("thì chửi"), out, check_dtype=False)
+        self.assertIn("Obfuscation mode: v1", process.stdout)
+        self.assertIn("Obfuscation MASK policy: historical", process.stdout)
+
+    def test_runner_rejects_invalid_obfuscation_options_before_writing(self):
+        for flags, message in (
+            (["--obfuscation-mask-policy", "m9e_refined"], "requires mode='v2'"),
+            (["--obfuscation-mask-policy", "unknown"], "invalid choice"),
+            (["--obfuscation-mode", "v3"], "invalid choice"),
+        ):
+            with self.subTest(flags=flags):
+                process, out, counts, subtypes = self.run_fixture(["obfuscation"], extra_args=flags)
+                self.assertNotEqual(process.returncode, 0)
+                self.assertIn(message, process.stderr)
+                self.assertIsNone(out)
+                self.assertIsNone(counts)
+                self.assertIsNone(subtypes)
+
+    def test_runner_obfuscation_options_do_not_affect_other_six_detectors(self):
+        detectors = ["teencode", "abbreviation", "missing_diacritics", "keyboard", "elongation", "spacing"]
+        text = "không đẹp ngu chia tay"
+        baseline = self.run_fixture(detectors, text=text)
+        configured = self.run_fixture(
+            detectors, text=text,
+            extra_args=["--obfuscation-mode", "v2", "--obfuscation-mask-policy", "m9e_refined"],
+        )
+        self.assertEqual(baseline[0].returncode, 0, baseline[0].stderr)
+        self.assertEqual(configured[0].returncode, 0, configured[0].stderr)
+        for expected, actual in zip(baseline[1:], configured[1:]):
+            pd.testing.assert_frame_equal(expected, actual)
+        self.assertNotIn("Obfuscation mode:", configured[0].stdout)
+
+    def test_runner_combined_refined_preserves_other_six_and_is_deterministic(self):
+        detectors = ["teencode", "abbreviation", "missing_diacritics", "keyboard", "elongation", "obfuscation", "spacing"]
+        text = "chửi đĩ không đẹp ngu chia tay"
+        historical = self.run_fixture(detectors, text=text, extra_args=["--obfuscation-mode", "v2"])
+        flags = ["--obfuscation-mode", "v2", "--obfuscation-mask-policy", "m9e_refined"]
+        refined = self.run_fixture(detectors, text=text, extra_args=flags)
+        repeated = self.run_fixture(detectors, text=text, extra_args=flags)
+        for result in (historical, refined, repeated):
+            self.assertEqual(result[0].returncode, 0, result[0].stderr)
+        for expected, actual in zip(refined[1:], repeated[1:]):
+            pd.testing.assert_frame_equal(expected, actual)
+        pd.testing.assert_frame_equal(
+            historical[1][historical[1].phenomenon != "obfuscation"].reset_index(drop=True),
+            refined[1][refined[1].phenomenon != "obfuscation"].reset_index(drop=True),
+        )
+        actual_obfuscation = refined[1][refined[1].phenomenon == "obfuscation"].reset_index(drop=True)
+        pd.testing.assert_frame_equal(
+            detect_obfuscation_candidates(self.frame(text), mode="v2", mask_policy="m9e_refined"),
+            actual_obfuscation, check_dtype=False,
+        )
+        self.assertEqual(set(refined[1].eligibility_status), {"candidate"})
 
 
 class ObfuscationTargetConfigTests(unittest.TestCase):
@@ -501,6 +594,157 @@ class ObfuscationV2DetectorTests(unittest.TestCase):
             detect_obfuscation_candidates(frame, mode="v2"),
         )
 
+    def test_m9e_refined_mask_operator(self):
+        self.assertEqual(
+            mask_variants_refined("chửi"),
+            ["c*ửi", "ch*i", "chử*"],
+        )
+        self.assertEqual(
+            mask_variants_refined("bọn"),
+            ["b*n", "bọ*"],
+        )
+
+        # Short targets are not allowed.
+        self.assertEqual(mask_variants_refined("đĩ"), [])
+        self.assertEqual(mask_variants_refined("mẹ"), [])
+        self.assertEqual(mask_variants_refined("a"), [])
+
+        # The historical operator remains unchanged.
+        self.assertEqual(
+            mask_variants("địt"),
+            ["*ịt", "đ*t", "đị*"],
+        )
+
+        # Refined operator must preserve the initial grapheme.
+        self.assertEqual(
+            mask_variants_refined("địt"),
+            ["đ*t", "đị*"],
+        )
+
+        # Unicode normalization should not affect output.
+        nfd = unicodedata.normalize("NFD", "chửi")
+        self.assertEqual(
+            mask_variants_refined(nfd),
+            mask_variants_refined("chửi"),
+        )
+
+    def test_explicit_historical_policy_keeps_v1_and_v2_outputs(self):
+        frame = self.frame("thì chửi đĩ a")
+        for mode in ("v1", "v2"):
+            with self.subTest(mode=mode):
+                default = detect_obfuscation_candidates(frame, mode=mode)
+                historical = detect_obfuscation_candidates(frame, mode=mode, mask_policy="historical")
+                pd.testing.assert_frame_equal(default, historical)
+                masks = historical[historical.subtype == "OBF_MASK"].set_index("canonical_unit")
+                self.assertEqual(json.loads(masks.loc["chửi", "candidate_variants"]),
+                                 ["*hửi", "c*ửi", "ch*i", "chử*"])
+                self.assertEqual(json.loads(masks.loc["đĩ", "candidate_variants"]), ["*ĩ", "đ*"])
+                self.assertEqual(set(masks.rule_id), {"OBF_MASK_ASTERISK"})
+                self.assertTrue(all("Edge/one-grapheme" in note for note in masks.review_note))
+                self.assertEqual(set(historical.config_version),
+                                 {"v2"} if mode == "v2" else {"v1", "rules/obfuscation/v1"})
+
+    def test_refined_policy_exact_masks_and_approved_targets_only(self):
+        out = detect_obfuscation_candidates(self.frame("thì ngủ chuyện chửi CHÓ đẹp"),
+                                            mode="v2", mask_policy="m9e_refined")
+        self.assertEqual(set(out.canonical_unit), {"chửi", "CHÓ"})
+        self.assertTrue(set(out.canonical_unit.str.casefold()).issubset(
+            load_obfuscation_target_config().approved_targets))
+        masks = out[out.subtype == "OBF_MASK"].set_index("canonical_unit")
+        self.assertEqual(json.loads(masks.loc["chửi", "candidate_variants"]), ["c*ửi", "ch*i", "chử*"])
+        self.assertEqual(json.loads(masks.loc["CHÓ", "candidate_variants"]), ["C*Ó", "CH*"])
+        self.assertEqual(set(masks.rule_id), {"OBF_MASK_ASTERISK_M9E_REFINED"})
+        self.assertEqual(set(out.config_version), {"v2"})
+        self.assertEqual(set(out.eligibility_status), {"candidate"})
+        self.assertEqual(list(out.columns), CANDIDATE_COLUMNS)
+        self.assertTrue(all("M9E-refined MASK" in note for note in masks.review_note))
+        self.assertTrue(all("Edge/one-grapheme" not in note for note in masks.review_note))
+        for token, row in masks.iterrows():
+            original = alphabetic_graphemes(token)
+            for variant in json.loads(row.candidate_variants):
+                generated = [*variant]
+                self.assertEqual(generated[0], original[0])
+                self.assertEqual(generated.count("*"), 1)
+                self.assertEqual(sum(a != b for a, b in zip(original, generated)), 1)
+                self.assertGreaterEqual(sum(char != "*" for char in generated), 2)
+
+    def test_refined_short_targets_keep_sep_and_leet(self):
+        frame = self.frame("đĩ đụ ỉa")
+        historical = detect_obfuscation_candidates(frame, mode="v2")
+        refined = detect_obfuscation_candidates(frame, mode="v2", mask_policy="m9e_refined")
+        self.assertNotIn("OBF_MASK", set(refined.subtype))
+        self.assertEqual(set(refined.canonical_unit), {"đĩ", "đụ", "ỉa"})
+        self.assertEqual(set(refined[refined.canonical_unit == "đĩ"].subtype), {"OBF_SEP", "OBF_SUB_LEET"})
+        pd.testing.assert_frame_equal(
+            historical[historical.subtype != "OBF_MASK"].reset_index(drop=True), refined,
+        )
+
+    def test_refined_rejects_v1_and_unknown_policy_even_for_empty_input(self):
+        for frame in (self.frame("chửi"), self.frame("").iloc[:0]):
+            with self.subTest(empty=frame.empty):
+                with self.assertRaisesRegex(ValueError, "m9e_refined.*requires mode='v2'"):
+                    detect_obfuscation_candidates(frame, mask_policy="m9e_refined")
+                for mode in ("v1", "v2"):
+                    with self.assertRaisesRegex(ValueError, "Unsupported Obfuscation MASK policy"):
+                        detect_obfuscation_candidates(frame, mode=mode, mask_policy="unknown")
+
+    def test_refined_sep_and_leet_are_identical_to_historical_v2(self):
+        frame = self.frame("chửi CHÓ ngu đĩ địt")
+        historical = detect_obfuscation_candidates(frame, mode="v2")
+        refined = detect_obfuscation_candidates(frame, mode="v2", mask_policy="m9e_refined")
+        pd.testing.assert_frame_equal(
+            historical[historical.subtype != "OBF_MASK"].reset_index(drop=True),
+            refined[refined.subtype != "OBF_MASK"].reset_index(drop=True),
+        )
+
+    def test_refined_lineage_nfc_nfd_determinism_and_no_input_mutation(self):
+        text = "🙂 (CHỬI!),\tchửi?\n  đĩ."
+        frame = self.frame(text).assign(label="HATE").rename(columns={"canonical_draft": "final_canonical"})
+        original = frame.copy(deep=True)
+        kwargs = {"text_col": "final_canonical", "mode": "v2", "mask_policy": "m9e_refined"}
+        out = detect_obfuscation_candidates(frame, **kwargs)
+        nfd_frame = frame.assign(final_canonical=unicodedata.normalize("NFD", text))
+        pd.testing.assert_frame_equal(out, detect_obfuscation_candidates(nfd_frame, **kwargs))
+        pd.testing.assert_frame_equal(out, detect_obfuscation_candidates(frame, **kwargs))
+        pd.testing.assert_frame_equal(frame, original)
+        historical = detect_obfuscation_candidates(frame, text_col="final_canonical", mode="v2")
+        self.assertEqual(set(out.position_id), set(historical.position_id))
+        for row in out.itertuples():
+            self.assertEqual(row.source_id, "synthetic-1")
+            self.assertEqual(row.label, "HATE")
+            self.assertEqual(row.canonical_text, text)
+            self.assertEqual(text[row.start_char:row.end_char], row.canonical_unit)
+            previous = historical[(historical.start_char == row.start_char) & (historical.subtype == row.subtype)].iloc[0]
+            self.assertEqual(row.position_id, previous.position_id)
+            self.assertEqual(row.end_char, previous.end_char)
+            self.assertEqual(row.num_candidate_variants, len(json.loads(row.candidate_variants)))
+            self.assertEqual(row.eligibility_status, "candidate")
+        for _, position in out.groupby("position_id"):
+            self.assertEqual(position.start_char.nunique(), 1)
+            self.assertEqual(position.end_char.nunique(), 1)
+        mask = out[(out.canonical_unit == "chửi") & (out.subtype == "OBF_MASK")].iloc[0]
+        for variant in json.loads(mask.candidate_variants):
+            sentence = text[:mask.start_char] + variant + text[mask.end_char:]
+            self.assertTrue(sentence.startswith(text[:mask.start_char]))
+            self.assertTrue(sentence.endswith(text[mask.end_char:]))
+
+    def test_refined_keeps_special_token_and_exact_match_guards(self):
+        prefix = "chửi2 _chửi @chửi #chửi https://x.vn/chửi <URL> "
+        out = detect_obfuscation_candidates(self.frame(prefix + "chửi"), mode="v2", mask_policy="m9e_refined")
+        self.assertEqual(set(out.start_char), {len(prefix)})
+        self.assertEqual(set(out.canonical_unit), {"chửi"})
+
+    def test_refined_respects_custom_approved_target_scope(self):
+        config = yaml.safe_load(DEFAULT_TARGET_CONFIG.read_text(encoding="utf-8"))
+        config["approved_targets"] = ["ngu"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "targets.yaml"
+            path.write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
+            out = detect_obfuscation_candidates(self.frame("chửi ngu chó"), mode="v2",
+                                                mask_policy="m9e_refined", target_config_path=path)
+        self.assertEqual(set(out.canonical_unit), {"ngu"})
+        mask = out[out.subtype == "OBF_MASK"].iloc[0]
+        self.assertEqual(json.loads(mask.candidate_variants), ["n*u", "ng*"])
 
 if __name__ == "__main__":
     unittest.main()
