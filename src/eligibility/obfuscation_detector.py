@@ -1,4 +1,4 @@
-"""Stage A Obfuscation candidates: open-vocabulary v1 or target-restricted v2.
+"""Stage A Obfuscation candidates with independent target scope and MASK policy.
 
 Subtype records at the same token share one physical position ID, exactly as
 Keyboard does. Count subtype pools separately; variants never multiply E.
@@ -19,7 +19,8 @@ from .candidate_utils import (
 )
 from src.perturbations.keyboard import alphabetic_graphemes
 from src.perturbations.obfuscation import (
-    leet_variants, mask_variants, separator_variants, validate_symbol_mappings,
+    leet_variants, mask_variants, mask_variants_refined, separator_variants,
+    validate_symbol_mappings,
 )
 
 
@@ -33,6 +34,7 @@ RULE_IDS = {
     "OBF_SUB_LEET": "OBF_SUB_LEET_SINGLE_GRAPHEME",
     "OBF_MASK": "OBF_MASK_ASTERISK",
 }
+REFINED_MASK_RULE_ID = "OBF_MASK_ASTERISK_M9E_REFINED"
 
 
 @dataclass(frozen=True)
@@ -133,24 +135,34 @@ def detect_obfuscation_candidates(
     text_col: str = "canonical_draft", source_id_col: str = "source_id",
     label_col: str = "label", mode: str = "v1",
     target_config_path: str | Path | None = None,
+    mask_policy: str = "historical",
 ) -> pd.DataFrame:
     """Emit the common schema for SEP, SUB_LEET and MASK, always candidate.
 
-    All single-mask positions are proposed; edge/one-grapheme recognizability
-    belongs to human review, not an invented Stage A min-length constraint.
+    Historical MASK proposes every single-mask position, including initial
+    and short-token masks, for historical v1/v2 reproduction. Explicit
+    m9e_refined MASK requires v2, preserves the initial grapheme and leaves
+    at least two visible graphemes; final-grapheme masks remain candidates.
     Inputs still need canonicalization/validation before official generation.
     v1 remains the default; v2 restricts all three subtype proposals to
-    approved lexical targets without deciding occurrence/variant eligibility.
+    approved lexical targets without changing the default historical MASK
+    policy or deciding occurrence/variant eligibility. MASK rule IDs identify
+    the policy; config_version retains the lexical target resource version.
     """
     validate_sources(df, text_col=text_col, source_id_col=source_id_col, label_col=label_col)
     if mode not in ("v1", "v2"):
         raise ValueError(f"Unsupported Obfuscation detector mode: {mode!r}")
+    if mask_policy not in ("historical", "m9e_refined"):
+        raise ValueError(f"Unsupported Obfuscation MASK policy: {mask_policy!r}")
+    if mask_policy == "m9e_refined" and mode != "v2":
+        raise ValueError("mask_policy='m9e_refined' requires mode='v2'")
     if mode == "v1" and target_config_path is not None:
         raise ValueError("target_config_path requires mode='v2'")
     config = load_obfuscation_leet_config(config_path)
     targets = (load_obfuscation_target_config(
                    DEFAULT_TARGET_CONFIG if target_config_path is None else target_config_path)
                if mode == "v2" else None)
+    mask_operator = mask_variants_refined if mask_policy == "m9e_refined" else mask_variants
     rows = []
     for source_id, text, label in df[[source_id_col, text_col, label_col]].itertuples(index=False, name=None):
         if pd.isna(text) or not text.strip():
@@ -168,19 +180,25 @@ def detect_obfuscation_candidates(
             families = {
                 "OBF_SEP": separator_variants(token),
                 "OBF_SUB_LEET": leet_variants(token, config.symbol_mappings),
-                "OBF_MASK": mask_variants(token),
+                "OBF_MASK": mask_operator(token),
             }
             for subtype, variants in families.items():
                 if not variants:
                     continue
                 note = "Human canonical-input/context validation required; candidate is not eligibility."
+                rule_id = RULE_IDS[subtype]
                 if subtype == "OBF_MASK":
-                    note += " Edge/one-grapheme mask recognizability requires human review."
+                    if mask_policy == "m9e_refined":
+                        rule_id = REFINED_MASK_RULE_ID
+                        note += (" M9E-refined MASK preserves the initial grapheme and at least two visible"
+                                 " graphemes; non-initial/final mask recognizability requires human review.")
+                    else:
+                        note += " Edge/one-grapheme mask recognizability requires human review."
                 rows.append(make_candidate_record(
                     source_id=source_id, canonical_text=text, label=label,
                     phenomenon="obfuscation", subtype=subtype,
                     start_char=start, end_char=end, variants=variants,
-                    rule_id=RULE_IDS[subtype], reason_code=f"AUTOMATIC_{subtype}_TRANSFORM",
+                    rule_id=rule_id, reason_code=f"AUTOMATIC_{subtype}_TRANSFORM",
                     review_note=note,
                     config_version=(targets.version if targets is not None else
                                     config.version if subtype == "OBF_SUB_LEET" else RULE_VERSION),

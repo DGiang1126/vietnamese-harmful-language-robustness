@@ -78,6 +78,14 @@ def parse_args() -> argparse.Namespace:
         help="Optional phenomenon x subtype x label candidate counts CSV",
     )
     parser.add_argument(
+        "--obfuscation-mode", choices=["v1", "v2"], default="v1",
+        help="Obfuscation target scope: historical open-vocabulary v1 or approved targets v2",
+    )
+    parser.add_argument(
+        "--obfuscation-mask-policy", choices=["historical", "m9e_refined"], default="historical",
+        help="Obfuscation MASK operator; m9e_refined requires --obfuscation-mode v2",
+    )
+    parser.add_argument(
         "--text-col",
         default="canonical_draft",
         help="Column containing canonical draft text",
@@ -110,7 +118,12 @@ def main() -> None:
     if "elongation" in args.detectors:
         frames.append(detect_elongation_candidates(df, text_col=args.text_col))
     if "obfuscation" in args.detectors:
-        frames.append(detect_obfuscation_candidates(df, text_col=args.text_col))
+        frames.append(detect_obfuscation_candidates(
+            df, text_col=args.text_col, mode=args.obfuscation_mode,
+            mask_policy=args.obfuscation_mask_policy,
+        ))
+        print(f"Obfuscation mode: {args.obfuscation_mode}")
+        print(f"Obfuscation MASK policy: {args.obfuscation_mask_policy}")
     if "spacing" in args.detectors:
         frames.append(detect_spacing_candidates(df, text_col=args.text_col))
     candidates = pd.concat(frames, ignore_index=True)
