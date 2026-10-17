@@ -62,6 +62,33 @@ def test_rerun_metrics_deterministic(workspace):
  assert cli.run(args)==0
  assert json.loads((workspace/'output2/metrics.json').read_text())==first
  with pytest.raises(ValueError):cli.run(args)
+
+@pytest.mark.parametrize('git_state',['available','missing_origin','missing_head','no_git'])
+def test_manifest_distinguishes_historical_and_observed_git_refs(workspace,monkeypatch,git_state):
+ write_fixture(workspace);args=cli.parser().parse_args(arguments(workspace));queries=[]
+ commits={'HEAD':'1'*40,'origin/Giang':'2'*40}
+ def observe(command,**kwargs):
+  ref=command[-1].removesuffix('^{commit}');queries.append(ref)
+  assert command==['git','--no-optional-locks','rev-parse','--verify',ref+'^{commit}']
+  assert kwargs['cwd']==ROOT
+  if git_state=='no_git':raise FileNotFoundError('Git unavailable')
+  if (git_state=='missing_origin' and ref=='origin/Giang') or (git_state=='missing_head' and ref=='HEAD'):
+   raise subprocess.CalledProcessError(128,command)
+  return commits[ref]+'\n'
+ monkeypatch.setattr(cli.subprocess,'check_output',observe)
+ assert cli.run(args)==0
+ manifest=json.loads((args.output_dir/'smoke_manifest.json').read_text())
+ assert queries==['HEAD','origin/Giang']
+ assert manifest['historical_development_base_sha']=='a5bd7dbbcd080828171afc17f8f1ebe18e75b7e5'
+ assert manifest['base_ref']=='origin/Giang'
+ assert manifest['base_ref_observation']=='LOCAL_REMOTE_TRACKING_REF_NO_FETCH'
+ for field,ref in [('local_head','HEAD'),('observed_base_sha','origin/Giang')]:
+  unavailable=(git_state=='no_git' or (git_state=='missing_origin' and ref=='origin/Giang')
+               or (git_state=='missing_head' and ref=='HEAD'))
+  assert manifest[field]==(None if unavailable else commits[ref])
+  assert manifest[field+'_status']==('UNAVAILABLE' if unavailable else 'AVAILABLE')
+  if unavailable:assert manifest[field+'_error']==('FileNotFoundError' if git_state=='no_git' else 'CalledProcessError')
+
 @pytest.mark.parametrize('mutation',['input_hash','missing_prediction','duplicate_prediction','wrong_position','canonical_source','duplicate_header','extra_cell','mock_as_pilot','output_outside_tmp'])
 def test_cli_rejects_invalid_input(workspace,mutation):
  write_fixture(workspace);args=cli.parser().parse_args(arguments(workspace))

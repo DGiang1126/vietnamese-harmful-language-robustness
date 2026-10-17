@@ -19,8 +19,30 @@ sys.path.insert(0, str(ROOT))
 from src.evaluation.c3_source_balanced_metrics import make_samples, evaluate_predictions, EvaluationError, label_id
 from src.models.c3_frozen_inference import FrozenClassifier, MODEL_IDS, sha256_file
 
-BASE_SHA = "a5bd7dbbcd080828171afc17f8f1ebe18e75b7e5"
+HISTORICAL_DEVELOPMENT_BASE_SHA = "a5bd7dbbcd080828171afc17f8f1ebe18e75b7e5"
 TMP = ROOT / "tmp/tin_c3_inference_readiness_v1"
+
+
+def git_provenance():
+    """Observe local Git refs without fetching or substituting historical values."""
+    result = dict(historical_development_base_sha=HISTORICAL_DEVELOPMENT_BASE_SHA,
+                  base_ref="origin/Giang",
+                  base_ref_observation="LOCAL_REMOTE_TRACKING_REF_NO_FETCH")
+    for field, ref in [("local_head", "HEAD"), ("observed_base_sha", result["base_ref"])]:
+        try:
+            commit = subprocess.check_output(
+                ["git", "--no-optional-locks", "rev-parse", "--verify", ref + "^{commit}"],
+                cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
+            if not commit:
+                raise ValueError("Empty Git commit metadata")
+        except (OSError, subprocess.CalledProcessError, ValueError) as error:
+            result[field] = None
+            result[field + "_status"] = "UNAVAILABLE"
+            result[field + "_error"] = type(error).__name__
+        else:
+            result[field] = commit
+            result[field + "_status"] = "AVAILABLE"
+    return result
 
 
 def read_csv(path):
@@ -150,10 +172,7 @@ def run(args, *, classifier_factory=FrozenClassifier):
             packages[package] = version(package)
         except PackageNotFoundError:
             packages[package] = "NOT_INSTALLED"
-    try:
-        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
-    except (OSError, subprocess.CalledProcessError):
-        head = "NO_LOCAL_GIT_CHECKOUT"
+    provenance = git_provenance()
     # Ensure files used for validation have not changed during inference.
     if any(sha256_file(paths[k]) != inputs[k] for k in paths):
         raise EvaluationError("Input bytes changed during smoke")
@@ -166,7 +185,7 @@ def run(args, *, classifier_factory=FrozenClassifier):
     run_manifest = dict(scope="SMOKE_QA_ONLY_NOT_OFFICIAL_C3", status=status,
                         input_kind=args.input_kind, mode=args.mode, model_statuses=model_statuses,
                         builder_version=metadata["builder_version"], selection_version="part1-v1",
-                        base_ref="origin/Giang", observed_base_sha=BASE_SHA, local_head=head,
+                        **provenance,
                         input_sha256=inputs, sample_count=len(samples), source_group_count=len(samples)-len(read_csv(args.variants)),
                         prediction_count=len(predictions), started_utc=started,
                         finished_utc=datetime.now(timezone.utc).isoformat(), python=platform.python_version(),
