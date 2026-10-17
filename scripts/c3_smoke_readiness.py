@@ -60,7 +60,9 @@ def parser():
 
 
 def run(args, *, classifier_factory=FrozenClassifier):
-    if sha256_file(ROOT / "src/data/c3_part1_builder.py") != "e682c6c10df770896423b88d3b58b68ff72251dc9b59d6b8b919ef9c295fbca6":
+    # Windows checkout may use CRLF; compare the Builder's LF-normalized bytes.
+    builder_bytes = (ROOT / "src/data/c3_part1_builder.py").read_bytes().replace(b"\r\n", b"\n")
+    if hashlib.sha256(builder_bytes).hexdigest() != "e682c6c10df770896423b88d3b58b68ff72251dc9b59d6b8b919ef9c295fbca6":
         raise EvaluationError("Generic Builder differs from observed Giang base; review version before running")
     out = args.output_dir.resolve()
     if not out.is_relative_to(TMP.resolve()) or out == TMP.resolve() or out.exists():

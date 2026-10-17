@@ -9,6 +9,26 @@ from src.evaluation.c3_source_balanced_metrics import make_samples
 from src.models.c3_frozen_inference import MODEL_IDS,sha256_file
 spec=importlib.util.spec_from_file_location('smoke_cli',ROOT/'scripts/c3_smoke_readiness.py')
 cli=importlib.util.module_from_spec(spec);spec.loader.exec_module(cli)
+
+@pytest.mark.parametrize('builder_format',['LF','CRLF','modified'])
+def test_builder_checksum_line_endings_and_content(monkeypatch,builder_format):
+ builder_path=ROOT/'src/data/c3_part1_builder.py'
+ builder_lf=builder_path.read_bytes().replace(b'\r\n',b'\n')
+ builder_bytes=builder_lf.replace(b'\n',b'\r\n') if builder_format=='CRLF' else builder_lf
+ if builder_format=='modified':builder_bytes+=b'\n# modified Builder\n'
+ original_read_bytes=Path.read_bytes;reads=[]
+ def read_builder(path):
+  if path==builder_path:
+   reads.append(path);return builder_bytes
+  return original_read_bytes(path)
+ monkeypatch.setattr(Path,'read_bytes',read_builder)
+ # LF/CRLF must pass the checksum and reach the next, output-path guard.
+ args=cli.parser().parse_args(arguments(cli.TMP));args.output_dir=cli.TMP
+ expected=('Generic Builder differs from observed Giang base' if builder_format=='modified'
+           else 'Use a NEW output directory')
+ with pytest.raises(cli.EvaluationError,match=expected):cli.run(args)
+ assert reads==[builder_path]
+
 @pytest.fixture
 def workspace():
  p=cli.TMP/f'test-{uuid.uuid4().hex}';p.mkdir(parents=True)
