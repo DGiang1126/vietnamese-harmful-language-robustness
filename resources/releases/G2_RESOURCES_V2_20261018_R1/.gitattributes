@@ -1,0 +1,3 @@
+# Immutable approved bytes must survive checkout with core.autocrlf=true.
+teencode_v2_frozen.yaml -text
+abbreviation_v2_frozen.yaml -text

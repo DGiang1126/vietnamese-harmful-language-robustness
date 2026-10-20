@@ -352,8 +352,14 @@ class ReleaseContractTests(GuardAssertions,unittest.TestCase):
 
     def test_legacy_proposed_guard_and_no_preview_runtime_import(self):
         for ph in ("teencode","abbreviation"):
+            # Keep the guard test runnable without ignored research artifacts.
+            config = yaml.safe_load(
+                (self.bundle.package / "resources" / f"{ph}.yaml").read_text("utf-8"))
+            config["status"] = "proposed"
+            proposed = self.bundle.root / f"SYNTHETIC_proposed_{ph}.yaml"
+            proposed.write_text(yaml.safe_dump(config,allow_unicode=True),encoding="utf-8")
             with self.assertRaisesRegex(ValueError,"status=frozen"):
-                load_mapping_rules(ROOT/f"tmp/g2_resource_wave1_versioned_proposal_v1/{ph}_wave1_proposed_v2.yaml")
+                load_mapping_rules(proposed)
         source = (ROOT/"src/eligibility/tc_abb_release.py").read_text("utf-8")
         self.assertNotIn("from .tc_abb_preview",source)
         self.assertNotIn("import tc_abb_preview",source)
