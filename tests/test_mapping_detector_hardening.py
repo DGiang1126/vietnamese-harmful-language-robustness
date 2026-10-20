@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -34,11 +35,22 @@ class MappingHardeningTests(unittest.TestCase):
         } | {("teencode", c, v) for c, v in [("yêu", "iu"), ("vợ", "vk"), ("với", "vs")]} | {
             ("abbreviation", "không", v) for v in ("k", "ko", "kh")
         } | {("abbreviation", c, v) for c, v in [("được", "đc"), ("được", "dc"), ("mọi người", "mn")]}
-        self.assertEqual(actual, expected)
-        self.assertTrue(all(r.config_version == "v1" and r.config_status == "frozen" for r in self.rules))
+        self.assertTrue(expected.issubset(actual))  # All 13 approved v1 carryovers survive.
+        pins = {
+            "teencode": (25, "924bd6f03338fc558f20223736e2dc684d89282edb6ab8180f05cb03ff2e70f8"),
+            "abbreviation": (76, "100c847644794dadd9fec0a99bb88b6bd167225138c4dd8055e902c34c576a38"),
+        }
+        for ph, (count, digest) in pins.items():
+            self.assertEqual(sum(p[0] == ph for p in actual), count)
+            self.assertEqual(hashlib.sha256((CONFIG / f"{ph}.yaml").read_bytes()).hexdigest(), digest)
+        self.assertEqual(len(actual), 101)
+        self.assertTrue(all(r.config_version == "v2" and r.config_status == "frozen" for r in self.rules))
 
     def test_no_unfrozen_pair_generated(self):
-        self.assertTrue(self.detect("vô zô").empty)
+        self.assertTrue(self.detect("synthetic_unmapped_unit").empty)
+        self.assertNotIn("khong", [v for row in self.detect("không").itertuples()
+                                    for v in json.loads(row.candidate_variants)])
+        self.assertEqual(json.loads(self.detect("vô zô").iloc[0].candidate_variants), ["dô", "zô"])
 
     def test_boundaries_and_punctuation(self):
         out = self.detect("khôngg xkhông không2 _không (không),không!")
@@ -51,14 +63,16 @@ class MappingHardeningTests(unittest.TestCase):
         self.assertEqual(out.position_id.nunique(), 4)
         self.assertEqual(out.num_candidate_variants.tolist(), [3, 4, 3, 4])
         self.assertEqual(set(out.eligibility_status), {"candidate"})
-        self.assertEqual(set(out.config_version), {"v1"})
+        self.assertEqual(set(out.config_version), {"v2"})
 
     def test_multitoken_spacing_offsets(self):
         out = self.detect("🙂 Mọi  người, mọi\tngười")
-        self.assertEqual(len(out), 2)
+        self.assertEqual(len(out), 4)  # v2 also has the nested abbreviation người -> ngừi.
         for r in out.itertuples():
             self.assertEqual(r.canonical_text[r.start_char:r.end_char], r.canonical_unit)
-        self.assertEqual(json.loads(out.iloc[0].candidate_variants), ["Mn"])
+        phrases = out[out.canonical_unit.map(lambda s: " ".join(s.lower().split())) == "mọi người"]
+        self.assertEqual(len(phrases), 2)
+        self.assertEqual(json.loads(phrases.iloc[0].candidate_variants), ["Mn"])
 
     def test_nfd_normalized_offsets(self):
         text = "ế! không và được"

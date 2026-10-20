@@ -46,7 +46,9 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
             "Run selected Stage A candidate detectors. "
-            "This does not perform final human eligibility validation."
+            "Candidate-only: not Official A2 activation or A3 execution. "
+            "Legacy generic casing does not enforce A2 identity-specific case "
+            "decisions or occurrence HOLDs; external approvals remain required."
         )
     )
     parser.add_argument("--input", required=True, help="Canonical draft CSV")
@@ -64,7 +66,8 @@ def parse_args() -> argparse.Namespace:
         "--configs",
         nargs="+",
         default=None,
-        help="Frozen lexical configs (default: config for each selected lexical detector)",
+        help=("Frozen lexical candidate configs (current defaults: Wave1 v2 TC/ABB); "
+              "loading YAML alone does not activate Official A2/A3"),
     )
     parser.add_argument(
         "--detectors", nargs="+",
@@ -110,6 +113,15 @@ def main() -> None:
         rules = [rule for config in configs for rule in load_mapping_rules(config)]
         if {rule.phenomenon for rule in rules} != lexical:
             raise ValueError("Lexical configs must match the selected detectors")
+        versions = sorted({f"{r.phenomenon}={r.config_version}/{r.config_status}" for r in rules})
+        print("Stage A lexical candidate configuration: " + ", ".join(versions))
+        print(
+            "CANDIDATE_ONLY: legacy generic case adaptation; A2 identity-specific "
+            "case decisions and occurrence HOLDs are not enforced here. "
+            "Not Official A2 activation or A3 execution; use the released runner "
+            "with the original external manifest, approvals and authority controls.",
+            file=sys.stderr,
+        )
         frames.append(detect_mapping_candidates(df, rules, text_col=args.text_col))
     if "missing_diacritics" in args.detectors:
         frames.append(detect_missing_diacritics_candidates(df, text_col=args.text_col))

@@ -310,8 +310,8 @@ class CandidatePipelineIntegrationTests(unittest.TestCase):
 
     def test_rule_ids_and_config_provenance_remain_current(self):
         expected = {
-            ("teencode", ""): ("TEENCODE_", "v1"),
-            ("abbreviation", ""): ("ABBREVIATION_", "v1"),
+            ("teencode", ""): ("TEENCODE_", "v2"),
+            ("abbreviation", ""): ("ABBREVIATION_", "v2"),
             ("missing_diacritics", ""): ("MD_STRIP_TOKEN", "rules/missing_diacritics/v1"),
             ("keyboard_error", "KEY_DUP"): ("KEY_DUP_FINAL_ONCE", "rules/keyboard_error/v1"),
             ("keyboard_error", "KEY_IME"): ("KEY_IME_TELEX_CANONICAL_RAW", "rules/keyboard_error/v1"),
