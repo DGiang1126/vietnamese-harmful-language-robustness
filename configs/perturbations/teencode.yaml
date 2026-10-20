@@ -1,18 +1,52 @@
-version: "v1"
-status: "frozen"
-phenomenon: "teencode"
-
-# Benchmark v1 mappings approved by human review on 2026-09-27.
-# Any future expansion requires a new review/version decision.
+# PREAPPROVAL_STAGING_ONLY / NOT_RELEASED / NOT_AUTHORIZED.
+# frozen is technical A1 format, not a release approval.
+# UNRELEASED PROPOSAL ONLY. Final Resource Sign-off PENDING.
+# Lexical approvals do not establish contextual eligibility.
+# Provenance: g2_resource_mapping_traceability.csv and proposal manifest.
+# Production loader requires frozen status and intentionally rejects this proposal.
+# G2M_UNIT_003308 approved exact pair: "Mình" -> "Mk"; case-insensitive group key "mình".
+version: v2
+status: frozen
+phenomenon: teencode
 mappings:
-  "không":
-    - "khum"
-    - "hong"
-    - "hok"
-    - "hem"
-  "yêu":
-    - "iu"
-  "vợ":
-    - "vk"
-  "với":
-    - "vs"
+  không:
+  - khum
+  - hong
+  - hok
+  - hem
+  yêu:
+  - iu
+  vợ:
+  - vk
+  với:
+  - vs
+  tôi:
+  - toy
+  gì:
+  - j
+  rồi:
+  - gòi
+  - òi
+  thôi:
+  - hoy
+  - thoai
+  - thoy
+  vậy:
+  - z
+  - zậy
+  nói:
+  - ns
+  cũng:
+  - cũm
+  nữa:
+  - nx
+  khóc:
+  - khók
+  mình:
+  - mik
+  - Mk
+  vô:
+  - dô
+  - zô
+  trời:
+  - chời

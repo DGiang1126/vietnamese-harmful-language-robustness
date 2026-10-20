@@ -157,7 +157,7 @@ class ReleasedAuditTests(GuardAssertions,unittest.TestCase):
         self.rejects("OUTPUT_APPROVAL_MISMATCH",self.execute)
         self.assertFalse((self.bundle.root/"output").exists())
 
-    def test_legacy_v1_frozen_defaults_nfc_nfd_and_schema_unchanged(self):
+    def test_current_v2_frozen_defaults_nfc_nfd_and_schema_unchanged(self):
         rules = load_mapping_rules(ROOT/"configs/perturbations/teencode.yaml")
         rules += load_mapping_rules(ROOT/"configs/perturbations/abbreviation.yaml")
         frame = pd.DataFrame([{"source_id":"SAFE_LEGACY","canonical_draft":"Mọi người không được yêu.","label":0}])
@@ -166,7 +166,8 @@ class ReleasedAuditTests(GuardAssertions,unittest.TestCase):
         nfd.canonical_draft = nfd.canonical_draft.map(lambda v:U.normalize("NFD",v))
         pd.testing.assert_frame_equal(result,detect_mapping_candidates(nfd,rules))
         self.assertEqual(list(result.columns),CANDIDATE_COLUMNS)
-        self.assertEqual(len(result),5)
+        self.assertEqual(set(result.config_version), {"v2"})
+        self.assertEqual(len(result),6)  # v2 adds the nested người abbreviation.
         selected = result[(result.phenomenon=="abbreviation") & (result.canonical_unit=="Mọi người")]
         self.assertEqual(json.loads(selected.iloc[0].candidate_variants),["Mn"])
 
