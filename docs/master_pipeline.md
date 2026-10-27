@@ -785,7 +785,15 @@ Chỉ bảy ID trên được thay vào `phenomenon` trong `source_id|phenomenon
 
 Ví dụ tại `source_id = test_x`, token `đẹp` có thể có `KEY_DUP → đẹpp` và `KEY_IME → ddepj` nếu cả hai variant được Human-Approved. Đây là hai variant rows của cùng một `keyboard_error` physical position. Stable Hash chạy **một lần** với `test_x|keyboard_error|part1-v1`; mỗi generated sentence chỉ dùng một subtype operation tại selected position.
 
-Các resources hiện có giữ nguyên: Teencode dùng `configs/perturbations/teencode.yaml`; Abbreviation dùng `configs/perturbations/abbreviation.yaml`; Elongation dùng `configs/perturbations/elongation_targets.yaml`; Obfuscation dùng `configs/perturbations/obfuscation_substitution.yaml` và `configs/perturbations/obfuscation_targets_v2.yaml`; Spacing dùng `configs/perturbations/spacing_split_targets.yaml` và `configs/perturbations/spacing_merge.yaml`. Missing Diacritics dùng deterministic operational rule, không cần YAML; Keyboard / Input Error dùng frozen deterministic operational rules, hiện không cần YAML. Không tạo YAML mới chỉ để đồng nhất cấu trúc; khác biệt cấu trúc config không làm thay đổi Part 1 selection contract.
+Các resource paths hiện có giữ nguyên: Teencode dùng `configs/perturbations/teencode.yaml`; Abbreviation dùng `configs/perturbations/abbreviation.yaml`; Elongation dùng `configs/perturbations/elongation_targets.yaml`; Obfuscation dùng `configs/perturbations/obfuscation_substitution.yaml` và `configs/perturbations/obfuscation_targets_v2.yaml`; Spacing dùng `configs/perturbations/spacing_split_targets.yaml` và `configs/perturbations/spacing_merge.yaml`. Missing Diacritics dùng deterministic operational rule, không cần YAML; Keyboard / Input Error dùng frozen deterministic operational rules, hiện không cần YAML. Không tạo YAML mới chỉ để đồng nhất cấu trúc; khác biệt cấu trúc config không làm thay đổi Part 1 selection contract.
+
+Elongation working resource hiện là EL51 `v2/candidate` (EL20 + 31 Wave2 APPROVE,
+không có `dịch`). EL20 `v1/frozen` lịch sử được bảo toàn qua package/pins A2/A3.
+Theo [EL51 addendum](rules/elongation_v2.md), transformation validity, semantic và
+label preservation bắt buộc; naturalness diagnostic-only. Lexical approval và
+mechanical certification không cấp occurrence eligibility: Stage J vẫn cần Human
+Validation. Official EL51 cần newly authorised package/profile/manifest và final
+code pins; candidate config không tự kế thừa authority A2/A3.
 
 ## Controlled Perturbation Generation Protocol
 

@@ -1,5 +1,10 @@
 # Abbreviation / Shortening — Operational Rules v1
 
+Working ABB100 `v3/candidate`: operational mappings ở `configs/perturbations/abbreviation.yaml`,
+authority/provenance ở `data/manifests/g2/tc_abb_candidate_authority_v3.json`, được
+loader kiểm tra SHA trước parse. Xem [candidate contract](tc_abb_wave2_candidate.md).
+Đây là candidate configuration, chưa cấp quyền official release/contextual eligibility.
+
 ## 1. Definition
 
 Trong phạm vi đề tài, **Abbreviation / Shortening** được định nghĩa là hình thức **rút ngắn (shortening / compression)** một từ hoặc cụm từ canonical bằng cách lược bỏ một phần biểu diễn hoặc sử dụng các ký tự đại diện theo quy ước viết tắt, trong khi **lexical meaning và ground-truth label vẫn được giữ nguyên**.

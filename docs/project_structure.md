@@ -60,9 +60,21 @@ Danh sách dependency Python dùng chung cho local và Google Colab.
 ## configs/
 Chứa cấu hình, mapping và tham số; không chứa logic chính.
 
+OBF53 unified `obfuscation_targets.yaml` là v4/pre_release với origin-specific
+operator policies, opt-in qua `src/eligibility/obf53_prerelease.py`. Authority ở
+`data/manifests/g2/obf53_prerelease_authority_v4_r2.json`; compact YAML chỉ giữ
+ordered canonical targets, còn original v4 authority giữ nguyên làm history.
+Exact old YAML snapshots
+ở `tests/fixtures/obf53_legacy_20261024/`. Legacy YAML vẫn giữ trong configs tới
+khi có explicit release/cleanup approval. Xem `docs/rules/obf53_prerelease.md`.
+
 - `labels.yaml`: ánh xạ CLEAN / OFFENSIVE / HATE.
 - `models/`: cấu hình PhoBERT, ViSoBERT, XLM-R.
 - `perturbations/`: mapping/rules cho 7 phenomena.
+
+TC/ABB `v3/candidate` dùng YAML gọn trong `configs/perturbations/` cho operational
+mappings và tham chiếu SHA-256 tới authority manifest chung bên dưới; metadata
+identity/restriction chi tiết không lặp lại trong YAML.
 
 ## data/
 Theo dõi data lineage.
@@ -71,6 +83,13 @@ Theo dõi data lineage.
 - `interim/`: dữ liệu trung gian như preprocessing, canonical draft, eligibility.
 - `processed/`: benchmark/dataset đã hoàn thiện để chạy experiment.
 - `manifests/`: source IDs, sampling seed, benchmark version và metadata tái lập.
+- `manifests/g2/tc_abb_candidate_authority_v3.json`: authority/provenance có version
+  cho TC/ABB candidate; giữ identities, case decisions, occurrence HOLDs, exclusions
+  theo phenomenon và contextual restrictions. Loader kiểm tra hash trước khi parse.
+  Historical evidence locators là lineage, không là phụ thuộc runtime bên ngoài repo.
+- `manifests/g2/obf35_candidate_authority_v3.json`: OBF35 lexical/first-pass/evidence
+  authority và variant guards cho dedicated v3 candidate YAML; không thay OBF18
+  historical resource hoặc cấp official release. Chi tiết ở `docs/rules/obf35_candidate_v3.md`.
 
 ## notebooks/
 Notebook Colab/Jupyter để fine-tune, inference, demo và exploration. Logic dùng lại nhiều lần nên dần chuyển sang `src/`.

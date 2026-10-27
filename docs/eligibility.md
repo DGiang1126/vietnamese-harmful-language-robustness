@@ -267,13 +267,25 @@ Phần này chỉ mô tả điều kiện phát hiện candidate ở mức tổn
 
 ### 6.1. Teencode
 
+Working TC/ABB hiện dùng `v3/candidate`: TC32 + ABB100, giữ 101 identities frozen-v2
+và thêm 31 Wave2 candidates. `không sao → kh s` được user chấp nhận candidate
+integration ngày 2026-10-23; evidence `VLXSUP_000008` vẫn AMBIGUOUS_ALIGNMENT. Xem
+[TC/ABB Wave2 candidate contract](rules/tc_abb_wave2_candidate.md) về exact identity,
+21 case decisions, 5 occurrence HOLDs và contextual restrictions. Hai YAML gọn cùng
+tham chiếu `data/manifests/g2/tc_abb_candidate_authority_v3.json`; loader kiểm tra
+SHA-256 trước parse và kiểm tra scope bằng independent semantic seals. Với v3,
+pending/HOLD records có thể có `candidate_variants=[]`; `review_note` JSON ghi rõ
+status/provenance, không tự xác nhận eligibility. Counts vẫn là matched positions.
+Frozen Operational Rules dưới đây giữ traceability; candidate integration không
+thay official release authority hoặc Stage J Human Contextual Validation.
+
 Source rule:
 
 `docs/rules/teencode.md`
 
 Candidate khi:
 
-- canonical token xuất hiện trong frozen Teencode mapping;
+- canonical token xuất hiện trong approved mapping scope (working candidate hoặc historical frozen);
 - có ít nhất một reviewed respelling variant.
 
 Ví dụ:
@@ -374,20 +386,23 @@ Console phân biệt số candidate records và số unique physical positions.
 
 Source rule:
 
-`docs/rules/elongation.md`
+`docs/rules/elongation.md` (frozen historical v1) và
+[`rules/elongation_v2.md`](rules/elongation_v2.md) (EL51/current context policy).
 
 Milestone 5 dùng `src/eligibility/elongation_detector.py` và pure operator
-`src/perturbations/elongation.py`. Runtime chỉ load frozen target config
+`src/perturbations/elongation.py`. Runtime chỉ load dedicated target config
 `configs/perturbations/elongation_targets.yaml`, không đọc workbook provenance.
-Loader kiểm tra `version = v1`, `status = frozen`, `phenomenon = Elongation`,
-đúng 20 non-empty alphabetic targets, unique theo NFC/casefold; không dùng
-lexical MappingRule loader.
+Working config hiện là `version = v2`, `status = candidate`, `phenomenon = Elongation`,
+đúng 51 canonical targets (EL20 + Stage B APPROVE31; không có `dịch`). Loader
+kiểm tra exact ordered identity/provenance digests, NFC spelling và unique
+NFC/casefold; không dùng lexical MappingRule loader. Explicit archived EL20
+`v1/frozen/20` vẫn đọc được; historical replay cần pinned A2/A3 runtime.
 
 Candidate chỉ được đề xuất cho whole-token occurrence match một approved target,
 ngoài global excluded spans, và thỏa technical Elongation rule. Lookup dùng
 NFC/casefold, không fuzzy/substring match; output giữ capitalization. Mỗi
 occurrence có một variant, `phenomenon = elongation`, subtype rỗng,
-`rule_id = ELONG_FINAL_PLUS3`, `config_version = v1` theo YAML convention.
+`rule_id = ELONG_FINAL_PLUS3`, `config_version` theo YAML (`v2` ở working default).
 
 V1 sử dụng final alphabetic grapheme + đúng 3 copies; nguyên âm có dấu giữ
 grapheme gốc và append base Latin letter, consonant giữ complete grapheme.
@@ -411,13 +426,19 @@ Milestone 5 không bổ sung heuristic đó. Non-target tokens không được �
 
 Target-level approval **không** xác nhận occurrence-level eligibility. Ví dụ
 `Hôm nay tôi đã được đi chơi` vẫn đề xuất `đã → đãaaa` với status `candidate`;
-detector không semantic-classify hoặc tự reject theo naturalness. Human Review
-sentence/context vẫn bắt buộc trước official benchmark.
+detector không semantic-classify hoặc tự reject theo naturalness. Transformation
+validity, semantic preservation và label preservation bắt buộc; naturalness chỉ
+diagnostic. Stage J Human Validation sentence/context vẫn bắt buộc cho cả 51
+targets trước official benchmark. Candidate certification không là release.
 
 Runner hỗ trợ `--detectors elongation` hoặc
 `--detectors teencode abbreviation missing_diacritics keyboard elongation`.
 `--configs` tiếp tục chỉ dành cho Teencode/Abbreviation lexical mappings;
 Elongation tự load dedicated target config, không thay đổi default detector set.
+`--elongation-config` cho phép explicit historical input; run có EL ghi receipt
+`<candidate-output>.elongation_receipt.json` với config version/SHA, policy,
+input/output, runtime và code/dependency pins. EL51 official cần package/profile/
+manifest và approvals mới; không bypass A2/A3 hash/lifecycle checks.
 
 ---
 
@@ -448,6 +469,11 @@ Part 1 không mặc định bỏ dấu toàn bộ câu.
 ---
 
 ### 6.6. Obfuscation
+
+OBF35 có pipeline opt-in `v3_candidate`, resource và authority riêng, explicit
+`m9e_refined` profile, variant-specific collision/first-pass/restriction gates.
+Xem [OBF35 candidate contract](rules/obf35_candidate_v3.md). Held records giữ trace
+nhưng không có usable alternatives; historical/default v1/v2 bên dưới không đổi.
 
 Source rule:
 
@@ -995,3 +1021,16 @@ Quy tắc cốt lõi:
 Rule tells HOW to perturb.
 Eligibility decides WHERE it is safe to perturb.
 ```
+# OBF53 unified pre-release technical pool (2026-10-24)
+
+Mode `obf53_prerelease` đọc `configs/perturbations/obfuscation_targets.yaml`
+v4/pre_release. YAML đã compact thành ordered53 targets; origin/profile/IDs do
+trusted authority revision `obf53_prerelease_authority_v4_r2.json` cung cấp, không
+đọc comments làm authority. Original v4 policy/decisions giữ nguyên byte seal.
+Scope53=OBF18+OBF35, profile resolve theo origin. User-confirmed
+policy cho restricted OBF35 variants vào technical source pool khi objective
+guards PASS, giữ contextual approval `PENDING_STAGE_J`. UNCERTAIN/negative và
+collision guards vẫn fail closed. Đây là policy mới của unified path, không
+rewrite kết quả OBF35 v3 đã lưu. Chi tiết [OBF53 pre-release](rules/obf53_prerelease.md).
+Default/historical paths và TC/ABB/EL behavior giữ nguyên. No Official Stage H/I/J
+hoặc release. Legacy cleanup vẫn cần follow-up approval.
