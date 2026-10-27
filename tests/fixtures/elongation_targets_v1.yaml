@@ -1,0 +1,42 @@
+# Canonical targets approved for candidate proposal; occurrence eligibility
+# still requires human sentence/context validation. Observed variants are evidence
+# only and are not stored as lexical mappings here.
+version: "v1"
+status: "frozen"
+phenomenon: "Elongation"
+
+provenance:
+  source: "data/interim/elongation_target_review_final.xlsx"
+  sheet: "Target Review"
+  source_sha256: "49fed7b4669e7dd7fe837fe197daaa74cfa225306a333f9f80489c828c28d7a6"
+  reviewer: "Đỗ Đông Giang"
+  # Workbook dates include formatted Excel dates and serial 46293;
+  # both resolve to 2026-09-28 using the workbook's 1899-12-30 epoch.
+  review_date: "2026-09-28"
+  selection: "review_status == approved"
+  reviewed_targets: 26
+  approved_targets: 20
+  rejected_targets: 6
+
+# Preserve the approved row order from Target Review.
+targets:
+  - "nào"
+  - "này"
+  - "nữa"
+  - "ơi"
+  - "với"
+  - "cay"
+  - "dài"
+  - "đã"
+  - "đau"
+  - "đây"
+  - "đẹp"
+  - "đi"
+  - "điên"
+  - "gì"
+  - "luôn"
+  - "nha"
+  - "quá"
+  - "sao"
+  - "thôi"
+  - "vãi"

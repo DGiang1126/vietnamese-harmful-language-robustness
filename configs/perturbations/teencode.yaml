@@ -1,13 +1,12 @@
-# PREAPPROVAL_STAGING_ONLY / NOT_RELEASED / NOT_AUTHORIZED.
-# frozen is technical A1 format, not a release approval.
-# UNRELEASED PROPOSAL ONLY. Final Resource Sign-off PENDING.
-# Lexical approvals do not establish contextual eligibility.
-# Provenance: g2_resource_mapping_traceability.csv and proposal manifest.
-# Production loader requires frozen status and intentionally rejects this proposal.
-# G2M_UNIT_003308 approved exact pair: "Mình" -> "Mk"; case-insensitive group key "mình".
-version: v2
-status: frozen
+# Working lexical candidates only; not an official frozen release.
+version: v3
+status: candidate
 phenomenon: teencode
+provenance:
+  historical_release_id: G2_RESOURCES_V2_20261018_R1
+authority_manifest:
+  path: data/manifests/g2/tc_abb_candidate_authority_v3.json
+  sha256: 78b4f003ac52992244848e172875f03a3dec0510e182579e2c0b07577ef2069f
 mappings:
   không:
   - khum
@@ -22,22 +21,29 @@ mappings:
   - vs
   tôi:
   - toy
+  - tui
   gì:
   - j
   rồi:
   - gòi
   - òi
+  - rùi
   thôi:
   - hoy
   - thoai
   - thoy
+  - hoi
+  - thui
   vậy:
   - z
   - zậy
+  - dị
+  - zị
   nói:
   - ns
   cũng:
   - cũm
+  - cx
   nữa:
   - nx
   khóc:

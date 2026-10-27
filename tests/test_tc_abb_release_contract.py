@@ -108,7 +108,10 @@ class SyntheticBundle:
         for ph,roles in copies.items():
             for role,name in roles.items():
                 path = self.package / "configs" / name
-                shutil.copyfile(ROOT / "configs/perturbations" / name,path)
+                # Historical release fixtures must not copy the active EL51 candidate.
+                origin = (ROOT / "tests/fixtures/elongation_targets_v1.yaml" if ph == "elongation"
+                          else ROOT / "configs/perturbations" / name)
+                shutil.copyfile(origin,path)
                 operators[ph]["configs"][role] = self.ref(path,self.package)
         for ph in ("missing_diacritics","keyboard_error"):
             operators[ph]["rule_version"] = "rules/"+ph+"/v1"

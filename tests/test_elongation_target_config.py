@@ -1,13 +1,14 @@
-"""Lock the human-approved Elongation v1 target pool without a detector."""
+"""Keep historical EL20 assertions and lock the active EL51 candidate scope."""
 
 from pathlib import Path
 import unittest
+import hashlib
 
 import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "configs/perturbations/elongation_targets.yaml"
+CONFIG = ROOT / "tests/fixtures/elongation_targets_v1.yaml"
 APPROVED = [
     "nào", "này", "nữa", "ơi", "với", "cay", "dài", "đã", "đau", "đây",
     "đẹp", "đi", "điên", "gì", "luôn", "nha", "quá", "sao", "thôi", "vãi",
@@ -21,6 +22,8 @@ class ElongationTargetConfigTests(unittest.TestCase):
         cls.config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
 
     def test_frozen_header(self):
+        self.assertEqual(hashlib.sha256(CONFIG.read_bytes()).hexdigest(),
+                         "7d928e513f009ac2eb33904464a684b79a5630d2735eb158d6e8c3eb40331066")
         self.assertEqual(self.config["version"], "v1")
         self.assertEqual(self.config["status"], "frozen")
         self.assertEqual(self.config["phenomenon"], "Elongation")
@@ -53,6 +56,19 @@ class ElongationTargetConfigTests(unittest.TestCase):
         self.assertEqual(provenance["rejected_targets"], 6)
         self.assertEqual(provenance["source_sha256"],
                          "49fed7b4669e7dd7fe837fe197daaa74cfa225306a333f9f80489c828c28d7a6")
+
+
+class CurrentElongationTargetConfigTests(unittest.TestCase):
+    def test_current_EL51_and_combined_provenance(self):
+        from src.eligibility.elongation_detector import load_elongation_targets
+        config = yaml.safe_load((ROOT / "configs/perturbations/elongation_targets.yaml").read_text("utf-8"))
+        loaded = load_elongation_targets()
+        self.assertEqual((loaded.version, loaded.status, len(loaded.targets)), ("v2", "candidate", 51))
+        self.assertEqual(config["targets"][:20], APPROVED)
+        self.assertNotIn("dịch", config["targets"])
+        self.assertEqual(len(config["provenance"]["wave2"]["approved_proposal_ids"]), 31)
+        self.assertEqual(config["provenance"]["verified_support"]["thật"], ["EL_B3_EVID_002375"])
+        self.assertNotIn("V2_VLN_PAIR_000140", str(config["provenance"]["verified_support"]))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,49 @@
+# OBF35 candidate only; not an official resource release.
+version: v3
+status: candidate
+phenomenon: Obfuscation
+resource_id: G2_OBF35_V3_CANDIDATE_20261024
+operator_profile: m9e_refined
+target_matching:
+  unicode_normalization: NFC
+  case_sensitive: false
+  match_type: exact_token
+authority_manifest:
+  path: data/manifests/g2/obf35_candidate_authority_v3.json
+  sha256: b9ffc2f5cedb2e7684894f601e5e85bee3cb04fdc54ef527384e56ed678d925c
+approved_targets:
+- biến
+- bú
+- bựa
+- cave
+- chém
+- chịch
+- câm
+- cút
+- dốt
+- ghét
+- háng
+- hôi
+- hỗn
+- khinh
+- liếm
+- lợn
+- ngáo
+- nứng
+- phò
+- thúi
+- trộm
+- tởm
+- đâm
+- đạp
+- đấm
+- đếch
+- đểu
+- đốt
+- đớp
+- hèn
+- chảnh
+- khịa
+- xử
+- nhảm
+- điêu

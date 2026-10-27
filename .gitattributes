@@ -1,0 +1,79 @@
+# G2 exact-byte portability. Do not normalize sealed research assets.
+# Paths are explicit: preserve CRLF, LF and mixed bytes exactly as pinned.
+# No operator, policy, mapping or release authority is changed by these attributes.
+# Normal repository text keeps its existing behavior outside this bounded set.
+/.gitattributes text eol=lf
+/requirements-g2-candidate.txt text eol=lf
+/docs/G2_CANDIDATE_GIT_REPRODUCIBILITY.md text eol=lf
+
+/configs/perturbations/abbreviation.yaml -text
+/configs/perturbations/elongation_targets.yaml -text
+/configs/perturbations/obfuscation_substitution.yaml -text
+/configs/perturbations/obfuscation_targets.yaml -text
+/configs/perturbations/obfuscation_targets_v2.yaml -text
+/configs/perturbations/obfuscation_targets_v3_candidate.yaml -text
+/configs/perturbations/obfuscation_targets_v5_candidate.yaml -text
+/configs/perturbations/obfuscation_targets_v6_candidate.yaml -text
+/configs/perturbations/obfuscation_targets_v7_candidate.yaml -text
+/configs/perturbations/teencode.yaml -text
+/data/interim/canonical_draft_with_source_id.csv -text
+/data/interim/obfuscation_v2_m9e/final/m9e_final_contextual_decisions.csv -text
+/data/interim/obfuscation_v2_m9e/final/m9e_final_eligible_contextual.csv -text
+/data/interim/obfuscation_v2_m9e/final/m9e_final_lexical_decisions.csv -text
+/data/interim/obfuscation_v2_m9e/final/m9e_finalization_metadata.json -text
+/data/interim/obfuscation_v2_m9e/final/m9e_finalization_report.md -text
+/data/manifests/g2/obf35_candidate_authority_v3.json -text
+/data/manifests/g2/obf53_prerelease_authority_v4.json -text
+/data/manifests/g2/obf53_prerelease_authority_v4_r2.json -text
+/data/manifests/g2/obf53_scoped_technical_release_v4_20261024_r1.json -text
+/data/manifests/g2/obf_pm001_whole_span_authority_v6.json -text
+/data/manifests/g2/obf_pm004_unicode_boundary_authority_v7.json -text
+/data/manifests/g2/obf_post_lexical_authority_v5.json -text
+/data/manifests/g2/snapshots/obf_v5_candidate_20261025/obf53_prerelease_authority_v4_r2.json -text
+/data/manifests/g2/snapshots/obf_v5_candidate_20261025/obfuscation_targets_v4_prerelease.yaml -text
+/data/manifests/g2/tc_abb_candidate_authority_v3.json -text
+/docs/rules/obf53_prerelease.md -text
+/docs/rules/obf_pm001_whole_span_v6_candidate.md -text
+/docs/rules/obf_pm004_unicode_boundary_v7_candidate.md -text
+/docs/rules/obfuscation.md -text
+/scripts/05_run_eligibility.py -text
+/scripts/__init__.py -text
+/scripts/certify_elongation_resource.py -text
+/scripts/run_obf_post_lexical_candidate.py -text
+/scripts/run_obf_unicode_boundary_candidate.py -text
+/scripts/run_obf_whole_span_candidate.py -text
+/src/eligibility/__init__.py -text
+/src/eligibility/candidate_utils.py -text
+/src/eligibility/elongation_detector.py -text
+/src/eligibility/keyboard_detector.py -text
+/src/eligibility/mapping_detector.py -text
+/src/eligibility/missing_diacritics_detector.py -text
+/src/eligibility/obf35_candidate.py -text
+/src/eligibility/obf53_prerelease.py -text
+/src/eligibility/obf_post_lexical_candidate.py -text
+/src/eligibility/obf_post_lexical_policy.py -text
+/src/eligibility/obf_unicode_boundary_candidate.py -text
+/src/eligibility/obf_unicode_boundary_policy.py -text
+/src/eligibility/obf_whole_span_candidate.py -text
+/src/eligibility/obf_whole_span_policy.py -text
+/src/eligibility/obfuscation_detector.py -text
+/src/eligibility/spacing_detector.py -text
+/src/perturbations/__init__.py -text
+/src/perturbations/elongation.py -text
+/src/perturbations/keyboard.py -text
+/src/perturbations/obfuscation.py -text
+/src/perturbations/spacing.py -text
+/tests/fixtures/elongation_authority_v2.json -text
+/tests/fixtures/elongation_operator_certification_v2.csv -text
+/tests/fixtures/elongation_targets_v1.yaml -text
+/tests/fixtures/obf35_candidate_v3_oracles.json -text
+/tests/fixtures/obf53_legacy_20261024/obfuscation_targets_v2.yaml -text
+/tests/fixtures/obf53_legacy_20261024/obfuscation_targets_v3_candidate.yaml -text
+/tests/fixtures/obf53_legacy_20261024/obfuscation_targets_v4_compaction_start.txt -text
+/tests/fixtures/obf53_legacy_20261024/obfuscation_targets_v4_prerelease_verbose.yaml -text
+/tests/fixtures/tc_abb_wave2/abbreviation_v2.yaml -text
+/tests/fixtures/tc_abb_wave2/case_policy_oracles.csv -text
+/tests/fixtures/tc_abb_wave2/historical_authority.json -text
+/tests/fixtures/tc_abb_wave2/historical_five_holds.csv -text
+/tests/fixtures/tc_abb_wave2/teencode_v2.yaml -text
+/tests/fixtures/tc_abb_wave2/wave2_approved_oracles.csv -text

@@ -1,12 +1,12 @@
-# PREAPPROVAL_STAGING_ONLY / NOT_RELEASED / NOT_AUTHORIZED.
-# frozen is technical A1 format, not a release approval.
-# UNRELEASED PROPOSAL ONLY. Final Resource Sign-off PENDING.
-# Lexical approvals do not establish contextual eligibility.
-# Provenance: g2_resource_mapping_traceability.csv and proposal manifest.
-# Production loader requires frozen status and intentionally rejects this proposal.
-version: v2
-status: frozen
+# Working lexical candidates only; not an official frozen release.
+version: v3
+status: candidate
 phenomenon: abbreviation
+provenance:
+  historical_release_id: G2_RESOURCES_V2_20261018_R1
+authority_manifest:
+  path: data/manifests/g2/tc_abb_candidate_authority_v3.json
+  sha256: 78b4f003ac52992244848e172875f03a3dec0510e182579e2c0b07577ef2069f
 mappings:
   không:
   - k
@@ -19,18 +19,23 @@ mappings:
   - mn
   quá:
   - qá
+  - qa
   làm gì:
   - lm gi
   - lgi
   ông:
   - ôg
   - og
+  - ô
   người:
   - ngừi
+  - ng
   muốn:
   - mún
   thằng:
   - thằg
+  - th
+  - thg
   khùng:
   - khùg
   điên:
@@ -39,11 +44,13 @@ mappings:
   - nge
   cũng:
   - cũg
+  - cg
   cười:
   - cừi
   - cừ
   luôn:
   - lun
+  - ln
   sống:
   - sốg
   đúng:
@@ -58,6 +65,7 @@ mappings:
   kiểm tra:
   - ktra
   - ktr
+  - kt
   kiểu:
   - kỉu
   mình:
@@ -67,10 +75,13 @@ mappings:
   - nắg
   phải:
   - pải
+  - ph
   thường:
   - thườg
+  - thg
   trong:
   - trog
+  - trg
   trung:
   - trug
   tăng:
@@ -83,14 +94,19 @@ mappings:
   bình thường:
   - bth
   - bthg
+  - bthuong
+  - bt
   bất động sản:
   - bđs
+  - bds
   chuẩn bị:
   - cbi
+  - cbị
   chừng:
   - chừg
   con gái:
   - cgai
+  - cgái
   con mẹ mày:
   - cmm
   cái gì:
@@ -109,12 +125,15 @@ mappings:
   - hlv
   không sao:
   - ksao
+  - kh s
   làm sao:
   - lsao
+  - lm s
   mất dạy:
   - md
   quan hệ:
   - qh
+  - qhe
   quyết định:
   - qđ
   sài gòn:
@@ -129,6 +148,7 @@ mappings:
   - thpt
   tình yêu:
   - ty
+  - tyeu
   vãi cả đái:
   - vcđ
   đuổi:
@@ -143,9 +163,15 @@ mappings:
   - mạg
   Anh em:
   - A e
+  - ae
+  - anh e
   bằng:
   - bằg
   nuôi:
   - nui
   thể dục:
   - td
+  bạn:
+  - bn
+  chuyện:
+  - chn

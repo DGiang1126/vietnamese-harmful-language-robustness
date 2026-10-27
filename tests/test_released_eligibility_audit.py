@@ -37,6 +37,15 @@ class ReleasedAuditTests(GuardAssertions,unittest.TestCase):
             operator_confirmed=True,code_root=ROOT,code_commit=FIXTURE_COMMIT,
             input_path=b.root/"synthetic.csv",output_dir=b.root/"output",qa_only=True)
 
+    def test_active_EL51_candidate_cannot_replace_archived_frozen_resource(self):
+        b = self.bundle
+        ref = b.profile["operators"]["elongation"]["configs"]["target"]
+        path = b.package/ref["path"]
+        path.write_bytes((ROOT/"configs/perturbations/elongation_targets.yaml").read_bytes())
+        ref["sha256"] = sha256(path)
+        b.sync()
+        self.rejects("CONFIG_LIFECYCLE", validate_profile, b.run())
+
     def test_all_21_cells_zero_cells_and_pinned_denominators(self):
         rows,population,audit = build_stage_f(self.bundle.run())
         self.assertEqual(len(audit),21)
@@ -157,9 +166,9 @@ class ReleasedAuditTests(GuardAssertions,unittest.TestCase):
         self.rejects("OUTPUT_APPROVAL_MISMATCH",self.execute)
         self.assertFalse((self.bundle.root/"output").exists())
 
-    def test_current_v2_frozen_defaults_nfc_nfd_and_schema_unchanged(self):
-        rules = load_mapping_rules(ROOT/"configs/perturbations/teencode.yaml")
-        rules += load_mapping_rules(ROOT/"configs/perturbations/abbreviation.yaml")
+    def test_historical_v2_frozen_nfc_nfd_and_schema_unchanged(self):
+        rules = load_mapping_rules(ROOT/"tests/fixtures/tc_abb_wave2/teencode_v2.yaml")
+        rules += load_mapping_rules(ROOT/"tests/fixtures/tc_abb_wave2/abbreviation_v2.yaml")
         frame = pd.DataFrame([{"source_id":"SAFE_LEGACY","canonical_draft":"Mọi người không được yêu.","label":0}])
         result = detect_mapping_candidates(frame,rules)
         nfd = frame.copy()

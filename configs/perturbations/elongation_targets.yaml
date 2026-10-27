@@ -1,42 +1,116 @@
-# Canonical targets approved for candidate proposal; occurrence eligibility
-# still requires human sentence/context validation. Observed variants are evidence
-# only and are not stored as lexical mappings here.
-version: "v1"
-status: "frozen"
-phenomenon: "Elongation"
-
+# EL51 lexical candidate resource. Not an official release.
+# Original EL20 is preserved in the immutable A2 package and pinned Git history.
+version: v2
+status: candidate
+phenomenon: Elongation
 provenance:
-  source: "data/interim/elongation_target_review_final.xlsx"
-  sheet: "Target Review"
-  source_sha256: "49fed7b4669e7dd7fe837fe197daaa74cfa225306a333f9f80489c828c28d7a6"
-  reviewer: "Đỗ Đông Giang"
-  # Workbook dates include formatted Excel dates and serial 46293;
-  # both resolve to 2026-09-28 using the workbook's 1899-12-30 epoch.
-  review_date: "2026-09-28"
-  selection: "review_status == approved"
-  reviewed_targets: 26
-  approved_targets: 20
-  rejected_targets: 6
-
-# Preserve the approved row order from Target Review.
+  resource_id: EL51_20261023_CANDIDATE
+  base_resource_sha256: 7d928e513f009ac2eb33904464a684b79a5630d2735eb158d6e8c3eb40331066
+  base_review:
+    source: data/interim/elongation_target_review_final.xlsx
+    sheet: Target Review
+    source_sha256: 49fed7b4669e7dd7fe837fe197daaa74cfa225306a333f9f80489c828c28d7a6
+    reviewer: Đỗ Đông Giang
+    review_date: '2026-09-28'
+    selection: review_status == approved
+    reviewed_targets: 26
+    approved_targets: 20
+    rejected_targets: 6
+  wave2:
+    approved_candidates: EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv
+    approved_candidates_sha256: 2a62010dbecc845db24918e04ddc8002bac865f43b227a9db2405b52b8d69d5e
+    final_decisions: EL_WAVE2_32_FINAL_DECISIONS.csv
+    final_decisions_sha256: 876557f92073463b2fd11356c76f0f9d5bc95bd9ee54256f72236e8cf287378e
+    approved_proposal_ids:
+    - TIN_EL_B3_0069
+    - TIN_EL_B3_0118
+    - TIN_EL_B3_0120
+    - TIN_EL_B3_0124
+    - TIN_EL_B3_0172
+    - TIN_EL_B3_0223
+    - TIN_EL_B3_0296
+    - TIN_EL_B3_0337
+    - TIN_EL_B3_0356
+    - TIN_EL_B3_0410
+    - TIN_EL_B3_0455
+    - TIN_EL_B3_0467
+    - TIN_EL_B3_0469
+    - TIN_EL_B3_0509
+    - TIN_EL_B3_0550
+    - TIN_EL_B3_0556
+    - TIN_EL_B3_0564
+    - TIN_EL_B3_0583
+    - TIN_EL_B3_0679
+    - TIN_EL_B3_0731
+    - TIN_EL_B3_0766
+    - TIN_EL_B3_0776
+    - TIN_EL_B3_0792
+    - TIN_EL_B3_0887
+    - TIN_EL_B3_0903
+    - TIN_EL_B3_0906
+    - TIN_EL_B3_0917
+    - TIN_EL_B3_0936
+    - TIN_EL_B3_0958
+    - TIN_EL_B3_0987
+    - TIN_EL_B3_1004
+  verified_support:
+    thật:
+    - EL_B3_EVID_002375
+  excluded_auxiliary_evidence:
+  - V2_VLN_PAIR_000140
+  exception_status: UNRESOLVED_UPSTREAM_REPAIR_DEFERRED; HISTORICAL_3_FAIL_PRESERVED
+  context_validation: REQUIRED_FOR_ALL_OCCURRENCES; LEXICAL_APPROVAL_ONLY
+  naturalness: DIAGNOSTIC_ONLY
 targets:
-  - "nào"
-  - "này"
-  - "nữa"
-  - "ơi"
-  - "với"
-  - "cay"
-  - "dài"
-  - "đã"
-  - "đau"
-  - "đây"
-  - "đẹp"
-  - "đi"
-  - "điên"
-  - "gì"
-  - "luôn"
-  - "nha"
-  - "quá"
-  - "sao"
-  - "thôi"
-  - "vãi"
+- nào
+- này
+- nữa
+- ơi
+- với
+- cay
+- dài
+- đã
+- đau
+- đây
+- đẹp
+- đi
+- điên
+- gì
+- luôn
+- nha
+- quá
+- sao
+- thôi
+- vãi
+- buồn
+- chơi
+- chưa
+- chết
+- cút
+- em
+- hay
+- hài
+- hết
+- kìa
+- lên
+- lắm
+- lồn
+- mà
+- nhanh
+- nhiều
+- nhé
+- nè
+- rồi
+- tao
+- thích
+- thật
+- toang
+- vậy
+- xem
+- xinh
+- xịn
+- yêu
+- ôi
+- đâu
+- đấy
+ 

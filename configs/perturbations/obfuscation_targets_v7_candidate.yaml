@@ -1,0 +1,253 @@
+version: v7
+status: candidate
+phenomenon: Obfuscation
+target_matching:
+  unicode_normalization: NFC
+  case_sensitive: false
+  match_type: exact_whole_span
+approved_targets:
+- bọn
+- chó
+- chết
+- chửi
+- cướp
+- cặc
+- cứt
+- giết
+- láo
+- lồn
+- ngu
+- sủa
+- đái
+- đéo
+- đĩ
+- địt
+- đụ
+- ỉa
+- biến
+- bú
+- bựa
+- cave
+- chém
+- chịch
+- câm
+- cút
+- dốt
+- ghét
+- háng
+- hôi
+- hỗn
+- khinh
+- liếm
+- lợn
+- ngáo
+- nứng
+- phò
+- thúi
+- trộm
+- tởm
+- đâm
+- đạp
+- đấm
+- đếch
+- đểu
+- đốt
+- đớp
+- hèn
+- chảnh
+- khịa
+- xử
+- nhảm
+- điêu
+- buồi
+- anh hùng bàn phím
+- ba que
+- biến thái
+- bê đê
+- bò đỏ
+- bóc lột
+- bú đá
+- bưng bô
+- bạo dâm
+- bần tiện
+- bẩn thỉu
+- bậy
+- bắc kỳ
+- bỉ ổi
+- bịp
+- bố láo
+- bợ đít
+- chém gió
+- chó hùa
+- chó má
+- chó đẻ
+- chặt
+- chửi bới
+- coi thường
+- cô hồn
+- côn đồ
+- cướp giật
+- cẩu
+- cắn
+- cặn bã
+- cục súc
+- du côn
+- dái
+- dâm
+- dân đen
+- dã man
+- dơ
+- dơ bẩn
+- dương vật
+- dốt nát
+- ghen ăn tức ở
+- ghê tởm
+- gian dối
+- giang hồ
+- giãy chết
+- giả tạo
+- hiếp dâm
+- hoang dâm
+- hoang tưởng
+- hãm
+- hèn hạ
+- hôi hám
+- hút máu
+- hạ đẳng
+- hối lộ
+- khinh bỉ
+- khuyết tật
+- khùng
+- khẩu nghiệp
+- khắm
+- khốn kiếp
+- khốn nạn
+- khủng bố
+- khựa
+- kệ mẹ
+- kỳ thị
+- lăng mạ
+- lưu manh
+- lười biếng
+- lạc hậu
+- lệch lạc
+- lố
+- lỗ đít
+- lởm khởm
+- lừa đảo
+- mua dâm
+- mõm
+- mả cha
+- mất dạy
+- mất mặt
+- mất nết
+- mặt dày
+- mẹ kiếp
+- mị dân
+- mọi rợ
+- mỏ
+- mụ
+- nam kỳ
+- nghiệp quật
+- ngu dốt
+- ngu muội
+- ngu si
+- ngáo đá
+- nhai lại
+- nhái
+- nhây
+- nhồi sọ
+- nhục
+- nhục nhã
+- não cá vàng
+- não phẳng
+- phá hoại
+- phản động
+- phế
+- quái thai
+- quạo
+- quần què
+- ranh con
+- rác rưởi
+- rẻ rách
+- rẻ tiền
+- rồ
+- rủa
+- sân si
+- súc sinh
+- súc vật
+- sỉ nhục
+- sống lỗi
+- tay nhanh hơn não
+- tay sai
+- tham nhũng
+- tham ô
+- thiểu năng
+- thượng đẳng
+- thất đức
+- thần kinh
+- thối nát
+- thối tha
+- thủ dâm
+- thủ đoạn
+- tiên sư
+- trơ trẽn
+- trẻ trâu
+- trộm cướp
+- tàn ác
+- tào lao
+- tàu khựa
+- tẩy não
+- tồi tệ
+- tổ cha
+- tổ sư
+- tởm lợm
+- tự nhục
+- vãi
+- vãi đái
+- vô duyên
+- vô dụng
+- vô học
+- vô liêm sỉ
+- vô lại
+- vô nhân tính
+- vô văn hóa
+- vô ý thức
+- vớ vẩn
+- xoạc
+- xàm
+- xạo
+- xấu xa
+- xấu xí
+- âm binh
+- ích kỷ
+- óc chó
+- ăn bám
+- ăn cháo đá bát
+- ăn cướp
+- ăn cắp
+- ăn hại
+- điên
+- điên khùng
+- điếm
+- đàn áp
+- đá phò
+- đè đầu cưỡi cổ
+- đít
+- đú
+- đút lót
+- đĩ đực
+- đạo nhái
+- đạo đức giả
+- đần
+- đần độn
+- đầu buồi
+- đầu bò
+- đầu gấu
+- đầu trâu mặt ngựa
+- đểu cáng
+- địt cụ
+- địt mẹ
+- độc tài
+- ảo tưởng
+- ấu dâm

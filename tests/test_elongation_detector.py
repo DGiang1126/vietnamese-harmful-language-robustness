@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -22,6 +23,7 @@ from src.perturbations.keyboard import duplicate_final_grapheme
 
 
 ROOT = Path(__file__).resolve().parents[1]
+HISTORICAL_CONFIG = ROOT / "tests/fixtures/elongation_targets_v1.yaml"
 
 
 class ElongationOperatorTests(unittest.TestCase):
@@ -75,14 +77,16 @@ class ElongationConfigLoadingTests(unittest.TestCase):
             path.write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
             return load_elongation_targets(path)
 
-    def test_load_frozen_targets(self):
+    def test_load_current_and_explicit_historical_targets(self):
         loaded = load_elongation_targets()
         self.assertEqual(list(loaded.targets), self.config["targets"])
-        self.assertEqual(loaded.version, "v1")
-        self.assertEqual(len(set(loaded.targets)), 20)
+        self.assertEqual(loaded.version, "v2")
+        self.assertEqual(len(set(loaded.targets)), 51)
+        historical = load_elongation_targets(HISTORICAL_CONFIG)
+        self.assertEqual((historical.version, len(historical.targets)), ("v1", 20))
 
     def test_invalid_headers_and_shapes(self):
-        for update in [{"version": "v2"}, {"status": "draft"}, {"phenomenon": "elongation"},
+        for update in [{"version": "v3"}, {"status": "draft"}, {"status": "frozen"}, {"phenomenon": "elongation"},
                        {"targets": None}, {"targets": "đẹp"},
                        {"targets": self.config["targets"][:-1]}, {"mappings": {"quá": ["quáaaa"]}}]:
             with self.subTest(update=update), self.assertRaises(ValueError):
@@ -126,12 +130,14 @@ class ElongationDetectorTests(unittest.TestCase):
     def detect(self, text):
         return detect_elongation_candidates(self.frame(text))
 
-    def test_all_twenty_approved_targets_and_rejected_absent(self):
+    def test_all_fifty_one_and_historical_twenty_targets(self):
         targets = load_elongation_targets().targets
         out = self.detect(" ".join(targets))
         self.assertEqual(out.canonical_unit.tolist(), list(targets))
-        self.assertEqual(len(out), 20)
-        self.assertTrue(self.detect("dụng học lạ mùa ta yên hay trời thế không").empty)
+        self.assertEqual(len(out), 51)
+        old = load_elongation_targets(HISTORICAL_CONFIG).targets
+        self.assertEqual(len(detect_elongation_candidates(self.frame(" ".join(old)), config_path=HISTORICAL_CONFIG)), 20)
+        self.assertTrue(self.detect("dụng học lạ mùa ta yên trời thế không dịch").empty)
 
     def test_exact_matching_not_substrings_or_word_fragments(self):
         out = self.detect("đi điện điên xđi đi2 đi_ _đi 2đi điệ đii (đi)!")
@@ -165,7 +171,7 @@ class ElongationDetectorTests(unittest.TestCase):
         out = self.detect("đẹp quá")
         self.assertEqual(list(out.columns), CANDIDATE_COLUMNS)
         for column, expected in {"phenomenon": "elongation", "subtype": "",
-                                 "rule_id": "ELONG_FINAL_PLUS3", "config_version": "v1",
+                                 "rule_id": "ELONG_FINAL_PLUS3", "config_version": "v2",
                                  "eligibility_status": "candidate", "num_candidate_variants": 1}.items():
             self.assertEqual(set(out[column]), {expected})
         self.assertTrue(all("human" in note for note in out.review_note))
@@ -173,13 +179,13 @@ class ElongationDetectorTests(unittest.TestCase):
 
     def test_physical_occurrences_and_counts(self):
         out = self.detect("đẹp quá, đẹp thật")
-        self.assertEqual(out.canonical_unit.tolist(), ["đẹp", "quá", "đẹp"])
-        self.assertEqual(out.position_id.nunique(), 3)
+        self.assertEqual(out.canonical_unit.tolist(), ["đẹp", "quá", "đẹp", "thật"])
+        self.assertEqual(out.position_id.nunique(), 4)
         counts = build_candidate_counts(out)
-        self.assertEqual(counts.unique_positions.tolist(), [3])
+        self.assertEqual(counts.unique_positions.tolist(), [4])
         self.assertEqual(counts.unique_sources.tolist(), [1])
         combined = pd.concat([out, detect_keyboard_candidates(self.frame("đẹp quá, đẹp thật"))])
-        self.assertEqual(build_candidate_counts(combined).unique_positions.tolist(), [3, 4])
+        self.assertEqual(build_candidate_counts(combined).unique_positions.tolist(), [4, 4])
         keyboard = combined[combined.phenomenon == "keyboard_error"]
         self.assertEqual(build_candidate_counts(keyboard, by_subtype=True).unique_positions.tolist(), [4, 4])
 
@@ -217,7 +223,7 @@ class ElongationDetectorTests(unittest.TestCase):
 
     def test_config_drives_lookup_without_workbook_runtime(self):
         # Synthetic config fixture proves strings come from YAML, not detector code.
-        config = yaml.safe_load(DEFAULT_TARGET_CONFIG.read_text(encoding="utf-8"))
+        config = yaml.safe_load(HISTORICAL_CONFIG.read_text(encoding="utf-8"))
         config["targets"][0] = "thế"
         config["provenance"]["source"] = "does-not-exist.xlsx"
         with tempfile.TemporaryDirectory() as tmp:
@@ -263,23 +269,36 @@ class ElongationDetectorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             source, output, counts, subtypes = [Path(tmp) / name for name in ("in.csv", "out.csv", "counts.csv", "subtypes.csv")]
             self.frame(text).to_csv(source, index=False)
-            command = [sys.executable, str(ROOT / "scripts/05_run_eligibility.py"),
+            command = [sys.executable, "-B", str(ROOT / "scripts/05_run_eligibility.py"),
                        "--input", str(source), "--output", str(output), "--counts-output", str(counts),
                        "--subtype-counts-output", str(subtypes), "--detectors", *detectors]
             if configs:
                 command += ["--configs", *configs]
             process = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
             frames = [pd.read_csv(p, dtype={"source_id": str}) if p.exists() else None for p in (output, counts, subtypes)]
+            if process.returncode == 0 and "elongation" in detectors:
+                receipt = json.loads(output.with_suffix(".csv.elongation_receipt.json").read_text("utf-8"))
+                self.assertEqual(receipt["resource_version"], "v2")
+                self.assertEqual(receipt["resource_status"], "candidate")
+                self.assertEqual(receipt["contextual_eligibility"], "NOT_ESTABLISHED")
+                self.assertFalse(receipt["release_authorized"])
+                self.assertEqual(receipt["config_sha256"], hashlib.sha256(DEFAULT_TARGET_CONFIG.read_bytes()).hexdigest())
+                self.assertEqual(receipt["input"]["sha256"], hashlib.sha256(source.read_bytes()).hexdigest())
+                self.assertEqual(receipt["outputs"], {str(p.resolve()): hashlib.sha256(p.read_bytes()).hexdigest()
+                                                    for p in (output, counts, subtypes)})
+                self.assertEqual(receipt["context_policy"]["naturalness"], "DIAGNOSTIC_ONLY")
+                for rel, digest in receipt["code_sha256"].items():
+                    self.assertEqual(digest, hashlib.sha256((ROOT/rel).read_bytes()).hexdigest())
             return process, *frames
 
     def test_runner_elongation_only(self):
         process, out, counts, subtypes = self.run_fixture(["elongation"], text="đẹp quá, đẹp thật")
         self.assertEqual(process.returncode, 0, process.stderr)
-        self.assertEqual(out.source_id.tolist(), ["0001"] * 3)
-        self.assertEqual(counts.unique_positions.tolist(), [3])
-        self.assertEqual(subtypes.unique_positions.tolist(), [3])
-        self.assertIn("Candidate records: 3", process.stdout)
-        self.assertIn("Unique candidate positions: 3", process.stdout)
+        self.assertEqual(out.source_id.tolist(), ["0001"] * 4)
+        self.assertEqual(counts.unique_positions.tolist(), [4])
+        self.assertEqual(subtypes.unique_positions.tolist(), [4])
+        self.assertIn("Candidate records: 4", process.stdout)
+        self.assertIn("Unique candidate positions: 4", process.stdout)
 
     def test_runner_all_five_detectors(self):
         process, out, counts, subtypes = self.run_fixture(

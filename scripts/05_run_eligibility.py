@@ -1,7 +1,13 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
+import os
+import platform
+import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +23,7 @@ from src.eligibility.mapping_detector import (
 )
 from src.eligibility.missing_diacritics_detector import detect_missing_diacritics_candidates
 from src.eligibility.keyboard_detector import detect_keyboard_candidates
-from src.eligibility.elongation_detector import detect_elongation_candidates
+from src.eligibility.elongation_detector import DEFAULT_TARGET_CONFIG, detect_elongation_candidates
 from src.eligibility.obfuscation_detector import detect_obfuscation_candidates
 from src.eligibility.spacing_detector import detect_spacing_candidates
 
@@ -47,8 +53,9 @@ def parse_args() -> argparse.Namespace:
         description=(
             "Run selected Stage A candidate detectors. "
             "Candidate-only: not Official A2 activation or A3 execution. "
-            "Legacy generic casing does not enforce A2 identity-specific case "
-            "decisions or occurrence HOLDs; external approvals remain required."
+            "V3 candidate configs enforce recorded identity case/HOLD constraints; "
+            "legacy frozen configs retain generic casing. Human context validation "
+            "and external official-run approvals remain required."
         )
     )
     parser.add_argument("--input", required=True, help="Canonical draft CSV")
@@ -66,7 +73,7 @@ def parse_args() -> argparse.Namespace:
         "--configs",
         nargs="+",
         default=None,
-        help=("Frozen lexical candidate configs (current defaults: Wave1 v2 TC/ABB); "
+        help=("Lexical configs (current defaults: Wave2 v3/candidate TC/ABB); "
               "loading YAML alone does not activate Official A2/A3"),
     )
     parser.add_argument(
@@ -74,19 +81,31 @@ def parse_args() -> argparse.Namespace:
         choices=["teencode", "abbreviation", "missing_diacritics", "keyboard", "elongation", "obfuscation", "spacing"],
         default=["teencode", "abbreviation"],
         help=("Detectors to run; Missing Diacritics/Keyboard do not use YAML; "
-              "Elongation/Obfuscation/Spacing use their dedicated frozen configs"),
+              "Elongation uses EL51 v2/candidate; Obfuscation/Spacing use dedicated configs"),
+    )
+    parser.add_argument(
+        "--elongation-config", default=str(DEFAULT_TARGET_CONFIG),
+        help="Dedicated EL candidate YAML; default current EL51, or explicit archived EL20",
     )
     parser.add_argument(
         "--subtype-counts-output", default=None,
         help="Optional phenomenon x subtype x label candidate counts CSV",
     )
     parser.add_argument(
-        "--obfuscation-mode", choices=["v1", "v2"], default="v1",
-        help="Obfuscation target scope: historical open-vocabulary v1 or approved targets v2",
+        "--obfuscation-mode", choices=["v1", "v2", "v3_candidate", "obf53_prerelease"], default="v1",
+        help="Historical v1/v2, guarded OBF35 v3, or explicit unified OBF53 technical pre-release",
+    )
+    parser.add_argument(
+        "--obfuscation-unified-config", default=None,
+        help="Dedicated obfuscation_targets.yaml; only with obf53_prerelease; profiles resolved per origin",
+    )
+    parser.add_argument(
+        "--obfuscation-candidate-config", default=None,
+        help="OBF35 dedicated v3/candidate YAML; only valid with mode v3_candidate and explicit m9e_refined",
     )
     parser.add_argument(
         "--obfuscation-mask-policy", choices=["historical", "m9e_refined"], default="historical",
-        help="Obfuscation MASK operator; m9e_refined requires --obfuscation-mode v2",
+        help="Obfuscation MASK operator; explicit m9e_refined is supported for v2 and required for v3_candidate",
     )
     parser.add_argument(
         "--text-col",
@@ -101,6 +120,16 @@ def main() -> None:
 
     if len(set(args.detectors)) != len(args.detectors):
         raise ValueError("Duplicate detector selection")
+    if args.obfuscation_mode == "v3_candidate":
+        if "obfuscation" not in args.detectors or args.obfuscation_mask_policy != "m9e_refined":
+            raise ValueError("OBF35 v3_candidate requires selected obfuscation and explicit m9e_refined")
+    elif args.obfuscation_candidate_config is not None:
+        raise ValueError("OBF35 candidate config requires explicit v3_candidate mode")
+    if args.obfuscation_mode == "obf53_prerelease":
+        if "obfuscation" not in args.detectors or args.obfuscation_mask_policy != "historical":
+            raise ValueError("OBF53 requires selected obfuscation; no global MASK override (profiles are per origin)")
+    elif args.obfuscation_unified_config is not None:
+        raise ValueError("Unified config requires explicit obf53_prerelease mode")
     df = pd.read_csv(args.input, dtype={"source_id": str})
     lexical = set(args.detectors) & {"teencode", "abbreviation"}
     frames = []
@@ -116,8 +145,9 @@ def main() -> None:
         versions = sorted({f"{r.phenomenon}={r.config_version}/{r.config_status}" for r in rules})
         print("Stage A lexical candidate configuration: " + ", ".join(versions))
         print(
-            "CANDIDATE_ONLY: legacy generic case adaptation; A2 identity-specific "
-            "case decisions and occurrence HOLDs are not enforced here. "
+            "CANDIDATE_ONLY: v3 enforces recorded identity-specific case decisions "
+            "and occurrence HOLDs; pending/HOLD records have zero usable variants. "
+            "Explicit legacy configs retain their historical generic behavior. "
             "Not Official A2 activation or A3 execution; use the released runner "
             "with the original external manifest, approvals and authority controls.",
             file=sys.stderr,
@@ -128,18 +158,43 @@ def main() -> None:
     if "keyboard" in args.detectors:
         frames.append(detect_keyboard_candidates(df, text_col=args.text_col))
     if "elongation" in args.detectors:
-        frames.append(detect_elongation_candidates(df, text_col=args.text_col))
+        el = detect_elongation_candidates(df, text_col=args.text_col, config_path=args.elongation_config)
+        # Capture before concat, which need not preserve DataFrame attrs.
+        el_provenance = dict(el.attrs["elongation_provenance"])
+        frames.append(el)
     if "obfuscation" in args.detectors:
-        frames.append(detect_obfuscation_candidates(
-            df, text_col=args.text_col, mode=args.obfuscation_mode,
-            mask_policy=args.obfuscation_mask_policy,
-        ))
+        if args.obfuscation_mode == "obf53_prerelease":
+            from src.eligibility.obf53_prerelease import detect_obf53_candidates
+            options = ({"config_path": args.obfuscation_unified_config}
+                       if args.obfuscation_unified_config else {})
+            obf = detect_obf53_candidates(df, text_col=args.text_col, **options)
+            obf53_provenance = dict(obf.attrs["obf53_provenance"])
+            frames.append(obf)
+        elif args.obfuscation_mode == "v3_candidate":
+            from src.eligibility.obf35_candidate import detect_obf35_candidates
+            options = ({"config_path": args.obfuscation_candidate_config}
+                       if args.obfuscation_candidate_config else {})
+            obf = detect_obf35_candidates(df, text_col=args.text_col,
+                mask_policy=args.obfuscation_mask_policy, **options)
+            obf35_provenance = dict(obf.attrs["obf35_provenance"])
+            frames.append(obf)
+        else:
+            frames.append(detect_obfuscation_candidates(
+                df, text_col=args.text_col, mode=args.obfuscation_mode,
+                mask_policy=args.obfuscation_mask_policy,
+            ))
         print(f"Obfuscation mode: {args.obfuscation_mode}")
-        print(f"Obfuscation MASK policy: {args.obfuscation_mask_policy}")
+        print("Obfuscation MASK policy: " + ("OBF18=historical; OBF35=m9e_refined"
+              if args.obfuscation_mode == "obf53_prerelease" else args.obfuscation_mask_policy))
     if "spacing" in args.detectors:
         frames.append(detect_spacing_candidates(df, text_col=args.text_col))
     candidates = pd.concat(frames, ignore_index=True)
-    counts = audit_counts(candidates)
+    # In OBF53 pre-release mode only nonzero technical alternatives contribute
+    # physical source-pool eligibility. HOLD traces remain in the primary CSV.
+    count_input = (candidates.loc[(candidates.phenomenon != "obfuscation") |
+                   candidates.num_candidate_variants.gt(0)]
+                   if args.obfuscation_mode == "obf53_prerelease" else candidates)
+    counts = audit_counts(count_input)
 
     output_path = Path(args.output)
     counts_path = Path(args.counts_output)
@@ -151,10 +206,91 @@ def main() -> None:
     if args.subtype_counts_output:
         subtype_counts_path = Path(args.subtype_counts_output)
         subtype_counts_path.parent.mkdir(parents=True, exist_ok=True)
-        audit_counts(candidates, by_subtype=True).to_csv(
+        audit_counts(count_input, by_subtype=True).to_csv(
             subtype_counts_path, index=False, encoding="utf-8-sig",
         )
         print(f"Saved subtype counts: {subtype_counts_path}")
+
+    if "elongation" in args.detectors:
+        sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+        code_files = ["scripts/05_run_eligibility.py", "src/eligibility/elongation_detector.py",
+                      "src/eligibility/candidate_utils.py", "src/perturbations/elongation.py",
+                      "src/perturbations/keyboard.py"]
+        # Hashes bind working bytes; HEAD alone does not describe dirty code.
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT,
+            env=dict(os.environ, GIT_OPTIONAL_LOCKS="0"), text=True).strip()
+        receipt = dict(el_provenance, schema="g2-el-candidate-receipt-v1", purpose="candidate",
+            config_path=str(Path(args.elongation_config).resolve()), code_revision=revision,
+            code_sha256={p: sha(REPO_ROOT/p) for p in code_files},
+            runtime={"python": platform.python_version(), "unicode": unicodedata.unidata_version,
+                     "pandas": pd.__version__},
+            input={"path": str(Path(args.input).resolve()), "sha256": sha(args.input)},
+            outputs={str(p.resolve()): sha(p) for p in [output_path, counts_path]
+                     + ([Path(args.subtype_counts_output)] if args.subtype_counts_output else [])})
+        receipt_path = output_path.with_suffix(output_path.suffix + ".elongation_receipt.json")
+        receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Elongation candidate provenance: {receipt_path}")
+
+    if "obfuscation" in args.detectors and args.obfuscation_mode == "v3_candidate":
+        from src.eligibility.obf35_candidate import load_obf35_resource, DEFAULT_CONFIG
+        _, authority, _ = load_obf35_resource(args.obfuscation_candidate_config or DEFAULT_CONFIG,
+                                             mask_policy="m9e_refined")
+        sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+        code_files = ["scripts/05_run_eligibility.py", "src/eligibility/obf35_candidate.py"]
+        receipt = dict(obf35_provenance, schema="g2-obf35-candidate-receipt-v3", purpose="candidate",
+            operator_binding=authority["operator_binding"],
+            code_sha256={p: sha(REPO_ROOT/p) for p in code_files},
+            input={"path": str(Path(args.input).resolve()), "sha256": sha(args.input)},
+            outputs={str(p.resolve()): sha(p) for p in [output_path, counts_path]
+                     + ([Path(args.subtype_counts_output)] if args.subtype_counts_output else [])},
+            official_benchmark_authorized=False)
+        receipt_path = output_path.with_suffix(output_path.suffix + ".obf35_receipt.json")
+        receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"OBF35 candidate provenance: {receipt_path}")
+
+    if "obfuscation" in args.detectors and args.obfuscation_mode == "obf53_prerelease":
+        sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+        receipt = dict(obf53_provenance, schema="g2-obf53-prerelease-receipt-v1",
+            purpose="PRE_STAGE_H_TECHNICAL_POOL_NOT_HUMAN_APPROVED",
+            count_scope="NONZERO_TECHNICAL_VARIANTS_ONLY; HOLD traces retained separately",
+            code_sha256={p: sha(REPO_ROOT/p) for p in
+                         ["scripts/05_run_eligibility.py", "src/eligibility/obf53_prerelease.py"]},
+            input={"path": str(Path(args.input).resolve()), "sha256": sha(args.input)},
+            outputs={str(p.resolve()): sha(p) for p in [output_path, counts_path]
+                     + ([Path(args.subtype_counts_output)] if args.subtype_counts_output else [])},
+            official_benchmark_authorized=False)
+        receipt_path = output_path.with_suffix(output_path.suffix + ".obf53_receipt.json")
+        receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"OBF53 pre-release provenance: {receipt_path}")
+
+    if lexical:
+        sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+        code_files = ["scripts/05_run_eligibility.py", "src/eligibility/mapping_detector.py",
+                      "src/eligibility/candidate_utils.py", "src/eligibility/tc_abb_release.py"]
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT,
+            env=dict(os.environ, GIT_OPTIONAL_LOCKS="0"), text=True).strip()
+        resource_pins = [{"path": str(Path(p).resolve()), "sha256": sha(p),
+            "version": next(r.config_version for r in rules if r.config_sha256 == sha(p)),
+            "status": next(r.config_status for r in rules if r.config_sha256 == sha(p)),
+            "mapping_count": sum(len(r.variants) for r in rules if r.config_sha256 == sha(p))}
+            for p in configs]
+        for pin in resource_pins:
+            rule = next(r for r in rules if r.config_sha256 == pin["sha256"])
+            if rule.authority_manifest_path:
+                pin["authority_manifest"] = {"path": rule.authority_manifest_path,
+                                             "sha256": rule.authority_manifest_sha256}
+        receipt = dict(schema="g2-tc-abb-candidate-receipt-v1", purpose="candidate",
+            resource_pins=resource_pins, code_revision=revision,
+            code_sha256={p: sha(REPO_ROOT/p) for p in code_files},
+            runtime={"python": platform.python_version(), "unicode": unicodedata.unidata_version,
+                     "pandas": pd.__version__},
+            input={"path": str(Path(args.input).resolve()), "sha256": sha(args.input)},
+            outputs={str(p.resolve()): sha(p) for p in [output_path, counts_path]
+                     + ([Path(args.subtype_counts_output)] if args.subtype_counts_output else [])},
+            human_contextual_eligible=False, release_authorized=False, official_benchmark_authorized=False)
+        receipt_path = output_path.with_suffix(output_path.suffix + ".tc_abb_receipt.json")
+        receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"TC/ABB candidate provenance: {receipt_path}")
 
     print(f"Input rows: {len(df)}")
     print(f"Candidate records: {len(candidates)}")

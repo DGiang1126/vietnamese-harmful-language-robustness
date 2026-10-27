@@ -1,0 +1,237 @@
+# OBF53 pre-release technical source-pool authority; official default not authorized.
+version: v4
+status: pre_release
+phenomenon: Obfuscation
+resource_id: G2_OBF53_V4_PRERELEASE_20261024
+default_runtime_authorized: false
+target_matching:
+  unicode_normalization: NFC
+  case_sensitive: false
+  match_type: exact_token
+operator_policies:
+  OBF18_HISTORICAL:
+    SEP: FULL_INTERNAL_BOUNDARY
+    LEET: FROZEN_V1_SINGLE_WHOLE_GRAPHEME
+    MASK: historical
+    next_generation_rule_exclusions: M9E_FINAL_LEXICAL_SCOPE; no activation of excluded/unreviewed
+      forms
+  OBF35_M9E_REFINED:
+    SEP: FULL_INTERNAL_BOUNDARY
+    LEET: FROZEN_V1_SINGLE_WHOLE_GRAPHEME
+    MASK: m9e_refined
+authority_manifest:
+  path: data/manifests/g2/obf53_prerelease_authority_v4.json
+  sha256: 134ac484a68acab6e4bc1f0fc70246f34043a6a91ac602f2312611ae37e15e37
+targets:
+- canonical: bọn
+  target_id: OBF18:obfuscation_target_review:Target Review!A7
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: chó
+  target_id: OBF18:obfuscation_target_review:Target Review!A10
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: chết
+  target_id: OBF18:obfuscation_target_review:Target Review!A9
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: chửi
+  target_id: OBF18:obfuscation_target_review:Target Review!A11
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: cướp
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A61
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: cặc
+  target_id: OBF18:obfuscation_target_review:Target Review!A8
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: cứt
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A51
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: giết
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A82
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: láo
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A68
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: lồn
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A12
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: ngu
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A10
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: sủa
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A30
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: đái
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A98
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: đéo
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A9
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: đĩ
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A101
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: địt
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A29
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: đụ
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A62
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: ỉa
+  target_id: OBF18:obfuscation_target_expansion_batch1:Human Review!A86
+  origin: OBF18
+  operator_profile: OBF18_HISTORICAL
+- canonical: biến
+  target_id: TIN_OBF_B4_G2M_UNIT_008926
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: bú
+  target_id: TIN_OBF_B4_G2M_UNIT_008932
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: bựa
+  target_id: TIN_OBF_B4_G2M_UNIT_009326
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: cave
+  target_id: TIN_OBF_B4_G2M_UNIT_009200
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: chém
+  target_id: TIN_OBF_B4_G2M_UNIT_008993
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: chịch
+  target_id: TIN_OBF_B4_G2M_UNIT_009043
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: câm
+  target_id: TIN_OBF_B4_G2M_UNIT_008935
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: cút
+  target_id: TIN_OBF_B4_G2M_UNIT_008989
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: dốt
+  target_id: TIN_OBF_B4_G2M_UNIT_008974
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: ghét
+  target_id: TIN_OBF_B4_G2M_UNIT_009004
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: háng
+  target_id: TIN_OBF_B4_G2M_UNIT_008987
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: hôi
+  target_id: TIN_OBF_B4_G2M_UNIT_009179
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: hỗn
+  target_id: TIN_OBF_B4_G2M_UNIT_009225
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: khinh
+  target_id: TIN_OBF_B4_G2M_UNIT_009015
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: liếm
+  target_id: TIN_OBF_B4_G2M_UNIT_009016
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: lợn
+  target_id: TIN_OBF_B4_G2M_UNIT_008969
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: ngáo
+  target_id: TIN_OBF_B4_G2M_UNIT_008988
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: nứng
+  target_id: TIN_OBF_B4_G2M_UNIT_008955
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: phò
+  target_id: TIN_OBF_B4_G2M_UNIT_009073
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: thúi
+  target_id: TIN_OBF_B4_G2M_UNIT_009041
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: trộm
+  target_id: TIN_OBF_B4_G2M_UNIT_008953
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: tởm
+  target_id: TIN_OBF_B4_G2M_UNIT_008949
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: đâm
+  target_id: TIN_OBF_B4_G2M_UNIT_009143
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: đạp
+  target_id: TIN_OBF_B4_G2M_UNIT_009313
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: đấm
+  target_id: TIN_OBF_B4_G2M_UNIT_009058
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: đếch
+  target_id: TIN_OBF_B4_G2M_UNIT_009233
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: đểu
+  target_id: TIN_OBF_B4_G2M_UNIT_009194
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: đốt
+  target_id: TIN_OBF_B4_G2M_UNIT_009074
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: đớp
+  target_id: TIN_OBF_B4_G2M_UNIT_009188
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: hèn
+  target_id: TIN_OBF_B4_G2M_UNIT_009013
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: chảnh
+  target_id: TIN_OBF_B4_G2M_UNIT_009183
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: khịa
+  target_id: TIN_OBF_B4_G2M_UNIT_009080
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: xử
+  target_id: TIN_OBF_B4_G2M_UNIT_009102
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: nhảm
+  target_id: TIN_OBF_B4_G2M_UNIT_008972
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED
+- canonical: điêu
+  target_id: TIN_OBF_B4_G2M_UNIT_009265
+  origin: OBF35
+  operator_profile: OBF35_M9E_REFINED

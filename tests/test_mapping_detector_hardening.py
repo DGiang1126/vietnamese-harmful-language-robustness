@@ -15,12 +15,12 @@ from src.eligibility.mapping_detector import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "configs/perturbations"
+CONFIG = ROOT / "tests/fixtures/tc_abb_wave2"
 
 
 class MappingHardeningTests(unittest.TestCase):
     def setUp(self):
-        self.rules = sum((load_mapping_rules(CONFIG / f"{p}.yaml")
+        self.rules = sum((load_mapping_rules(CONFIG / f"{p}_v2.yaml")
                           for p in ("teencode", "abbreviation")), [])
 
     def detect(self, text, rules=None):
@@ -42,7 +42,7 @@ class MappingHardeningTests(unittest.TestCase):
         }
         for ph, (count, digest) in pins.items():
             self.assertEqual(sum(p[0] == ph for p in actual), count)
-            self.assertEqual(hashlib.sha256((CONFIG / f"{ph}.yaml").read_bytes()).hexdigest(), digest)
+            self.assertEqual(hashlib.sha256((CONFIG / f"{ph}_v2.yaml").read_bytes()).hexdigest(), digest)
         self.assertEqual(len(actual), 101)
         self.assertTrue(all(r.config_version == "v2" and r.config_status == "frozen" for r in self.rules))
 
@@ -138,7 +138,7 @@ class MappingHardeningTests(unittest.TestCase):
 
     def test_character_config_rejected(self):
         with self.assertRaisesRegex(ValueError, "character config"):
-            load_mapping_rules(CONFIG / "obfuscation_substitution.yaml")
+            load_mapping_rules(ROOT / "configs/perturbations/obfuscation_substitution.yaml")
 
     def test_invalid_configs(self):
         base = 'version: v1\nstatus: frozen\nphenomenon: teencode\nmappings:\n  không: [khum]\n'

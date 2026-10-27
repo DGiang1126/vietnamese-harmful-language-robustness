@@ -1,4 +1,4 @@
-"""Seven-detector integration using a controlled 12-row synthetic CSV only.
+"""Historical TC/ABB-v2 + EL20 seven-detector regression on 12 synthetic rows.
 
 Fixture labels are test inputs, not human-reviewed semantic annotations.
 These tests exercise composition/lineage, not model performance or eligibility.
@@ -29,6 +29,8 @@ from src.eligibility.spacing_detector import detect_spacing_candidates
 
 
 ROOT = Path(__file__).resolve().parents[1]
+HISTORICAL_LEXICAL = ROOT / "tests/fixtures/tc_abb_wave2"
+HISTORICAL_EL = ROOT / "tests/fixtures/elongation_targets_v1.yaml"
 FIXTURE = ROOT / "tests/fixtures/candidate_pipeline_integration.csv"
 DETECTORS = ["teencode", "abbreviation", "missing_diacritics", "keyboard",
              "elongation", "obfuscation", "spacing"]
@@ -56,7 +58,9 @@ def run_cli(source, directory, detectors=DETECTORS):
     command = [sys.executable, str(ROOT / "scripts/05_run_eligibility.py"),
                "--input", str(source), "--output", str(paths["candidates"]),
                "--counts-output", str(paths["counts"]),
-               "--subtype-counts-output", str(paths["subtypes"]), "--detectors", *detectors]
+               "--subtype-counts-output", str(paths["subtypes"]), "--detectors", *detectors,
+               "--configs", str(HISTORICAL_LEXICAL/"teencode_v2.yaml"), str(HISTORICAL_LEXICAL/"abbreviation_v2.yaml"),
+               "--elongation-config", str(HISTORICAL_EL)]
     result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     if result.returncode:
         raise AssertionError(result.stderr)
@@ -71,14 +75,14 @@ class CandidatePipelineIntegrationTests(unittest.TestCase):
         cls.before_hashes = resource_hashes()
         cls.frame = pd.read_csv(FIXTURE, dtype={"source_id": str})
         cls.original = cls.frame.copy(deep=True)
-        teen = load_mapping_rules(ROOT / "configs/perturbations/teencode.yaml")
-        abbr = load_mapping_rules(ROOT / "configs/perturbations/abbreviation.yaml")
+        teen = load_mapping_rules(HISTORICAL_LEXICAL / "teencode_v2.yaml")
+        abbr = load_mapping_rules(HISTORICAL_LEXICAL / "abbreviation_v2.yaml")
         cls.calls = {
             "teencode": lambda df: detect_mapping_candidates(df, teen),
             "abbreviation": lambda df: detect_mapping_candidates(df, abbr),
             "missing_diacritics": detect_missing_diacritics_candidates,
             "keyboard": detect_keyboard_candidates,
-            "elongation": detect_elongation_candidates,
+            "elongation": lambda df: detect_elongation_candidates(df, config_path=HISTORICAL_EL),
             "obfuscation": detect_obfuscation_candidates,
             "spacing": detect_spacing_candidates,
         }
@@ -279,7 +283,8 @@ class CandidatePipelineIntegrationTests(unittest.TestCase):
             self.assertEqual(self.run_a[1][name].read_bytes(), self.run_b[1][name].read_bytes())
             pd.testing.assert_frame_equal(self.run_a[2][name], self.run_b[2][name])
         def summary_stdout(process):
-            return "\n".join(line for line in process.stdout.splitlines() if not line.startswith("Saved "))
+            return "\n".join(line for line in process.stdout.splitlines() if not line.startswith(
+                ("Saved ", "Elongation candidate provenance: ", "TC/ABB candidate provenance: ")))
         self.assertEqual(summary_stdout(self.run_a[0]), summary_stdout(self.run_b[0]))
 
     def test_no_detector_state_leakage_or_input_mutation(self):

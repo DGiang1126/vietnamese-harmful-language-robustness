@@ -1,0 +1,3007 @@
+{
+  "schema": "g2-obf53-scoped-technical-release-v1",
+  "release_id": "G2_OBF53_SCOPED_TECHNICAL_V4_20261024_R1",
+  "release_date": "2026-10-24",
+  "timezone": "Asia/Saigon",
+  "release_kind": "SCOPED_TECHNICAL_ONLY",
+  "release_result": "DONE",
+  "resource_version": "v4",
+  "source_resource_lifecycle": "pre_release",
+  "authorization": {
+    "SCOPED_TECHNICAL_RELEASE": "DONE",
+    "SCOPED_TECHNICAL_USAGE_AUTHORIZATION": "AUTHORIZED",
+    "AUTHORIZED_PURPOSE": "PRE_STAGE_H_TECHNICAL_ELIGIBILITY_ONLY",
+    "COMPLETE_HISTORICAL_CERTIFICATION": "PIN_BLOCKED",
+    "HUMAN_CONTEXTUAL_APPROVAL": "NOT_ESTABLISHED",
+    "CONTEXTUAL_VALIDATION": "PENDING_STAGE_J",
+    "OFFICIAL_BENCHMARK_AUTHORIZATION": "NOT_AUTHORIZED",
+    "STAGE_H_SAMPLING_AUTHORIZATION": "NOT_AUTHORIZED",
+    "DEFAULT_RUNTIME_AUTHORIZED": false,
+    "LEGACY_CLEANUP_AUTHORIZED": false,
+    "G2_RESOURCE_CLOSURE": "IN_PROGRESS"
+  },
+  "human_approval": {
+    "approver": "Giang",
+    "decision": "APPROVE",
+    "approval_date": "2026-10-24",
+    "authorization_scope": "PRE_STAGE_H_TECHNICAL_ELIGIBILITY_ONLY",
+    "explicit_human_instruction_reference": "Current user task: G2 — OBF53 SCOPED TECHNICAL RELEASE EXECUTION,2026-10-24",
+    "explicit_human_instruction_verbatim": "I, Giang, confirm APPROVE for the exact OBF53 technical-only scope and ACCEPT exceptions E1–E8 documented in the completed decision file.",
+    "decision_document": {
+      "path": "C:\\Users\\pc\\Downloads\\task_24_10\\G2_OBF53_SCOPED_RELEASE_DISPOSITION_20261024_v1\\OBF53_GIANG_RELEASE_DECISION_DRAFT.md",
+      "sha256": "cf3fbc1bbf65bdb12641f0bdfe01ef6adf98381079ba0320c654fda94dc997d3",
+      "preserved_unchanged": true
+    },
+    "source_document_recorded_datetime_verbatim": "2026-10-24 14:04 +07:00",
+    "recorded_datetime_source": "Copied from human-completed document, not a signing timestamp created or independently authenticated by the agent",
+    "new_signing_time_created": false,
+    "additional_approval_form_created": false,
+    "exceptions": [
+      {
+        "id": "E1",
+        "issues": [
+          "B1A_OLD_FROZEN_PIN",
+          "B1B_CURRENT_CLI_DEPENDENCY"
+        ],
+        "decision": "Accept new exact-current17-file OBF53-only code binding; no inherited A2 whole-file certification; shared count helper remains declared/pinned.",
+        "giang_disposition": "ACCEPT",
+        "source_document_line_verbatim": "| E1 | Accept new exact-current 17-file OBF53-only code binding; no inherited A2 whole-file certification; shared count helper remains declared/pinned. | ACCEPT |"
+      },
+      {
+        "id": "E2",
+        "issues": [
+          "B2_OLD_TC_ABB_PREVIEW_ERROR"
+        ],
+        "decision": "Exclude historical RC101 preview from OBF53-only acceptance while retaining1ERROR and separate current TC/ABB evidence.",
+        "giang_disposition": "ACCEPT",
+        "source_document_line_verbatim": "| E2 | Exclude historical RC101 preview from OBF53-only acceptance while retaining 1 ERROR and separate current TC/ABB evidence. | ACCEPT |"
+      },
+      {
+        "id": "E3",
+        "issues": [
+          "B3A_M9E_WORKBOOK_ASSUMPTION"
+        ],
+        "decision": "Retain stale incomplete-workbook assertion as historical FAIL; no source/test edits.",
+        "giang_disposition": "ACCEPT",
+        "source_document_line_verbatim": "| E3 | Retain stale incomplete-workbook assertion as historical FAIL; no source/test edits. | ACCEPT |"
+      },
+      {
+        "id": "E4",
+        "issues": [
+          "B3B_M9E_EXISTING_FINAL_DIR"
+        ],
+        "decision": "Retain historical absent-final-dir assertion as FAIL; no deletion or test rewrite.",
+        "giang_disposition": "ACCEPT",
+        "source_document_line_verbatim": "| E4 | Retain historical absent-final-dir assertion as FAIL; no deletion or test rewrite. | ACCEPT |"
+      },
+      {
+        "id": "E5",
+        "issues": [
+          "B4A_CURRENT_TIN_BYTES",
+          "B4B_PRIOR_TIN_HASH_CONFLICT",
+          "B4C_STORAGE_REPRESENTATION"
+        ],
+        "decision": "Accept exact current sources for bounded technical-only constraints with conflicting prior hash/representation/authenticity qualifications; no new Tín confirmation.",
+        "giang_disposition": "ACCEPT",
+        "source_document_line_verbatim": "| E5 | Accept exact current sources for bounded technical-only constraints with conflicting prior hash/representation/authenticity qualifications; no new Tín confirmation. | ACCEPT |"
+      },
+      {
+        "id": "E6",
+        "issues": [
+          "B5A_AI3_SUBTYPE_DOWNGRADES",
+          "B5B_AI15_OBSERVED_DOWNGRADES"
+        ],
+        "decision": "Retain18 unconfirmed recommendations separately and conservative HOLDs;0 active dependencies; no approval/adjudication of suggestions.",
+        "giang_disposition": "ACCEPT",
+        "source_document_line_verbatim": "| E6 | Retain18 unconfirmed recommendations separately and conservative HOLDs;0 active dependencies; no approval/adjudication of suggestions. | ACCEPT |"
+      },
+      {
+        "id": "E7",
+        "issues": [
+          "B6A_OBF18_A2_SCOPE",
+          "B6B_56_ACTIVE_18_CONTROLS"
+        ],
+        "decision": "Accept provisional-origin candidate-only OBF18 subset56 with58HOLD/26DISABLED/2NA preserved; no frozen/contextual promotion.",
+        "giang_disposition": "ACCEPT",
+        "source_document_line_verbatim": "| E7 | Accept provisional-origin candidate-only OBF18 subset56 with58 HOLD/26 DISABLED/2 NA preserved; no frozen/contextual promotion. | ACCEPT |"
+      },
+      {
+        "id": "E8",
+        "issues": [
+          "X3_COMPACTION_INPUT_HISTORY"
+        ],
+        "decision": "Accept factual verified-baseline recovery qualification; preserve actual blank and exact reconstructed verbose snapshots.",
+        "giang_disposition": "ACCEPT",
+        "source_document_line_verbatim": "| E8 | Accept factual verified-baseline recovery qualification; preserve actual blank and exact reconstructed verbose snapshots. | ACCEPT |"
+      }
+    ],
+    "controlled_approval_document_update": [
+      {
+        "path": "C:\\Users\\pc\\Downloads\\task_24_10\\G2_OBF53_SCOPED_RELEASE_DISPOSITION_20261024_v1\\OBF53_GIANG_RELEASE_DECISION_DRAFT.md",
+        "preparation_template_sha256": "c13b8ac72af42d6786f003ea6918f09fc7df0369a36e7e3c58904a5eab4af5f3",
+        "completed_decision_sha256": "cf3fbc1bbf65bdb12641f0bdfe01ef6adf98381079ba0320c654fda94dc997d3",
+        "status": "EXPECTED_HUMAN_COMPLETION_OF_APPROVAL_DOCUMENT_NOT_APPROVED_RESOURCE_BINDING_DRIFT"
+      }
+    ]
+  },
+  "human_decision_evidence_snapshot": {
+    "path": "C:\\Users\\pc\\Downloads\\task_24_10\\G2_OBF53_SCOPED_RELEASE_DISPOSITION_20261024_v1\\OBF53_GIANG_RELEASE_DECISION_DRAFT.md",
+    "sha256": "cf3fbc1bbf65bdb12641f0bdfe01ef6adf98381079ba0320c654fda94dc997d3",
+    "encoding": "base64_of_exact_original_bytes",
+    "bytes_base64": "IyBPQkY1MyDigJQgR2lhbmcgdGVjaG5pY2FsLXJlbGVhc2UgZGVjaXNpb24gDQoNCg0KIyMgRXhhY3Qgc2NvcGUgY+G6p24gcXV54bq/dCDEkeG7i25oDQoNCi0gUmVzb3VyY2U6IGBjb25maWdzL3BlcnR1cmJhdGlvbnMvb2JmdXNjYXRpb25fdGFyZ2V0cy55YW1sYCwgcmVzb3VyY2UgSUQgYEcyX09CRjUzX1Y0X1BSRVJFTEVBU0VfMjAyNjEwMjRgLCBgdjQvcHJlX3JlbGVhc2VgLg0KLSBSZXNvdXJjZSBTSEEtMjU2OiBgNjAwODQ3MzEwZTQzZWFmMWY3MjFjNGI1YjViYmFmZGU2MzJhNThhNWQxYjYwNjNmMjMyMmExMmIyZjc4YjhhNGAuDQotIEF1dGhvcml0eTogYGRhdGEvbWFuaWZlc3RzL2cyL29iZjUzX3ByZXJlbGVhc2VfYXV0aG9yaXR5X3Y0X3IyLmpzb25gLCBTSEEtMjU2IGBkNWU2MjMyZTU4Y2ZmNjg4YWUxZDkxMTk5MjZkMjk0MTMxMDA4MzhkZGEzNjg5YzAzYTNiNGY3ODgzNDJhNTRjYC4NCi0gUFJFLVNUQUdFLUggVEVDSE5JQ0FMIEVMSUdJQklMSVRZLCBDMyBQYXJ0MSBTaW5nbGUgUG9zaXRpb24gcmVzZWFyY2ggc2NvcGU7IGtow7RuZyBwaOG6o2kgT2ZmaWNpYWwgRi9HL0gvSS9KIGhv4bq3YyBiZW5jaG1hcmsuDQotIEdp4buvIDUzIGlkZW50aXRpZXM7IGNo4buJIDI1NyBBQ1RJVkUgdGVjaG5pY2FsIG1hcHBpbmdzLDEwMCBIT0xELDI3IERJU0FCTEVELDcgTk9UX0FQUExJQ0FCTEUuIE9CRjE4OiA1Ni81OC8yNi8yOyBPQkYzNTogMjAxLzQyLzEvNSB0aGVvIGPDuW5nIHRo4bupIHThu7EuDQotIEV4YWN0IEFDVElWRSBzZXQgY2Fub25pY2FsIEpTT04gU0hBLTI1NjogYGUzNGZhMjVmMjJlYWQzZDE3Nzg0M2ExZTBmYzU1ZTY0MTEwYTA2Y2U2ODc2NGM4YWRhY2Y0MGQxYzYwMTE5NWRgLiBGdWxsIDI1NyByb3dzIG7hurFtIHRyb25nIFFBIEpTT04gYC9yZWxlYXNlX3Njb3BlL2FjdGl2ZV9tYXBwaW5nX3JlY29yZHNgOyBuZ3Xhu5NuIDM5MS1yb3cgaW52ZW50b3J5IENTViBTSEEgYGYwMTBkOGEwZTViMjcwZGEwNjczOGE1OTcxYWQ3ZjdmOTI2NWM5N2IyNjE5NjhkMTA5MjQyYTgzYmYyZGJmNWJgLg0KLSBDdXJyZW50IGxvY2FsIGNvZGUgYmluZGluZyBzZXQgMTcgZmlsZXMsIGRpZ2VzdCBgZjU5N2I5Nzc3NGY5ZTJmOGY5ODJkYWVkMjE1MDhiMDMyNDQwNzNlNDg4NGE0NzU0ZTRjYjZjYmQ3YTk0NTFhZWAsIGNoaSB0aeG6v3QgUUEgYC9wcm9wb3NlZF9jdXJyZW50X2V4ZWN1dGlvbl9iaW5kaW5ncy9maWxlc19zaGEyNTZgIHbDoCBvdXRwdXQgbWFuaWZlc3QuIMSQw6J5IGzDoCDEkeG7gSBuZ2jhu4sgcGjDqiBkdXnhu4d0IGN1cnJlbnQgYnl0ZXMgbeG7m2ksIGtow7RuZyBz4butYSBmcm96ZW4gQTIgcGlucy4NCi0gQ29udGV4dHVhbCB2YWxpZGF0aW9uIGdp4buvIGBQRU5ESU5HX1NUQUdFX0pgOyBgaHVtYW5fY29udGV4dHVhbF9hcHByb3ZlZD1GYWxzZWAsIGBvZmZpY2lhbF9iZW5jaG1hcmtfZWxpZ2libGU9RmFsc2VgLiBHaeG7ryBwZXItb3JpZ2luIHByb2ZpbGVzIHbDoCBt4buNaSBjb2xsaXNpb24vc291cmNlIEhPTEQuDQoNCiMjIE5nb+G6oWkgbOG7hyBj4bqnbiBHaWFuZyBxdXnhur90IMSR4buLbmggcmnDqm5nDQoNCsSQaeG7gW4gQUNDRVBUIC8gREVDTElORSAvIFJFUVVFU1RfQ0hBTkdFUyBjaG8gdOG7q25nIGTDsm5nLCBraMO0bmcgY8OzIG3hurdjIMSR4buLbmguIENo4bqlcCBuaOG6rW4gbmdv4bqhaSBs4buHIGNo4buJIGdp4bubaSBo4bqhbiBjbGFpbS9nYXRlIGPhu6dhIHNjb3BlZCB0ZWNobmljYWwgcmVsZWFzZSwga2jDtG5nIGJp4bq/biBGQUlMIHRow6BuaCBQQVNTIGhv4bq3YyB4w6FjIHRo4buxYyBIdW1hbiBldmlkZW5jZSBjw7JuIHRoaeG6v3UuDQoNCnwgSUQgfCBO4buZaSBkdW5nIGPhuqduIHhlbSB4w6l0IHwgR2lhbmcgxJFp4buBbiB8DQp8IC0tLSB8IC0tLSB8IC0tLSB8DQp8IEUxIHwgQWNjZXB0IG5ldyBleGFjdC1jdXJyZW50IDE3LWZpbGUgT0JGNTMtb25seSBjb2RlIGJpbmRpbmc7IG5vIGluaGVyaXRlZCBBMiB3aG9sZS1maWxlIGNlcnRpZmljYXRpb247IHNoYXJlZCBjb3VudCBoZWxwZXIgcmVtYWlucyBkZWNsYXJlZC9waW5uZWQuIHwgQUNDRVBUIHwNCnwgRTIgfCBFeGNsdWRlIGhpc3RvcmljYWwgUkMxMDEgcHJldmlldyBmcm9tIE9CRjUzLW9ubHkgYWNjZXB0YW5jZSB3aGlsZSByZXRhaW5pbmcgMSBFUlJPUiBhbmQgc2VwYXJhdGUgY3VycmVudCBUQy9BQkIgZXZpZGVuY2UuIHwgQUNDRVBUIHwNCnwgRTMgfCBSZXRhaW4gc3RhbGUgaW5jb21wbGV0ZS13b3JrYm9vayBhc3NlcnRpb24gYXMgaGlzdG9yaWNhbCBGQUlMOyBubyBzb3VyY2UvdGVzdCBlZGl0cy4gfCBBQ0NFUFQgfA0KfCBFNCB8IFJldGFpbiBoaXN0b3JpY2FsIGFic2VudC1maW5hbC1kaXIgYXNzZXJ0aW9uIGFzIEZBSUw7IG5vIGRlbGV0aW9uIG9yIHRlc3QgcmV3cml0ZS4gfCBBQ0NFUFQgfA0KfCBFNSB8IEFjY2VwdCBleGFjdCBjdXJyZW50IHNvdXJjZXMgZm9yIGJvdW5kZWQgdGVjaG5pY2FsLW9ubHkgY29uc3RyYWludHMgd2l0aCBjb25mbGljdGluZyBwcmlvciBoYXNoL3JlcHJlc2VudGF0aW9uL2F1dGhlbnRpY2l0eSBxdWFsaWZpY2F0aW9uczsgbm8gbmV3IFTDrW4gY29uZmlybWF0aW9uLiB8IEFDQ0VQVCB8DQp8IEU2IHwgUmV0YWluMTggdW5jb25maXJtZWQgcmVjb21tZW5kYXRpb25zIHNlcGFyYXRlbHkgYW5kIGNvbnNlcnZhdGl2ZSBIT0xEczswIGFjdGl2ZSBkZXBlbmRlbmNpZXM7IG5vIGFwcHJvdmFsL2FkanVkaWNhdGlvbiBvZiBzdWdnZXN0aW9ucy4gfCBBQ0NFUFQgfA0KfCBFNyB8IEFjY2VwdCBwcm92aXNpb25hbC1vcmlnaW4gY2FuZGlkYXRlLW9ubHkgT0JGMTggc3Vic2V0NTYgd2l0aDU4IEhPTEQvMjYgRElTQUJMRUQvMiBOQSBwcmVzZXJ2ZWQ7IG5vIGZyb3plbi9jb250ZXh0dWFsIHByb21vdGlvbi4gfCBBQ0NFUFQgfA0KfCBFOCB8IEFjY2VwdCBmYWN0dWFsIHZlcmlmaWVkLWJhc2VsaW5lIHJlY292ZXJ5IHF1YWxpZmljYXRpb247IHByZXNlcnZlIGFjdHVhbCBibGFuayBhbmQgZXhhY3QgcmVjb25zdHJ1Y3RlZCB2ZXJib3NlIHNuYXBzaG90cy4gfCBBQ0NFUFQgfA0KDQojIyDEkGnhu4F1IGtp4buHbiBraMO0bmcgxJHGsOG7o2MgbWnhu4VuIHRyb25nIHNjb3BlIG7DoHkNCg0KMS4gUGjhuqNpIGPDsyBxdXnhur90IMSR4buLbmggdGjhuq10IGPhu6dhIEdpYW5nIHRyxrDhu5tjIHJlbGVhc2UgdsOgIGV4YWN0IHJlc291cmNlL2F1dGhvcml0eS9jb2RlL2FjdGl2ZS1zZXQgYmluZGluZ3MgY8OybiBraOG7m3AuIEtow7RuZyBjaOG6pXAgbmjhuq1uIGRyaWZ0IGLhurFuZyBj4bqtcCBuaOG6rXQgaGFzaCBtw7kuDQoyLiBLaMO0bmcgYWN0aXZhdGUgYuG6pXQga+G7syBIT0xEL0RJU0FCTEVEL05PVF9BUFBMSUNBQkxFIGhv4bq3YyBjb2xsaXNpb24gbWFwcGluZyBuw6BvOyBraMO0bmcgdGhheSBvcGVyYXRvci9wcm9maWxlL3BvbGljeS4NCjMuIEtow7RuZyB4w6FjIG5o4bqtbiB0aGF5IFTDrW4gMTggQUkgcmVjb21tZW5kYXRpb25zLCBraMO0bmcgdOG6oW8gam9pbnQgYXBwcm92YWwgbeG7m2kgdsOgIGtow7RuZyByZW9wZW4gMzUgbGV4aWNhbCBIdW1hbiBSZXZpZXcuIEU1L0U2IGNo4buJIGzDoCBHaWFuZyBjaOG6pXAgbmjhuq1uIGTDuW5nIGJvdW5kZWQgY3VycmVudCB0ZWNobmljYWwgZGF0YS4NCjQuIEdp4buvIDIgRkFJTCBNOUUgdsOgIDEgRVJST1IgVEMvQUJCLCBoaXN0b3JpY2FsIHBpbiBtaXNtYXRjaCwgVMOtbiBoYXNoIGNvbmZsaWN0LCBPQkYxOCBwcm92aXNpb25hbCB2w6AgY29udGV4dHVhbCBsaW1pdGF0aW9ucy4gQ29tcGxldGUgaGlzdG9yaWNhbCBjZXJ0aWZpY2F0aW9uIHbhuqtuIFBJTl9CTE9DS0VELg0KNS4gS2jDtG5nIGPhuqVwIGJlbmNobWFyay9TdGFnZSBIL0kvSi9kZWZhdWx0LXByb2R1Y3Rpb24vbGVnYWN5LWNsZWFudXAgcXV54buBbiBxdWEgZm9ybSBuw6B5LiBOaOG7r25nIGLGsOG7m2MgdGjhu7FjIHRoaSDEkcOzIGPhuqduIGluc3RydWN0aW9uL2dhdGVzIHJpw6puZy4NCg0KIyMgUXV54bq/dCDEkeG7i25oIGPhu6dhIEdpYW5nIOKAlCBBUFBST1ZFRCBURUNITklDQUwtT05MWSBTQ09QRQ0KDQp8IFRyxrDhu51uZyB8IFF1eeG6v3QgxJHhu4tuaCBj4bunYSBHaWFuZyB8DQp8LS0tfC0tLXwNCnwgREVDSVNJT04gfCAqKkFQUFJPVkUqKiB8DQp8IFNjb3BlIMSRxrDhu6NjIGNo4bqlcCB0aHXhuq1uIHwgRXhhY3QgT0JGNTMgdGVjaG5pY2FsLW9ubHkgcmVsZWFzZSBzY29wZTogNTMgY2Fub25pY2FsIGlkZW50aXRpZXMsIDI1NyBBQ1RJVkUgbWFwcGluZ3MgKDU2IE9CRjE4ICsgMjAxIE9CRjM1KS4gfA0KfCBDw6FjIG5nb+G6oWkgbOG7hyDEkcaw4bujYyBBQ0NFUFQgfCAqKkUx4oCTRTg6IEFDQ0VQVCoqLCB0cm9uZyDEkcO6bmcgcGjhuqFtIHZpIHbDoCBnaeG7m2kgaOG6oW4gxJHGsOG7o2MgbcO0IHThuqMgdOG6oWkgYE9CRjUzX1NDT1BFRF9SRUxFQVNFX0RJU1BPU0lUSU9OX1JFUE9SVC5tZGAuIHwNCnwgxJBp4buBdSBraeG7h24gYuG7lSBzdW5nIC8gZXZpZGVuY2UgY+G6p24gbMOgbSByw7UgfCBHaeG7ryBuZ3V5w6puIDEwMCBIT0xELCAyNyBESVNBQkxFRCwgNyBOT1RfQVBQTElDQUJMRSB2w6AgdG/DoG4gYuG7mSBjb2xsaXNpb24gZ3VhcmRzLiBHaeG7ryAyIGhpc3RvcmljYWwgRkFJTCB2w6AgMSBFUlJPUiwga2jDtG5nIHR1ecOqbiBi4buRIGNvbXBsZXRlIGhpc3RvcmljYWwgY2VydGlmaWNhdGlvbiBQQVNTLiBDaOG6pXAgbmjhuq1uIGdp4bubaSBo4bqhbiBwcm92ZW5hbmNlIMSRw6MgZ2hpIG5o4bqtbiB04bqhaSBFNSwga2jDtG5nIHhlbSDEkcOzIGzDoCB4w6FjIG5o4bqtbiBt4bubaSBj4bunYSBUw61uLiBLaMO0bmcgcGjDqiBkdXnhu4d0IDE4IEFJIHJlY29tbWVuZGF0aW9ucy4gQ29udGV4dHVhbCB2YWxpZGF0aW9uIHbhuqtuIGBQRU5ESU5HX1NUQUdFX0pgLiBLaMO0bmcgdOG7sSDEkeG7mW5nIHRo4buxYyBoaeG7h24gU3RhZ2UgSCwgb2ZmaWNpYWwgYmVuY2htYXJrLCBkZWZhdWx0IG1pZ3JhdGlvbiBob+G6t2MgbGVnYWN5IGNsZWFudXAuIFBo4bqjaSB4w6FjIG1pbmggZXhhY3QgcmVzb3VyY2UvYXV0aG9yaXR5L2NvZGUgaGFzaGVzIHRyxrDhu5tjIHJlbGVhc2UuIHwNCnwgTmfDoHksIGdp4budIHF1eeG6v3QgxJHhu4tuaCAoKzA3OjAwKSB8IDIwMjYtMTAtMjQgMTQ6MDQgKzA3OjAwIHwNCnwgTmfGsOG7nWkgeMOhYyBuaOG6rW4gLyBjaOG7ryBrw70gLyB0aGFtIGNoaeG6v3UgcXV54bq/dCDEkeG7i25oIHRo4bqtdCB8IFTDtGkgxJHDoyB4w6FjIG5o4bqtbiBxdXnhur90IMSR4buLbmggbsOgeS4gfA0KDQoqKlBo4bqhbSB2aSBwaMOqIGR1eeG7h3Q6KiogQ2jhu4kgY2jhuqVwIHRodeG6rW4gdGVjaG5pY2FsIGVsaWdpYmlsaXR5IHNjb3BlIMSR4buDIHRo4buxYyBoaeG7h24gdGFzayBzY29wZWQgcmVsZWFzZSByacOqbmcuIEtow7RuZyB0aGF5IHRo4bq/IEh1bWFuIGNvbnRleHR1YWwgdmFsaWRhdGlvbiB2w6Aga2jDtG5nIHThu7EgxJHhu5luZyBrw61jaCBob+G6oXQgcmVzb3VyY2Uu",
+    "created_as_new_form": false
+  },
+  "scope": {
+    "resource_id": "G2_OBF53_V4_PRERELEASE_20261024",
+    "resource_version": "v4",
+    "resource_status": "pre_release",
+    "resource_sha256": "600847310e43eaf1f721c4b5b5bbafde632a58a5d1b6063f2322a12b2f78b8a4",
+    "authority_revision": "v4_r2",
+    "authority_sha256": "d5e6232e58cff688ae1d9119926d29413100838dda3689c03a3b4f788342a54c",
+    "target_identities": 53,
+    "ACTIVE": 257,
+    "HOLD": 100,
+    "DISABLED": 27,
+    "NOT_APPLICABLE": 7,
+    "OBF18": {
+      "ACTIVE": 56,
+      "HOLD": 58,
+      "DISABLED": 26,
+      "NOT_APPLICABLE": 2
+    },
+    "OBF35": {
+      "ACTIVE": 201,
+      "HOLD": 42,
+      "DISABLED": 1,
+      "NOT_APPLICABLE": 5
+    },
+    "contextual_validation": "PENDING_STAGE_J",
+    "human_contextual_approved": false,
+    "official_benchmark_eligible": false,
+    "active_mapping_set_sha256": "e34fa25f22ead3d177843a1e0fc55e64110a06ce68764c8adacf40d1c601195d",
+    "source_inventory_path": "C:\\Users\\pc\\Downloads\\task_24_10\\G2_OBF53_UNIFIED_RESOURCE_20261024_v1\\OBF53_VARIANT_DISPOSITION.csv",
+    "source_inventory_sha256": "f010d8a0e5b270da06738a5971ad7f7f9265c97b261968d109242a83bf2dbf5b",
+    "active_targets": 47,
+    "active_OBF18_targets": 12,
+    "active_OBF35_targets": 35,
+    "active_mapping_records": [
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A7",
+        "canonical": "bọn",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "b.ọ.n",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX005",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A7",
+        "canonical": "bọn",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "b-ọ-n",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX004",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A7",
+        "canonical": "bọn",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "b_ọ_n",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX006",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A10",
+        "canonical": "chó",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "c.h.ó",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX014;LEX017",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A10",
+        "canonical": "chó",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "c-h-ó",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX013;LEX016",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A10",
+        "canonical": "chó",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "c_h_ó",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX015;LEX018",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A10",
+        "canonical": "chó",
+        "origin": "OBF18",
+        "subtype": "OBF_MASK",
+        "variant": "c*ó",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX009;LEX011",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A9",
+        "canonical": "chết",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "c.h.ế.t",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX034;LEX035;LEX039",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A9",
+        "canonical": "chết",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "c-h-ế-t",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX032;LEX033;LEX038",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A9",
+        "canonical": "chết",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "c_h_ế_t",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX036;LEX037;LEX040",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A9",
+        "canonical": "chết",
+        "origin": "OBF18",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "chế7",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX042;LEX044;LEX046",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A9",
+        "canonical": "chết",
+        "origin": "OBF18",
+        "subtype": "OBF_MASK",
+        "variant": "c*ết",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX023;LEX024;LEX029",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A9",
+        "canonical": "chết",
+        "origin": "OBF18",
+        "subtype": "OBF_MASK",
+        "variant": "chế*",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX026;LEX028;LEX031",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A11",
+        "canonical": "chửi",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "c.h.ử.i",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX055;LEX058",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A11",
+        "canonical": "chửi",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "c-h-ử-i",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX054;LEX057",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A11",
+        "canonical": "chửi",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "c_h_ử_i",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX056;LEX059",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A11",
+        "canonical": "chửi",
+        "origin": "OBF18",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "chử1",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX061;LEX063",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A11",
+        "canonical": "chửi",
+        "origin": "OBF18",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "chử!",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX060;LEX062",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A11",
+        "canonical": "chửi",
+        "origin": "OBF18",
+        "subtype": "OBF_MASK",
+        "variant": "c*ửi",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX048;LEX051",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_review:Target Review!A11",
+        "canonical": "chửi",
+        "origin": "OBF18",
+        "subtype": "OBF_MASK",
+        "variant": "chử*",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX050;LEX053",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A82",
+        "canonical": "giết",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "g.i.ế.t",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX069",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A82",
+        "canonical": "giết",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "g-i-ế-t",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX068",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A82",
+        "canonical": "giết",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "g_i_ế_t",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX070",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A82",
+        "canonical": "giết",
+        "origin": "OBF18",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "g1ết",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX072",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A82",
+        "canonical": "giết",
+        "origin": "OBF18",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "g!ết",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX071",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A82",
+        "canonical": "giết",
+        "origin": "OBF18",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "gi3t",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX073",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A82",
+        "canonical": "giết",
+        "origin": "OBF18",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "giế7",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX074",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A82",
+        "canonical": "giết",
+        "origin": "OBF18",
+        "subtype": "OBF_MASK",
+        "variant": "g*ết",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX065",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A82",
+        "canonical": "giết",
+        "origin": "OBF18",
+        "subtype": "OBF_MASK",
+        "variant": "giế*",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX067",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A12",
+        "canonical": "lồn",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "l.ồ.n",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX079",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A12",
+        "canonical": "lồn",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "l-ồ-n",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX078",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A12",
+        "canonical": "lồn",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "l_ồ_n",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX080",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A12",
+        "canonical": "lồn",
+        "origin": "OBF18",
+        "subtype": "OBF_MASK",
+        "variant": "lồ*",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX077",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A10",
+        "canonical": "ngu",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "n.g.u",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX086",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A10",
+        "canonical": "ngu",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "n-g-u",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX085",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A10",
+        "canonical": "ngu",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "n_g_u",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX087",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A30",
+        "canonical": "sủa",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "s.ủ.a",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX092",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A30",
+        "canonical": "sủa",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "s-ủ-a",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX091",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A30",
+        "canonical": "sủa",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "s_ủ_a",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX093",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A30",
+        "canonical": "sủa",
+        "origin": "OBF18",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "5ủa",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX094",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A30",
+        "canonical": "sủa",
+        "origin": "OBF18",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "sủ4",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX095",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A30",
+        "canonical": "sủa",
+        "origin": "OBF18",
+        "subtype": "OBF_MASK",
+        "variant": "sủ*",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX090",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A101",
+        "canonical": "đĩ",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "đ.ĩ",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX099",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A101",
+        "canonical": "đĩ",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "đ-ĩ",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX098",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A101",
+        "canonical": "đĩ",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "đ_ĩ",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX100",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A29",
+        "canonical": "địt",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "đ.ị.t",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX107",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A29",
+        "canonical": "địt",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "đ-ị-t",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX106",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A29",
+        "canonical": "địt",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "đ_ị_t",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX108",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A29",
+        "canonical": "địt",
+        "origin": "OBF18",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "đị7",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX111",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A62",
+        "canonical": "đụ",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "đ.ụ",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX115",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A62",
+        "canonical": "đụ",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "đ-ụ",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX114",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A62",
+        "canonical": "đụ",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "đ_ụ",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX116",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A86",
+        "canonical": "ỉa",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "ỉ.a",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX120",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A86",
+        "canonical": "ỉa",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "ỉ-a",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX119",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A86",
+        "canonical": "ỉa",
+        "origin": "OBF18",
+        "subtype": "OBF_SEP",
+        "variant": "ỉ_a",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX121",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "OBF18:obfuscation_target_expansion_batch1:Human Review!A86",
+        "canonical": "ỉa",
+        "origin": "OBF18",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "ỉ4",
+        "operator_profile": "OBF18_HISTORICAL",
+        "restriction_reference": "LEX124",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008926",
+        "canonical": "biến",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "b.i.ế.n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008926:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008926",
+        "canonical": "biến",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "b-i-ế-n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008926:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008926",
+        "canonical": "biến",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "b_i_ế_n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008926:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008926",
+        "canonical": "biến",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "b1ến",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008926:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008926",
+        "canonical": "biến",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "b!ến",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008926:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008926",
+        "canonical": "biến",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "bi3n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008926:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008926",
+        "canonical": "biến",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "b*ến",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008926:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008926",
+        "canonical": "biến",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "bi*n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008926:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008926",
+        "canonical": "biến",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "biế*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008926:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008932",
+        "canonical": "bú",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "b.ú",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008932:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008932",
+        "canonical": "bú",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "b-ú",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008932:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008932",
+        "canonical": "bú",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "b_ú",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008932:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009326",
+        "canonical": "bựa",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "b.ự.a",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009326:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009326",
+        "canonical": "bựa",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "b-ự-a",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009326:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009326",
+        "canonical": "bựa",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "b_ự_a",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009326:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009326",
+        "canonical": "bựa",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "bự4",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009326:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009326",
+        "canonical": "bựa",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "b*a",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009326:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009326",
+        "canonical": "bựa",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "bự*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009326:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009200",
+        "canonical": "cave",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c.a.v.e",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009200:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009200",
+        "canonical": "cave",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c-a-v-e",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009200:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009200",
+        "canonical": "cave",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c_a_v_e",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009200:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009200",
+        "canonical": "cave",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "c4ve",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009200:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009200",
+        "canonical": "cave",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "cav3",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009200:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009200",
+        "canonical": "cave",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "c*ve",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009200:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009200",
+        "canonical": "cave",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "ca*e",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009200:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009200",
+        "canonical": "cave",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "cav*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009200:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008993",
+        "canonical": "chém",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c.h.é.m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008993:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008993",
+        "canonical": "chém",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c-h-é-m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008993:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008993",
+        "canonical": "chém",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c_h_é_m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008993:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008993",
+        "canonical": "chém",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "ch3m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008993:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009043",
+        "canonical": "chịch",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c.h.ị.c.h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009043:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009043",
+        "canonical": "chịch",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c-h-ị-c-h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009043:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009043",
+        "canonical": "chịch",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c_h_ị_c_h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009043:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009043",
+        "canonical": "chịch",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "c*ịch",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009043:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009043",
+        "canonical": "chịch",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "ch*ch",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009043:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009043",
+        "canonical": "chịch",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "chị*h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009043:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009043",
+        "canonical": "chịch",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "chịc*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009043:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008935",
+        "canonical": "câm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c.â.m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008935:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008935",
+        "canonical": "câm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c-â-m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008935:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008935",
+        "canonical": "câm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c_â_m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008935:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008935",
+        "canonical": "câm",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "c4m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008935:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008935",
+        "canonical": "câm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "c*m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008935:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008935",
+        "canonical": "câm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "câ*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008935:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008989",
+        "canonical": "cút",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c.ú.t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008989:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008989",
+        "canonical": "cút",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c-ú-t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008989:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008989",
+        "canonical": "cút",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c_ú_t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008989:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008989",
+        "canonical": "cút",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "cú7",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008989:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008974",
+        "canonical": "dốt",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "d.ố.t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008974:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008974",
+        "canonical": "dốt",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "d-ố-t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008974:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008974",
+        "canonical": "dốt",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "d_ố_t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008974:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008974",
+        "canonical": "dốt",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "d0t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008974:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008974",
+        "canonical": "dốt",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "dố7",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008974:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009004",
+        "canonical": "ghét",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "g.h.é.t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009004:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009004",
+        "canonical": "ghét",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "g-h-é-t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009004:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009004",
+        "canonical": "ghét",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "g_h_é_t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009004:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009004",
+        "canonical": "ghét",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "gh3t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009004:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009004",
+        "canonical": "ghét",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "ghé7",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009004:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009004",
+        "canonical": "ghét",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "g*ét",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009004:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009004",
+        "canonical": "ghét",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "gh*t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009004:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009004",
+        "canonical": "ghét",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "ghé*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009004:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008987",
+        "canonical": "háng",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "h.á.n.g",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008987:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008987",
+        "canonical": "háng",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "h-á-n-g",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008987:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008987",
+        "canonical": "háng",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "h_á_n_g",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008987:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008987",
+        "canonical": "háng",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "h4ng",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008987:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008987",
+        "canonical": "háng",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "h*ng",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008987:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008987",
+        "canonical": "háng",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "há*g",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008987:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008987",
+        "canonical": "háng",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "hán*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008987:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009179",
+        "canonical": "hôi",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "h.ô.i",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009179:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009179",
+        "canonical": "hôi",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "h-ô-i",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009179:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009179",
+        "canonical": "hôi",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "h_ô_i",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009179:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009179",
+        "canonical": "hôi",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "h0i",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009179:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009179",
+        "canonical": "hôi",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "hô1",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009179:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009179",
+        "canonical": "hôi",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "hô!",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009179:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009225",
+        "canonical": "hỗn",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "h.ỗ.n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009225:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009225",
+        "canonical": "hỗn",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "h-ỗ-n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009225:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009225",
+        "canonical": "hỗn",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "h_ỗ_n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009225:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009015",
+        "canonical": "khinh",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "k.h.i.n.h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009015:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009015",
+        "canonical": "khinh",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "k-h-i-n-h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009015:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009015",
+        "canonical": "khinh",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "k_h_i_n_h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009015:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009015",
+        "canonical": "khinh",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "kh1nh",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009015:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009015",
+        "canonical": "khinh",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "kh!nh",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009015:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009015",
+        "canonical": "khinh",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "k*inh",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009015:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009015",
+        "canonical": "khinh",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "kh*nh",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009015:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009015",
+        "canonical": "khinh",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "khi*h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009015:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009015",
+        "canonical": "khinh",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "khin*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009015:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009016",
+        "canonical": "liếm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "l.i.ế.m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009016:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009016",
+        "canonical": "liếm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "l-i-ế-m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009016:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009016",
+        "canonical": "liếm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "l_i_ế_m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009016:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009016",
+        "canonical": "liếm",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "l1ếm",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009016:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009016",
+        "canonical": "liếm",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "l!ếm",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009016:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009016",
+        "canonical": "liếm",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "li3m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009016:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009016",
+        "canonical": "liếm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "l*ếm",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009016:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009016",
+        "canonical": "liếm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "li*m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009016:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009016",
+        "canonical": "liếm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "liế*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009016:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008969",
+        "canonical": "lợn",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "l.ợ.n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008969:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008969",
+        "canonical": "lợn",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "l-ợ-n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008969:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008969",
+        "canonical": "lợn",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "l_ợ_n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008969:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008988",
+        "canonical": "ngáo",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "n.g.á.o",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008988:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008988",
+        "canonical": "ngáo",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "n-g-á-o",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008988:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008988",
+        "canonical": "ngáo",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "n_g_á_o",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008988:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008988",
+        "canonical": "ngáo",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "ng4o",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008988:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008988",
+        "canonical": "ngáo",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "ngá0",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008988:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008988",
+        "canonical": "ngáo",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "n*áo",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008988:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008988",
+        "canonical": "ngáo",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "ng*o",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008988:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008988",
+        "canonical": "ngáo",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "ngá*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008988:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008955",
+        "canonical": "nứng",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "n.ứ.n.g",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008955:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008955",
+        "canonical": "nứng",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "n-ứ-n-g",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008955:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008955",
+        "canonical": "nứng",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "n_ứ_n_g",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008955:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008955",
+        "canonical": "nứng",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "n*ng",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008955:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008955",
+        "canonical": "nứng",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "nứ*g",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008955:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008955",
+        "canonical": "nứng",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "nứn*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008955:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009073",
+        "canonical": "phò",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "p.h.ò",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009073:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009073",
+        "canonical": "phò",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "p-h-ò",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009073:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009073",
+        "canonical": "phò",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "p_h_ò",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009073:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009041",
+        "canonical": "thúi",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "t.h.ú.i",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009041:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009041",
+        "canonical": "thúi",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "t-h-ú-i",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009041:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009041",
+        "canonical": "thúi",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "t_h_ú_i",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009041:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009041",
+        "canonical": "thúi",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "7húi",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009041:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009041",
+        "canonical": "thúi",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "thú1",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009041:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009041",
+        "canonical": "thúi",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "thú!",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009041:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008953",
+        "canonical": "trộm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "t.r.ộ.m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008953:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008953",
+        "canonical": "trộm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "t-r-ộ-m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008953:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008953",
+        "canonical": "trộm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "t_r_ộ_m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008953:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008953",
+        "canonical": "trộm",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "7rộm",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008953:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008953",
+        "canonical": "trộm",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "tr0m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008953:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008953",
+        "canonical": "trộm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "t*ộm",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008953:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008953",
+        "canonical": "trộm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "tr*m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008953:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008953",
+        "canonical": "trộm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "trộ*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008953:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008949",
+        "canonical": "tởm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "t.ở.m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008949:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008949",
+        "canonical": "tởm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "t-ở-m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008949:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008949",
+        "canonical": "tởm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "t_ở_m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008949:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009143",
+        "canonical": "đâm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ.â.m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009143:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009143",
+        "canonical": "đâm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ-â-m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009143:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009143",
+        "canonical": "đâm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ_â_m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009143:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009143",
+        "canonical": "đâm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "đâ*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009143:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009313",
+        "canonical": "đạp",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ.ạ.p",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009313:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009313",
+        "canonical": "đạp",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ-ạ-p",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009313:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009313",
+        "canonical": "đạp",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ_ạ_p",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009313:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009313",
+        "canonical": "đạp",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "đạ*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009313:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009058",
+        "canonical": "đấm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ.ấ.m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009058:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009058",
+        "canonical": "đấm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ-ấ-m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009058:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009058",
+        "canonical": "đấm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ_ấ_m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009058:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009058",
+        "canonical": "đấm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "đấ*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009058:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009233",
+        "canonical": "đếch",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ.ế.c.h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009233:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009233",
+        "canonical": "đếch",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ-ế-c-h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009233:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009233",
+        "canonical": "đếch",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ_ế_c_h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009233:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009233",
+        "canonical": "đếch",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "đ3ch",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009233:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009233",
+        "canonical": "đếch",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "đ*ch",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009233:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009233",
+        "canonical": "đếch",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "đế*h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009233:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009233",
+        "canonical": "đếch",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "đếc*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009233:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009194",
+        "canonical": "đểu",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ.ể.u",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009194:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009194",
+        "canonical": "đểu",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ-ể-u",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009194:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009194",
+        "canonical": "đểu",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ_ể_u",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009194:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009074",
+        "canonical": "đốt",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ.ố.t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009074:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009074",
+        "canonical": "đốt",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ-ố-t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009074:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009074",
+        "canonical": "đốt",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ_ố_t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009074:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009074",
+        "canonical": "đốt",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "đ0t",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009074:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009074",
+        "canonical": "đốt",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "đố7",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009074:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009188",
+        "canonical": "đớp",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ.ớ.p",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009188:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009188",
+        "canonical": "đớp",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ-ớ-p",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009188:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009188",
+        "canonical": "đớp",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ_ớ_p",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009188:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009188",
+        "canonical": "đớp",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "đ0p",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009188:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009013",
+        "canonical": "hèn",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "h.è.n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009013:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009013",
+        "canonical": "hèn",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "h-è-n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009013:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009013",
+        "canonical": "hèn",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "h_è_n",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009013:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009183",
+        "canonical": "chảnh",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c.h.ả.n.h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009183:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009183",
+        "canonical": "chảnh",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c-h-ả-n-h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009183:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009183",
+        "canonical": "chảnh",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "c_h_ả_n_h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009183:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009183",
+        "canonical": "chảnh",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "ch4nh",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009183:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009183",
+        "canonical": "chảnh",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "c*ảnh",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009183:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009183",
+        "canonical": "chảnh",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "ch*nh",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009183:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009183",
+        "canonical": "chảnh",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "chả*h",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009183:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009183",
+        "canonical": "chảnh",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "chản*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009183:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009080",
+        "canonical": "khịa",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "k.h.ị.a",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009080:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009080",
+        "canonical": "khịa",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "k-h-ị-a",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009080:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009080",
+        "canonical": "khịa",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "k_h_ị_a",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009080:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009080",
+        "canonical": "khịa",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "kh1a",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009080:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009080",
+        "canonical": "khịa",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "kh!a",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009080:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009080",
+        "canonical": "khịa",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "khị4",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009080:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009080",
+        "canonical": "khịa",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "k*ịa",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009080:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009080",
+        "canonical": "khịa",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "kh*a",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009080:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009080",
+        "canonical": "khịa",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "khị*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009080:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009102",
+        "canonical": "xử",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "x.ử",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009102:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009102",
+        "canonical": "xử",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "x-ử",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009102:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009102",
+        "canonical": "xử",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "x_ử",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009102:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008972",
+        "canonical": "nhảm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "n.h.ả.m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008972:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008972",
+        "canonical": "nhảm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "n-h-ả-m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008972:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008972",
+        "canonical": "nhảm",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "n_h_ả_m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008972:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008972",
+        "canonical": "nhảm",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "nh4m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008972:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008972",
+        "canonical": "nhảm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "n*ảm",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008972:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008972",
+        "canonical": "nhảm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "nh*m",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008972:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_008972",
+        "canonical": "nhảm",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "nhả*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_008972:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009265",
+        "canonical": "điêu",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ.i.ê.u",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009265:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009265",
+        "canonical": "điêu",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ-i-ê-u",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009265:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009265",
+        "canonical": "điêu",
+        "origin": "OBF35",
+        "subtype": "OBF_SEP",
+        "variant": "đ_i_ê_u",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009265:OBF_SEP",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009265",
+        "canonical": "điêu",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "đ1êu",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009265:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009265",
+        "canonical": "điêu",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "đ!êu",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009265:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009265",
+        "canonical": "điêu",
+        "origin": "OBF35",
+        "subtype": "OBF_SUB_LEET",
+        "variant": "đi3u",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009265:OBF_SUB_LEET",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009265",
+        "canonical": "điêu",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "đ*êu",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009265:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009265",
+        "canonical": "điêu",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "đi*u",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009265:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      },
+      {
+        "target_id": "TIN_OBF_B4_G2M_UNIT_009265",
+        "canonical": "điêu",
+        "origin": "OBF35",
+        "subtype": "OBF_MASK",
+        "variant": "điê*",
+        "operator_profile": "OBF35_M9E_REFINED",
+        "restriction_reference": "OBF35:TIN_OBF_B4_G2M_UNIT_009265:OBF_MASK",
+        "technical_status": "PRE_STAGE_H_TECHNICAL_CANDIDATE"
+      }
+    ]
+  },
+  "approved_bindings": {
+    "resource": "600847310e43eaf1f721c4b5b5bbafde632a58a5d1b6063f2322a12b2f78b8a4",
+    "authority": "d5e6232e58cff688ae1d9119926d29413100838dda3689c03a3b4f788342a54c",
+    "active": "e34fa25f22ead3d177843a1e0fc55e64110a06ce68764c8adacf40d1c601195d",
+    "code": "f597b97774f9e2f8f982daed21508b03244073e4884a4754e4cb6cbd7a9451ae"
+  },
+  "resource": {
+    "path": "configs/perturbations/obfuscation_targets.yaml",
+    "sha256": "600847310e43eaf1f721c4b5b5bbafde632a58a5d1b6063f2322a12b2f78b8a4"
+  },
+  "authority": {
+    "path": "data/manifests/g2/obf53_prerelease_authority_v4_r2.json",
+    "sha256": "d5e6232e58cff688ae1d9119926d29413100838dda3689c03a3b4f788342a54c",
+    "contents_unchanged": true
+  },
+  "current_code_bindings": {
+    "scripts/05_run_eligibility.py": "be4a587841f8fee1c8ecb0c179a08f73a971b3640f5ee5fffdfaa767fbeb7325",
+    "scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/eligibility/__init__.py": "cd145af082cd16c7ce26c179b66783a35704fba2b37f0fb089a5a34470b53162",
+    "src/eligibility/candidate_utils.py": "372fb0cda5fd48db61007852159be657b3cf94cd5b5dcf9ba36b80b1c749af1e",
+    "src/eligibility/elongation_detector.py": "8b335cd7d0eaab26bf49d017bca4c5503a570e948c71c40104c58a0f1db4f7ab",
+    "src/eligibility/keyboard_detector.py": "f0fa6b1cfb602d888187f9b6f91647586f82f524afc009df3f74cccffbdcebd4",
+    "src/eligibility/mapping_detector.py": "da2baea5d97a84a9a3dec19c5a3fcb9e3367a7b55cc764cb3d0991a05ab781f9",
+    "src/eligibility/missing_diacritics_detector.py": "78d880a3de41d9484529d80a4dfb12821575dcf606789ddd1110015354c1e622",
+    "src/eligibility/obf35_candidate.py": "619d91241c837ebfebde057f17cdf7c3117336877499e5b9d104824d3d881e7a",
+    "src/eligibility/obf53_prerelease.py": "8711330f539483bfab30bf8e3dc15cfb782c6c8482776c9629ad52bdfe2e45cd",
+    "src/eligibility/obfuscation_detector.py": "e443c53c39edc090edd5814422ad987786eb48ef899f1bef2915177de412e0d2",
+    "src/eligibility/spacing_detector.py": "855bae9bb8445e9a753227af856830a10d9b33e2ef6093366005b909ae3ffbef",
+    "src/perturbations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/perturbations/elongation.py": "2180b12fb3914ab1d43d86e3c04fffa85921aee45460ade49015bf072d0bcc1d",
+    "src/perturbations/keyboard.py": "b68831196dff497b6499b34c37826c83b94fc81f86e06da0f73d449b80831efd",
+    "src/perturbations/obfuscation.py": "4c9c1fbfc7861da33b7ea878af2012f8e5dee3ec8a08ed956126b8d87bb4d20e",
+    "src/perturbations/spacing.py": "932f888340e2d05245f27d1f290c885ea0daf271e026e848773f2367a7acf10d"
+  },
+  "code_binding_digest_algorithm": "SHA256 UTF8 JSON ensure_ascii=False sort_keys=True separators=(comma,colon)",
+  "operator_policies": {
+    "OBF18_HISTORICAL": {
+      "SEP": "FULL_INTERNAL_BOUNDARY",
+      "LEET": "FROZEN_V1_SINGLE_WHOLE_GRAPHEME",
+      "MASK": "historical",
+      "next_generation_rule_exclusions": "M9E_FINAL_LEXICAL_SCOPE; no activation of excluded/unreviewed forms"
+    },
+    "OBF35_M9E_REFINED": {
+      "SEP": "FULL_INTERNAL_BOUNDARY",
+      "LEET": "FROZEN_V1_SINGLE_WHOLE_GRAPHEME",
+      "MASK": "m9e_refined"
+    }
+  },
+  "operator_dependency_pins": {
+    "src/perturbations/obfuscation.py": "4c9c1fbfc7861da33b7ea878af2012f8e5dee3ec8a08ed956126b8d87bb4d20e",
+    "src/perturbations/keyboard.py": "b68831196dff497b6499b34c37826c83b94fc81f86e06da0f73d449b80831efd",
+    "src/eligibility/obfuscation_detector.py": "e443c53c39edc090edd5814422ad987786eb48ef899f1bef2915177de412e0d2",
+    "src/eligibility/candidate_utils.py": "372fb0cda5fd48db61007852159be657b3cf94cd5b5dcf9ba36b80b1c749af1e",
+    "src/eligibility/obf35_candidate.py": "619d91241c837ebfebde057f17cdf7c3117336877499e5b9d104824d3d881e7a",
+    "configs/perturbations/obfuscation_substitution.yaml": "8383c48a59965b6aaabc531d99f96c2e566a7952feafc62dbbd83b14e704f836",
+    "docs/rules/obfuscation.md": "948aa3569c0c4ec55fd212cbad0810489dca7a5376804b28d0c8078a7d9d8be0",
+    "data/manifests/g2/obf35_candidate_authority_v3.json": "b9ffc2f5cedb2e7684894f601e5e85bee3cb04fdc54ef527384e56ed678d925c"
+  },
+  "legacy_snapshots": [
+    {
+      "original_path": "configs/perturbations/obfuscation_targets_v2.yaml",
+      "snapshot_path": "tests/fixtures/obf53_legacy_20261024/obfuscation_targets_v2.yaml",
+      "sha256": "ebb1fe28b5604638715193691b0210cefba8cfff42d9462a5efbfa42561e9b0e",
+      "lifecycle": "v2/provisional"
+    },
+    {
+      "original_path": "configs/perturbations/obfuscation_targets_v3_candidate.yaml",
+      "snapshot_path": "tests/fixtures/obf53_legacy_20261024/obfuscation_targets_v3_candidate.yaml",
+      "sha256": "635ed2dbdcee69772caf9f81dbdd34e16f2c5344c9422ab789288d9ef34063a3",
+      "lifecycle": "v3/candidate"
+    }
+  ],
+  "accepted_exceptions": [
+    {
+      "id": "E1",
+      "issues": [
+        "B1A_OLD_FROZEN_PIN",
+        "B1B_CURRENT_CLI_DEPENDENCY"
+      ],
+      "decision": "Accept new exact-current17-file OBF53-only code binding; no inherited A2 whole-file certification; shared count helper remains declared/pinned.",
+      "giang_disposition": "ACCEPT",
+      "source_document_line_verbatim": "| E1 | Accept new exact-current 17-file OBF53-only code binding; no inherited A2 whole-file certification; shared count helper remains declared/pinned. | ACCEPT |"
+    },
+    {
+      "id": "E2",
+      "issues": [
+        "B2_OLD_TC_ABB_PREVIEW_ERROR"
+      ],
+      "decision": "Exclude historical RC101 preview from OBF53-only acceptance while retaining1ERROR and separate current TC/ABB evidence.",
+      "giang_disposition": "ACCEPT",
+      "source_document_line_verbatim": "| E2 | Exclude historical RC101 preview from OBF53-only acceptance while retaining 1 ERROR and separate current TC/ABB evidence. | ACCEPT |"
+    },
+    {
+      "id": "E3",
+      "issues": [
+        "B3A_M9E_WORKBOOK_ASSUMPTION"
+      ],
+      "decision": "Retain stale incomplete-workbook assertion as historical FAIL; no source/test edits.",
+      "giang_disposition": "ACCEPT",
+      "source_document_line_verbatim": "| E3 | Retain stale incomplete-workbook assertion as historical FAIL; no source/test edits. | ACCEPT |"
+    },
+    {
+      "id": "E4",
+      "issues": [
+        "B3B_M9E_EXISTING_FINAL_DIR"
+      ],
+      "decision": "Retain historical absent-final-dir assertion as FAIL; no deletion or test rewrite.",
+      "giang_disposition": "ACCEPT",
+      "source_document_line_verbatim": "| E4 | Retain historical absent-final-dir assertion as FAIL; no deletion or test rewrite. | ACCEPT |"
+    },
+    {
+      "id": "E5",
+      "issues": [
+        "B4A_CURRENT_TIN_BYTES",
+        "B4B_PRIOR_TIN_HASH_CONFLICT",
+        "B4C_STORAGE_REPRESENTATION"
+      ],
+      "decision": "Accept exact current sources for bounded technical-only constraints with conflicting prior hash/representation/authenticity qualifications; no new Tín confirmation.",
+      "giang_disposition": "ACCEPT",
+      "source_document_line_verbatim": "| E5 | Accept exact current sources for bounded technical-only constraints with conflicting prior hash/representation/authenticity qualifications; no new Tín confirmation. | ACCEPT |"
+    },
+    {
+      "id": "E6",
+      "issues": [
+        "B5A_AI3_SUBTYPE_DOWNGRADES",
+        "B5B_AI15_OBSERVED_DOWNGRADES"
+      ],
+      "decision": "Retain18 unconfirmed recommendations separately and conservative HOLDs;0 active dependencies; no approval/adjudication of suggestions.",
+      "giang_disposition": "ACCEPT",
+      "source_document_line_verbatim": "| E6 | Retain18 unconfirmed recommendations separately and conservative HOLDs;0 active dependencies; no approval/adjudication of suggestions. | ACCEPT |"
+    },
+    {
+      "id": "E7",
+      "issues": [
+        "B6A_OBF18_A2_SCOPE",
+        "B6B_56_ACTIVE_18_CONTROLS"
+      ],
+      "decision": "Accept provisional-origin candidate-only OBF18 subset56 with58HOLD/26DISABLED/2NA preserved; no frozen/contextual promotion.",
+      "giang_disposition": "ACCEPT",
+      "source_document_line_verbatim": "| E7 | Accept provisional-origin candidate-only OBF18 subset56 with58 HOLD/26 DISABLED/2 NA preserved; no frozen/contextual promotion. | ACCEPT |"
+    },
+    {
+      "id": "E8",
+      "issues": [
+        "X3_COMPACTION_INPUT_HISTORY"
+      ],
+      "decision": "Accept factual verified-baseline recovery qualification; preserve actual blank and exact reconstructed verbose snapshots.",
+      "giang_disposition": "ACCEPT",
+      "source_document_line_verbatim": "| E8 | Accept factual verified-baseline recovery qualification; preserve actual blank and exact reconstructed verbose snapshots. | ACCEPT |"
+    }
+  ],
+  "preserved_qualifications": {
+    "historical_frozen_pin_mismatch": true,
+    "historical_M9E_FAIL": 2,
+    "historical_TC_ABB_setup_ERROR": 1,
+    "Tin_historical_hash_and_version_limitations": true,
+    "AI18_new_Tin_confirmation_verified": false,
+    "OBF18_historical_lifecycle": "v2/provisional",
+    "compaction_verified_reconstruction_qualification_retained": true,
+    "complete_historical_certification": "PIN_BLOCKED"
+  },
+  "focused_release_test_results": {
+    "PASS": 106,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "focused_test_evidence": [
+    {
+      "suite": "test_obf53_compaction.py",
+      "command": "C:\\Users\\pc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 -m unittest discover -s tests -p test_obf53_compaction.py -v",
+      "exit_code": 0,
+      "PASS": 19,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0,
+      "log_sha256": "43426a8fd94fcd9d5efc6fb7429f33f59be81ed651ec043bdffcb1f26938352c"
+    },
+    {
+      "suite": "test_obf53_prerelease.py",
+      "command": "C:\\Users\\pc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 -m unittest discover -s tests -p test_obf53_prerelease.py -v",
+      "exit_code": 0,
+      "PASS": 29,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0,
+      "log_sha256": "61c171fc0f5ffa0328655fea845ba49b85df788f0a43c46d1697ec1bf9dc5541"
+    },
+    {
+      "suite": "test_obfuscation_detector.py",
+      "command": "C:\\Users\\pc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 -m unittest discover -s tests -p test_obfuscation_detector.py -v",
+      "exit_code": 0,
+      "PASS": 58,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0,
+      "log_sha256": "ab12ffe042e261e32c21de8c884bc9da57bb49b899f493e171b298a63f78d7cc"
+    }
+  ],
+  "CLI_smoke_results": [
+    {
+      "name": "real_evidence",
+      "input_sha256": "dc5b33b19939c058ef6e0e88aa8d961fe9d88dd8b4b0e24330c2e8e0b546eeec",
+      "input_rows": 12,
+      "candidate_records": 41,
+      "matched_positions": 15,
+      "technical_sources": 12,
+      "technical_positions": 14,
+      "technical_variant_mappings": 66,
+      "non_active_mapping_activation_count": 0,
+      "collision_mapping_activation_count": 0
+    },
+    {
+      "name": "bounded_all53_guard_probe",
+      "input_sha256": "7acb6ce480adce880de5f248b2ea62fe493eac971b791eabe18b4ef278df7b1e",
+      "input_rows": 53,
+      "candidate_records": 152,
+      "matched_positions": 53,
+      "technical_sources": 47,
+      "technical_positions": 47,
+      "technical_variant_mappings": 257,
+      "non_active_mapping_activation_count": 0,
+      "collision_mapping_activation_count": 0
+    }
+  ],
+  "default_runtime": {
+    "mode": "v1",
+    "mask_policy": "historical",
+    "default_runtime_authorized": false,
+    "unchanged": true
+  },
+  "documentation_registration": {
+    "path": "docs/rules/obf53_prerelease.md",
+    "sha256": "8c00ac977085a98f5b0efa167018cee98e51971e95f411d91bf004989e271446",
+    "original_prefix_preserved": true
+  },
+  "outputs": [
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_24_10\\G2_OBF53_SCOPED_TECHNICAL_RELEASE_20261024_v1\\OBF53_SCOPED_TECHNICAL_RELEASE_REPORT.md",
+      "filename": "OBF53_SCOPED_TECHNICAL_RELEASE_REPORT.md",
+      "sha256": "ac4c8719f5baa05779c0e36171cbff536f9064c3ce8039896627991c400d36fd",
+      "bytes": 6601
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_24_10\\G2_OBF53_SCOPED_TECHNICAL_RELEASE_20261024_v1\\OBF53_SCOPED_TECHNICAL_RELEASE_QA.json",
+      "filename": "OBF53_SCOPED_TECHNICAL_RELEASE_QA.json",
+      "sha256": "c5a42c4b12d1a8edf49aaf76a6feb070fdf977aa8ec83f6e13cc461f4292aa29",
+      "bytes": 2419626
+    }
+  ],
+  "governance": {
+    "resource_and_authority_hashes_not_rewritten": true,
+    "source_candidate_release_flags_not_promoted": true,
+    "no_Human_contextual_or_benchmark_approval": true,
+    "no_stage_F_G_H_I_J_authorization": true,
+    "no_default_activation": true,
+    "no_legacy_deletion": true,
+    "no_git_commit_push": true,
+    "G2_milestone": "IN_PROGRESS"
+  },
+  "self_hash_policy": "Manifest self-hash excluded to avoid recursion; external final verification records exact SHA-256.",
+  "preservation_summary": {
+    "approved_bindings_unchanged": true,
+    "authorized_documentation_append_only": true,
+    "all_other_protected_files_unchanged": true,
+    "protected_non_documentation_count": 372
+  }
+}
