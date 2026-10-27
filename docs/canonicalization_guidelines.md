@@ -140,6 +140,27 @@ Ngoại lệ:
 
 Ngoài span được chuẩn hóa, khoảng trắng và nội dung phải được bảo toàn.
 
+### Rule 04a — Human-Approved Whitespace Correction (08/10/2026)
+
+**Phạm vi ngoại lệ của Rule 04:** Trong quá trình Human Review/Secondary Validation, reviewer có thể thay chuỗi nhiều ASCII spaces liên tiếp giữa các lexical tokens bằng **một ASCII space** chỉ khi xác nhận đó là lỗi định dạng không mang ý nghĩa ngôn ngữ. Đây không phải thao tác Technical Preprocessing mặc định.
+
+Điều kiện áp dụng:
+
+1. Giữ nguyên lexical content, intended meaning, harmful cues và ground-truth label; không tự ý paraphrase hoặc sửa punctuation.
+2. Không tự động collapse mọi whitespace; không tự tách/ghép tokens, không thay đổi approved cohesive spans, không sửa spacing có chủ đích hoặc trường hợp chưa rõ đó là non-standard linguistic phenomenon hay formatting noise.
+3. Với trường hợp chưa chắc, giữ nguyên để Human Review/adjudication; không áp dụng correction ngầm.
+4. Phải có audit trail: `source_id`, raw/preprocessed text, canonical text trước và sau correction, loại/vị trí whitespace, reviewer, lý do và final decision. Các chỉnh sửa sau này phải được phê duyệt trước khi freeze Canonical Reference.
+5. Không ghi đè Raw ViHSD, Final Canonical Pilot 200 đã freeze hoặc các artifacts review lịch sử. Rule 04 hiện hành tiếp tục áp dụng cho mọi trường hợp ngoài ngoại lệ này.
+
+**Hai trường hợp lịch sử Giang đã xác nhận chủ động sửa trong Final Canonical Pilot 200:**
+
+| `source_id` | Whitespace correction đã xác nhận | Giới hạn xác nhận |
+| --- | --- | --- |
+| `test_004222` | Chuỗi 3 spaces giữa các lexical tokens được đưa về 1 space | Không suy diễn rằng những chỉnh sửa canonical khác trong câu đều thuộc Rule 04a |
+| `test_004635` | Các chuỗi 2–3 spaces giữa lexical tokens được đưa về 1 space | Không suy diễn những thay đổi lexical khác thuộc Rule 04a |
+
+Quyết định mới chỉ mở rộng **ngoại lệ Human-Approved** và không thay đổi quy tắc Canonical/Perturbed Benchmark, frozen operators hay cơ chế Human Review eligibility. Giữ audit trail để tái lập và minh bạch phương pháp.
+
 ### Rule 05 — Only Normalize Supported Forms
 
 Một lexical span chỉ được chuẩn hóa khi đáp ứng đầy đủ:
