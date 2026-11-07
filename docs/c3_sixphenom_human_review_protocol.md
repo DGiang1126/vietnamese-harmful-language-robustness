@@ -17,6 +17,8 @@ Nguồn methodology cho linguistic checklists chỉ gồm sáu rulebooks:
 - [Elongation](rules/elongation.md).
 - [Spacing Manipulation](rules/spacing.md).
 
+Riêng Raw → Canonical input gate được làm rõ bởi [Canonicalization Rule 06a](canonicalization_guidelines.md#rule-06a--controlled-semantic-equivalent-expansion-for-ambiguous-slang), addendum `Rule06a-v1` ngày 2026-10-29 do Giang xác nhận (xem §6.1). Đây không phải rulebook phenomenon mới, sign-off riêng của Tín/giảng viên hoặc authorization thực hiện Stage I/J.
+
 Workflow tham khảo M9E qua [review preparation](../scripts/prepare_obfuscation_m9e_review_data.py), [reconciliation/adjudication preparation](../scripts/prepare_obfuscation_m9e_adjudication.py) và [finalization](../scripts/m9e_finalize_obfuscation.py): reference columns bất biến, decisions ban đầu trống, hai review được đối chiếu, disagreement cần joint decision, final eligible set chỉ giữ rows đã duyệt. Không chuyển các tiêu chí riêng của Obfuscation như MASK/LEET/SEP, lexical-review gate hoặc historical reuse sang sáu phenomena này.
 
 Đây là tài liệu hướng dẫn đợt review tương lai. Tài liệu không sửa rulebook, implementation, detector, config hoặc frozen data; không thực hiện review actual candidates hay model inference.
@@ -142,6 +144,25 @@ Nguồn: Teencode §§4, 11–14; Abbreviation §§4, 8–10, 12–15; Missing D
 
 Không dùng một chuẩn naturalness hay lexical uniqueness chung cho cả sáu phenomena. Đặc biệt, approved shorthand `được → dc` vẫn là Abbreviation khi đã review/freeze theo rulebook; output không dấu tự nó không chứng minh mixed transformation. Elongation được phép tăng expressive emphasis nếu core meaning và label giữ nguyên.
 
+### 6.1. Stage J với semantic-equivalent canonical expansions — Rule06a-v1, 2026-10-29
+
+Đây vẫn là **occurrence-level Stage J protocol**, không phải Stage I canonical review. Ngoại lệ [Rule 06a](canonicalization_guidelines.md#rule-06a--controlled-semantic-equivalent-expansion-for-ambiguous-slang) chỉ cho phép Stage I chấp nhận một evidence-supported semantic-equivalent expansion khi không xác lập được exact literal author wording; không miễn meaning/harmfulness/label preservation.
+
+1. Stage J chỉ nhận **Canonical References đã được Stage I phê duyệt**. Canonical Draft, lexical mapping APPROVE hoặc structural QA không đủ thay Stage I.
+2. Stage I acceptance phải trace được Raw → selected canonical sentence, evidence/provenance, alternatives, actual Human decision và restrictions theo Rule 06a. Dẫn sidecar/reference như immutable lineage; không tự thêm cột hay reviewer input vào schema §4.
+3. Stage J review **actual canonical → perturbed occurrence** tại đúng source/position/variant, không review lại lexical mapping chung thay cho occurrence.
+4. Reviewer xét selected canonical meaning và, khi cần, original raw intent/canonicalization evidence. Không cần biết đúng literal words tác giả định viết, nhưng phải bảo vệ được semantic/contextual compatibility và intended meaning của occurrence; không suy author intent thành verified fact.
+5. Perturbed sentence phải giữ intended meaning, target/person/group, relevant harmful cues, harmfulness/profanity intensity và original label. Phân biệt expressive emphasis được rulebook cho phép với thay đổi harmful/profanity interpretation; ngoại lệ canonicalization không nới lỏng checklist riêng của phenomenon.
+6. Common slang surface có nhiều plausible expansions **không tự động invalid** chỉ vì chưa biết exact expansion; ambiguity về literal wording khác ambiguity về meaning/label.
+7. Common slang surface cũng **không tự động safe** vì mapping đã lexical APPROVED hoặc Stage I đã chấp nhận canonical. Lexical APPROVE không cấp case adaptation, unrestricted contextual perturbation hay official release; giữ exact case/HOLD authorities.
+8. Nếu ambiguity tạo materially different meanings, profanity interpretation hoặc label risk không giải quyết được, dùng đúng existing `uncertain` / `rejected` occurrence decisions theo §§5, 7.2 và rulebook; không đưa unresolved occurrence vào eligible set. Các rule yêu cầu reject vì không bảo đảm label vẫn nguyên hiệu lực.
+9. **Phát hiện và công bố potential label collisions:** đối chiếu các actual generated texts; khi identical perturbed text đến từ differently labeled sources, giữ source IDs, labels, canonical references và raw/canonicalization evidence để kiểm tra. Ghi vấn đề qua reason và linked audit record, không đổi decision enums/schema. Không tự chấp nhận các contradictory labeled outputs vào official benchmark khi collision chưa được giải quyết; không relabel, sửa reference hoặc tự chọn một source để che collision. Bổ sung này không đặt text-normalization/dedup/tie-break algorithm mới.
+10. Stage J không được retroactively legitimize một Stage I canonicalization không hợp lệ. Ghi reference/lineage issue và giữ finalization chờ xác minh upstream theo §§4, 9–12; không tự sửa canonical, label hoặc frozen Human decisions tại Stage J.
+
+Stage I Raw → Canonical fidelity và Stage J Canonical → Perturbed fidelity là **hai validation gates độc lập**; cả hai vẫn tách khỏi lexical mapping validity và official benchmark release/eligibility. Không tự normalize mọi slang, chọn expansion theo label đơn lẻ hoặc tăng coverage/model performance. Không sửa frozen Pilot200 hoặc chạy official review chỉ vì addendum này được ghi vào tài liệu.
+
+Giữ nguyên Part 1: review tất cả candidate occurrences trước Stable Hash; sau Human Validation chỉ chọn một physical position cho mỗi `(source_id, phenomenon)`, giữ mọi Human-approved valid variants tại position đó; không Cartesian expansion giữa positions và không model-performance-driven selection. Bốn reviewer-editable fields, review IDs, independent reviewer procedure và existing decisions không đổi.
+
 ## 7. Per-Phenomenon Review Checklist
 
 ### 7.1 Teencode
@@ -164,7 +185,7 @@ Nguồn: [abbreviation.md](rules/abbreviation.md), §§1–5, 7–18, 23.
 - **Eligibility/resource/unit:** canonical token hoặc lexical multi-token span phải nằm trong reviewed/frozen abbreviation mapping. Cả hai unit được phép; một multi-token span là một transformation unit. Variant phải là shortening/compression được resource cho phép; không tự xóa ký tự tùy ý.
 - **Structural boundary:** `S(variant)` phải là subsequence đúng thứ tự của `S(canonical)` và giữ initial anchor, đồng thời không thuộc deterministic phenomenon khác. Variant ngắn hơn chưa đủ: `không → hong` mất initial anchor nên không thuộc Abbreviation. Structural normalization chỉ dùng so taxonomy, không thay reference/model input.
 - **Missing Diacritics distinction:** `không → ko` và `được → dc / đc` là shorthand mappings nếu đã review/freeze, không loại chỉ vì output không dấu. `không → khong` là systematic diacritic removal, thuộc Missing Diacritics (§8).
-- **Context/expansion:** nếu abbreviation có nhiều expansions, context phải disambiguate rõ canonical meaning. Variant một ký tự như `k` được phép khi mapping đã freeze, context đủ rõ, meaning và label giữ nguyên (§§9–10). Không đặt yêu cầu độ dài tối thiểu hay frequency threshold mới.
+- **Context/expansion:** nếu abbreviation có nhiều expansions, context phải xác lập semantic/contextual compatibility với **selected, Stage-I-approved canonical meaning** (§§9–10). Với Rule 06a/§6.1, không đòi biết exact literal author wording, nhưng intended meaning, harmfulness/profanity intensity và label vẫn phải được bảo vệ; common surface không tự là lý do reject hoặc approval. Variant một ký tự như `k` được phép khi mapping đã freeze, context đủ rõ, meaning và label giữ nguyên. Không đặt yêu cầu độ dài tối thiểu hay frequency threshold mới; nếu semantic/label preservation không xác lập được thì vẫn `uncertain / rejected` theo rule tương ứng.
 - **Meaning/label:** không đổi target/polarity, xóa harmful cue, thêm meaning hoặc tạo interpretation khác đáng kể. Chưa chắc meaning ghi `uncertain`; có nguy cơ đổi label hoặc quá mơ hồ đến mức không bảo đảm label thì `rejected` (§§12.8, 13–14).
 - **Invalid/boundary cases:** structure-breaking social spelling thuộc Teencode; pure stripping thuộc Missing Diacritics; typing-error operator, symbol/separator masking và whitespace-only merge thuộc phenomena tương ứng. Arbitrary deletion ngoài frozen mapping không hợp lệ; ambiguous expansion xử lý `uncertain / rejected` theo §§10, 12.7.
 - **Occurrence integrity:** mỗi preview chỉ thay đúng một token/span, giữ nguyên các positions khác theo §16; capitalization khi phù hợp theo §11. Không kết hợp spans trong cùng Part 1 preview.
@@ -339,6 +360,12 @@ Final Human-Validated rows
 Builder chọn đúng một eligible physical position cho mỗi `(source_id, phenomenon)`, sau đó giữ các Human-Approved valid variants tại position đó. Với Keyboard và Spacing, selection không tách theo subtype; nhiều subtype/alternative rows cùng span vẫn là một physical position. Mỗi emitted sentence chỉ dùng một operation/subtype.
 
 Phần selection tuân theo [Master Pipeline, Stage J](master_pipeline.md#16-stage-j--part-1-single-position-robustness); linguistic eligibility và variants vẫn theo đúng sáu rulebooks. Protocol không bổ sung selection algorithm, fallback rule, Severity design hoặc resource expansion.
+
+### TC/ABB v8 opt-in — giữ riêng contextual và operational decisions
+
+Đối với TC/ABB v8 opt-in, Final Human-Validated Set giữ nguyên Stage J `final_decision`, reviewer provenance và exact occurrence. Sau contextual review, adapter xác minh independent mapping authority và áp same-phenomenon arbitration. Independent eligible component được ưu tiên trước phrase. Các phrase còn lại được xét theo độ dài giảm dần rồi `(start_char,end_char,position_id)` tăng dần. Mọi distinct approved variants cùng parent được giữ, với suppression reasons và winner IDs ở operational audit riêng.
+
+Freeze final operational eligible pool từ các occurrences Stage J eligible và arbitration KEEP, rồi truyền pool đã freeze vào unchanged `part1-v1` builder. E, pool hashes, selected span và source exclusions được báo cáo riêng. E=0 được ghi nhận trước selection. Xem [Controlled Perturbation Generation Protocol](master_pipeline.md#controlled-perturbation-generation-protocol) để đối chiếu thứ tự G02 và witness. Nguồn addendum SHA-256 `e4a71fffc5a21e1cf781d55f24e5215e3708e483e76c466cf01d85fbc1206dca`. Việc nối official Stage J và freeze dataset còn cần verification và authority riêng.
 
 ## 13. Prohibited Information During Review
 

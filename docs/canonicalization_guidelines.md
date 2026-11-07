@@ -63,6 +63,8 @@ Không tự nghĩ ra normalized form chỉ vì cách diễn giải đó có vẻ
 
 **Lưu ý:** Một mapping xuất hiện trong ViLexNorm không mặc định là quy tắc thay thế đúng cho mọi ngữ cảnh trong ViHSD.
 
+Ngoại lệ có kiểm soát cho việc chọn expansion của slang đa nghĩa được quy định tại **Rule 06a (`Rule06a-v1`, 2026-10-29)**. Ngoại lệ không cho phép tự thay normalized form bằng từ đồng nghĩa: phải có linguistic/contextual evidence và Stage I Human Validation; original corpus pair vẫn được ghi nguyên văn, không được diễn giải lại thành bằng chứng về đúng literal wording của tác giả.
+
 ## 3. Canonicalization Rules
 
 ### Rule 01 — Preserve Original Meaning
@@ -77,6 +79,8 @@ Không được:
 - Tự bổ sung thông tin không có trong Raw Text.
 - Paraphrase câu sang một cách diễn đạt khác.
 - Tự thay đổi nhãn CLEAN / OFFENSIVE / HATE của ViHSD.
+
+Theo Rule 06a, chưa biết chính xác **literal expansion** người viết định dùng không đồng nghĩa chưa xác lập được **semantic/communicative intent**. Chỉ có thể chấp nhận semantic-equivalent expansion khi đủ căn cứ và Human xác nhận mọi điều kiện bảo toàn ở trên; không nới lỏng meaning, harmfulness/profanity intensity hoặc label, và không cho phép unrestricted paraphrasing.
 
 ### Rule 02 — Preserve Original Sentence Structure
 
@@ -174,6 +178,8 @@ Chỉ thay thế đúng token/span được xác định, không replace tùy ti
 
 **Nếu không có mapping hoặc không đủ căn cứ để xác định nghĩa thì giữ nguyên span gốc.**
 
+Rule 06a chỉ mở ngoại lệ cho uncertainty về exact author wording, không miễn yêu cầu đủ căn cứ về nghĩa/ngữ cảnh. Matching initials hoặc chỉ có một normalized corpus pair không đủ chứng minh semantic equivalence. Thiếu exact wording tự nó không còn là lý do tự động loại nếu semantic fidelity có thể được bảo vệ; nếu nghĩa, harmfulness hoặc label còn không bảo đảm thì vẫn giữ `AMBIGUOUS`.
+
 Không cố chuẩn hóa tất cả non-standard forms chỉ để tạo ra một câu hoàn toàn chuẩn.
 
 ### Rule 06 — Ambiguous Abbreviations
@@ -212,6 +218,60 @@ Nếu chưa xác định chắc `vcc` có nghĩa gì:
 
 **Không được cố chuẩn hóa một từ chỉ để sau này có target phục vụ perturbation generation.**
 
+### Rule 06a — Controlled Semantic-Equivalent Expansion for Ambiguous Slang
+
+**Version:** `Rule06a-v1` — **2026-10-29**. **Decision authority:** Giang xác nhận ngoại lệ methodology này; không suy thành sign-off riêng của Tín hoặc giảng viên. Đây là cập nhật policy, không phải approval của bất kỳ mapping, source hay canonical reference cụ thể nào.
+
+Rule 06 được giữ nguyên làm conservative default. Rule 06a chỉ thay yêu cầu phải khôi phục đúng literal expansion khi raw abbreviation/slang có nhiều plausible expansions nhưng có đủ linguistic/contextual evidence để bảo vệ **semantic equivalence**. Selected expansion không cần trùng chính xác các từ tác giả thực sự định viết; không được ghi cách chọn này thành verified author intent hoặc unrestricted paraphrase. Nếu vẫn không bảo vệ được semantic fidelity thì Rule 06 tiếp tục áp dụng.
+
+#### Điều kiện chấp nhận — phải đồng thời đáp ứng
+
+1. Expansion là một interpretation plausible, có evidence cho observed slang và phù hợp context; không chỉ suy từ initials hoặc corpus normalization pair.
+2. Giữ communicative intent và essential semantic content của Raw; không tự thêm/bớt một thông điệp hoặc suy đoán nội dung chưa có căn cứ.
+3. Giữ nguyên target/person/group được nói đến và các quan hệ nghĩa liên quan.
+4. Giữ relevant harmful-language cues, harmfulness và relevant profanity intensity; cùng label không tự chứng minh mức độ tục tĩu/công kích tương đương.
+5. Giữ original ground-truth label `CLEAN / OFFENSIVE / HATE`, không relabel để hợp thức hóa expansion và không lấy label làm lý do duy nhất để chọn nó.
+6. Giữ sentence structure và mọi unaffected spans, punctuation, case, whitespace theo Rules 02–04a; chỉ xử lý đúng ambiguous lexical span, không tự reformat hoặc áp automatic whitespace normalization.
+7. **Stage I Human Canonicalization phải validate Raw → selected canonical sentence** trước khi chốt Final Canonical Reference, theo quy trình review/secondary validation hiện hành. Lexical mapping APPROVE hoặc Canonical Draft không thay gate này.
+8. Lưu unresolved alternatives, evidence/provenance, reviewer reasoning, residual ambiguity và restrictions trong audit trail; tách uncertainty về literal wording khỏi uncertainty về meaning/harmfulness/label.
+9. Không chọn expansion chỉ để tăng canonical-target coverage, tạo thêm perturbations hoặc đạt expected model performance.
+10. Nếu semantic hoặc label preservation không thể được biện minh, giữ span/source `AMBIGUOUS`, ghi phần chưa chắc và không force normalization thành Final Canonical.
+
+Không tự động áp dụng ngoại lệ cho mọi occurrence của `vcl`, `vc`, `vl`, `đme`, `dcm` hay slang khác. Lexical validity, Stage I semantic fidelity, Stage J contextual fidelity và official benchmark release/eligibility là các việc riêng. Lexical APPROVE không tự cấp case adaptation hoặc contextual perturbation không giới hạn; historical exact-case/HOLD restrictions vẫn giữ nguyên.
+
+#### Ví dụ — chỉ minh họa, không phải quyết định review
+
+Raw giả định: `cute vcl`.
+
+Original label giả định: `CLEAN (0)`.
+
+Hai canonical candidates để thảo luận:
+
+- `cute vãi cả luôn`
+- `cute vãi chưởng luôn`
+
+Đây là **candidate hypotheses**, không phải automatically accepted Canonical References, verified Test samples, attested expansions trong nguồn cụ thể hoặc verified literal meanings của tác giả. Stage I phải xét evidence và toàn câu để xác nhận message, relevant slang/profanity intensity, harmful cues và original label có thật sự được giữ hay không; **không suy validity chỉ từ label=0**.
+
+Nếu cả hai vẫn equally plausible, giữ cả hai làm alternatives trong audit. Nếu chọn một, chỉ Stage I mới được xác nhận lựa chọn có đủ justification theo mười điều kiện trên; không tự đặt tie-breaker để ép chọn. Nếu chưa bảo vệ được một lựa chọn thì chưa chốt final canonical. **Vẫn chỉ một Final Canonical Reference cho mỗi source** theo hợp đồng hiện hành; không tự duplicate source thành hai official canonical references nếu chưa có authorization riêng.
+
+#### Stage I audit trail — proposed additive contract
+
+Dùng một versioned sidecar liên kết với original source/canonical-review record, hoặc documented optional fields. Các tên bên dưới là đề xuất metadata, **không phải schema/cột đã được triển khai hoặc review decisions đã tồn tại**:
+
+| Nhóm thông tin | Nội dung phải truy vết |
+| --- | --- |
+| Source linkage | `source_id`, `source_split`, reference/version của source và canonical review; original raw text, original label và encoding không đổi. |
+| Ambiguous span | Nguyên văn ambiguous original span và locator trong source; giữ raw/preprocessed distinction theo lineage hiện hành. |
+| Candidate hypotheses | Danh sách candidate canonical expansions; evidence IDs, original corpus pair/context, provenance và limitations của từng phương án. |
+| Selection | Selected expansion và selected canonical sentence nếu có; để trống khi chưa chọn/validate, không điền final từ proposal tự động. |
+| Semantic justification | Communicative intent, essential content, target/person/group preservation; ghi rõ exact wording chưa xác minh dù semantic equivalence có thể được chấp nhận. |
+| Harmfulness/label assessment | Harmful cues, relevant profanity intensity/harmfulness và label-preservation assessment riêng; không dùng label làm bằng chứng thay cho semantic assessment. |
+| Human decision | Reviewer identity, actual review decision/date và reference của secondary validation/adjudication thực sự đã làm nếu quy trình yêu cầu; không fabricate reviewed statuses, ngày hoặc người ký. |
+| Residual ambiguity | Alternatives chưa loại được, uncertainty còn lại, restrictions và lý do chấp nhận/không chấp nhận chúng. |
+| Final canonical linkage | `final_canonical_status` theo workflow/schema hiện hành, final-reference pointer nếu đã xác nhận và `policy_version = Rule06a-v1`; không tạo decision enum mới. |
+
+Sidecar phải cho phép Stage J đọc lại Raw → Canonical evidence/restrictions mà không sửa historical Pilot200 CSV/workbook schemas, statuses hoặc records. Bổ sung này không hồi tố để đổi frozen Pilot200, Raw Test, Human decisions hay exact case/HOLD authorities; không tự reopen milestone. Chỉ mô tả review/audit contract cho lần áp dụng được authorize sau này, không thực hiện Stage I hoặc Stage J trong lần cập nhật documentation này.
+
 ### Rule 07 — Preserve Other Content
 
 - Giữ nguyên emoji và emoticon.
@@ -224,6 +284,8 @@ Nếu chưa xác định chắc `vcc` có nghĩa gì:
 ---
 
 ## 4. Quy trình triển khai — Pilot 200
+
+**Historical scope preserved:** quy trình, source IDs, schemas và decisions của frozen Pilot200 bên dưới giữ nguyên. Rule06a-v1 không viết lại lịch sử hoặc tự cho phép chạy lại Pilot200; review mới muốn dùng ngoại lệ phải có Stage I validation và additive audit trail riêng như Rule 06a, không coi các ô/status lịch sử là approval cho policy mới.
 
 ### Step 1 — Prepare Input
 

@@ -806,6 +806,19 @@ Với mỗi `(source_id, phenomenon)` được đưa vào official Part 1:
 5. **Không tạo Cartesian product** giữa các positions, không sinh tổ hợp biến đổi nhiều positions và không lựa chọn position/variant theo classifier predictions, confidence hoặc error rate.
 6. Nếu selected position không có valid Human-Approved variant, không tự ý dùng candidate chưa duyệt hoặc cherry-pick position khác sau khi nhìn model outputs; phải giải quyết bằng một fallback/exclusion rule deterministic, được ghi nhận và freeze **trước inference**.
 
+### TC/ABB v8 opt-in — operational eligible pool
+
+Phạm vi bổ sung là TC/ABB v8 opt-in. Nguồn là `R4_1_P2C_G02_METHODOLOGY_ADDENDUM_20261107.md`, SHA-256 `e4a71fffc5a21e1cf781d55f24e5215e3708e483e76c466cf01d85fbc1206dca`, theo owner policies G02-1…G02-6.
+
+1. Stage A giữ mọi match và overlap. Stage J quyết định contextual eligibility trên từng occurrence, với record Human và provenance được lưu nguyên văn.
+2. Theo từng `(source_id, phenomenon)`, gom các variant eligible có cùng physical parent `[start_char,end_char)` và stable `position_id`. Giữ các distinct surfaces và đầy đủ lineage nếu nhiều approvals cùng surface.
+3. Ưu tiên component chỉ khi có independent mapping authority và chính occurrence đó Stage J eligible. TC và ABB được xử lý riêng. Crossing single-word spans trái token invariant làm group fail closed, với witness trong audit. Whole-phrase authority chỉ áp cho span đã duyệt.
+4. Suppress phrase chồng eligible component cùng phenomenon với reason `ELIGIBLE_COMPONENT_PRIORITY` và suppressor IDs. Xét các phrase còn lại theo `(-(end_char-start_char), start_char, end_char, position_id)`. Giữ greedy khi disjoint, ghi `ELIGIBLE_LONGEST_PHRASE_PRIORITY` và winner IDs khi conflict. Dùng half-open intersection, nên hai span chạm biên được giữ riêng.
+5. Freeze `operational_final_eligible_pool = Stage_J_eligible_occurrences ∩ arbitration_KEEP` rồi gọi frozen builder. Lưu pre/post pool, digests, E trước/sau, original Stage J decisions, suppressions, provenance và source attrition. E=0 được audit trước selection.
+6. Giữ full SHA-256 của `source_id|phenomenon|part1-v1`, modulo E và đúng một physical parent với mọi distinct approved variants của parent đó. Pool được freeze trước hash, không có pruning sau selection hoặc cross-position Cartesian.
+
+Synthetic witness `SYN_POLICY_0` trên `khóc lóc` chọn phrase `[0,8)` với E=2 và component `[0,4)` với E=1 sau arbitration. Thay đổi E hoặc selected span được báo cáo như operational-pool drift khi so sánh experiment versions. Official Stage J connectivity và official dataset freeze cần evidence và authority riêng. Default v4, v7 và các phenomena khác tiếp tục dùng protocol baseline.
+
 ## Frozen Part 1 Position Selection — Stable Hash (`part1-v1`)
 
 Position selection chỉ được áp dụng tại **Part 1 builder**, sau Eligibility Detection và Human Validation. Eligibility Detector vẫn phải giữ toàn bộ candidate/eligible positions; detector **không được** áp dụng hash selection hoặc cắt xuống một position.

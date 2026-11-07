@@ -80,3 +80,7 @@
 
 # Preserve accepted frozen Part1 source bytes.
 /src/data/c3_part1_builder.py -text
+
+# Preserve accepted R4.1 methodology document bytes.
+/docs/c3_sixphenom_human_review_protocol.md -text
+/docs/master_pipeline.md -text
