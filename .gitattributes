@@ -77,3 +77,6 @@
 /tests/fixtures/tc_abb_wave2/historical_five_holds.csv -text
 /tests/fixtures/tc_abb_wave2/teencode_v2.yaml -text
 /tests/fixtures/tc_abb_wave2/wave2_approved_oracles.csv -text
+
+# Preserve accepted frozen Part1 source bytes.
+/src/data/c3_part1_builder.py -text
