@@ -113,18 +113,23 @@ def validate_logits(logits, expected_rows):
 
 
 class FrozenClassifier:
-    def __init__(self, manifest_path, model_id, *, frozen_root=None, device="cpu", batch_size=16, max_length=128):
+    def __init__(self, manifest_path, model_id, *, frozen_root=None, device="cpu", batch_size=16, max_length=128,
+                 use_fast=None):
         if not isinstance(batch_size, int) or isinstance(batch_size, bool) or batch_size < 1:
             raise InferenceError("Positive integer batch size required")
         if max_length != 128:
             raise InferenceError("Historical C1 max_length=128 must be preserved")
+        if use_fast is not None and type(use_fast) is not bool:
+            raise InferenceError("use_fast must be an explicit boolean or None")
+        if use_fast is None:
+            use_fast = model_id != "PhoBERT"
         folder, provenance = verify_checkpoint(manifest_path, model_id, frozen_root)
         import torch
         from transformers import AutoTokenizer, AutoModelForSequenceClassification, set_seed
         set_seed(42)
         config = json.loads((folder / "tokenizer_config.json").read_text(encoding="utf-8"))
         self.tokenizer = AutoTokenizer.from_pretrained(str(folder), local_files_only=True,
-                use_fast=model_id != "PhoBERT", trust_remote_code=False, **tokenizer_compat_kwargs(config))
+                use_fast=use_fast, trust_remote_code=False, **tokenizer_compat_kwargs(config))
         model, loading_info = AutoModelForSequenceClassification.from_pretrained(
             str(folder), local_files_only=True, trust_remote_code=False, output_loading_info=True)
         if any(loading_info.get(k) for k in ("missing_keys", "unexpected_keys", "mismatched_keys", "error_msgs")):
