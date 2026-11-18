@@ -3,6 +3,8 @@ from __future__ import annotations
 import re
 import hashlib
 import json
+import unicodedata
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
@@ -31,20 +33,70 @@ class MappingRule:
     authority_manifest_sha256: str = ""
 
 
-# Exact candidate scope, including reviewed canonical casing and unchanged A2
-# constraints. ABB scope includes the explicitly accepted 31st Wave2 candidate;
-# historical source_configuration_digest_sha256 remains the pre-compaction pin.
-CANDIDATE_SCOPE_DIGESTS = {
-    "teencode": "11f9e3b15f2ea1b76bf3f1a9246ea4465efe4c7047d6f387f396e27170559111",
-    "abbreviation": "8e4d40816e77c8875f0f97987d8cd0a8180c0f5b8797864a7e5bdc1cb268541f",
-}
 REPO_ROOT = Path(__file__).resolve().parents[2]
-AUTHORITY_MANIFEST_PATH = "data/manifests/g2/tc_abb_candidate_authority_v3.json"
-AUTHORITY_SCHEMA = "g2-tc-abb-candidate-authority-v3"
-AUTHORITY_METADATA_DIGESTS = {
-    "teencode": "0d72e5f41dbd18dba5f03a969b7408cd964425ac2df9e25f9baf5e3a75602234",
-    "abbreviation": "02ebae5bce0172c253ec5e76021ae7b2629d26de4f2f7228c0125a4277c83b3a",
+# Closed candidate contracts: no wildcard versions or external authority lookup.
+# Historical source hashes inside manifests remain lineage pins.
+CANDIDATE_PROFILES = {
+    ("v3", "candidate"): {
+        "path": "data/manifests/g2/tc_abb_candidate_authority_v3.json",
+        "schema": "g2-tc-abb-candidate-authority-v3",
+        "scope_digests": {
+            "teencode": "11f9e3b15f2ea1b76bf3f1a9246ea4465efe4c7047d6f387f396e27170559111",
+            "abbreviation": "8e4d40816e77c8875f0f97987d8cd0a8180c0f5b8797864a7e5bdc1cb268541f"},
+        "metadata_digests": {
+            "teencode": "0d72e5f41dbd18dba5f03a969b7408cd964425ac2df9e25f9baf5e3a75602234",
+            "abbreviation": "02ebae5bce0172c253ec5e76021ae7b2629d26de4f2f7228c0125a4277c83b3a"}},
+    ("v4", "candidate"): {
+        "path": "data/manifests/g2/tc_abb_candidate_authority_v4.json",
+        "schema": "g2-tc-abb-candidate-authority-v4",
+        "scope_digests": {
+            "teencode": "2a3f5144ec8d06bfbb2d4e29cc4cec73de0395c888853bab32bc348353143b0f",
+            "abbreviation": "2781f8a73fe683ff1cee33d7294e7344957e4d538f8fc6f576a697c93bf3439f"},
+        "metadata_digests": {
+            "teencode": "0d72e5f41dbd18dba5f03a969b7408cd964425ac2df9e25f9baf5e3a75602234",
+            "abbreviation": "519ad43f901c50089077b04e994702f98f3b8275ecb39a1804554aa547e887e2"}},
+    ("v5", "candidate"): {
+        "path": "data/manifests/g2/tc_abb_candidate_authority_v5.json",
+        "schema": "g2-tc-abb-candidate-authority-v5",
+        "scope_digests": {
+            "teencode": "3577dc1093cae02af0cadfebc7b4d014dd283b843c97698869071aba571de9c1",
+            "abbreviation": "1b5296c47e31557b761437bd612739418a8aae89514f4ba3f3b5e4771c5cf325"},
+        "metadata_digests": {
+            "teencode": "0d72e5f41dbd18dba5f03a969b7408cd964425ac2df9e25f9baf5e3a75602234",
+            "abbreviation": "fbe9a01e09fdf529bd6fd02d5dda08c69eb02414d55c342986f3329ffcee317a"}},
+    ("v6", "candidate"): {
+        "path": "data/manifests/g2/tc_abb_candidate_authority_v6.json",
+        "schema": "g2-tc-abb-candidate-authority-v6",
+        "scope_digests": {
+            "teencode": "fbe4bace99a43f5c8923fe158ef69972dfac18f40b908bea2c218d778c9b491f",
+            "abbreviation": "4d11b5d4b5ebb03bc7c29d3b2bda94b189b64b89aa8e52b73bb72f45b1f88634"},
+        "metadata_digests": {
+            "teencode": "0d72e5f41dbd18dba5f03a969b7408cd964425ac2df9e25f9baf5e3a75602234",
+            "abbreviation": "ed853244755e271481a682ad9f8bc4010a3a1cf120ebb1ba012e391fa2e1c6d0"}},
+    ("v7", "candidate"): {
+        "path": "data/manifests/g2/tc_abb_candidate_authority_v7.json",
+        "schema": "g2-tc-abb-candidate-authority-v7",
+        "scope_digests": {
+            "teencode": "a9bc05ea8a8918761fd66cb80ef289429672d405129bb06cd3abdf62a29696f0",
+            "abbreviation": "dbab6e22304a1b9e9dae81a4568699997b290e0fa6ea7e974a3df76028c6d46d"},
+        "metadata_digests": {
+            "teencode": "f9a928d5d4258457548f7e6fa19aa24a29dc0fdd14972c7cd1ad5f8fa23cafb6",
+            "abbreviation": "9484757446b48ea8215bc4a9f1ed5704bb8987d8d4ab69e3ef3d99a6bf19120d"}},
+    ("v8", "candidate"): {
+        "path": "data/manifests/g2/tc_abb_candidate_authority_v8.json",
+        "schema": "g2-tc-abb-candidate-authority-v8",
+        "extension_sha256": "1ad0639105fb664dc88a23629c0377c39dec312c9964dc7a306323592c9c1607",
+        "scope_digests": {
+            "teencode": "f8e70ee8053a862d821d31559b6e3e8a13bcb639f2f38f07f6db3f71d6dd0d76",
+            "abbreviation": "9b5008fd34c07730da2836fa76139fd55a5f678d852a0c1b478f36039b576145"},
+        "metadata_digests": {
+            "teencode": "7bf672d1b30af9d39f453df87d4c213b7b3fef0c4a758936f02c3101eddc8352",
+            "abbreviation": "dfc1516de2e4e289579cdc9afc281c480a563c1f21aa0a9ae45408a2e27e0fca"}},
 }
+AUTHORITY_MANIFEST_PATH = CANDIDATE_PROFILES[("v4", "candidate")]["path"]
+AUTHORITY_SCHEMA = CANDIDATE_PROFILES[("v4", "candidate")]["schema"]
+CANDIDATE_SCOPE_DIGESTS = CANDIDATE_PROFILES[("v4", "candidate")]["scope_digests"]
+AUTHORITY_METADATA_DIGESTS = CANDIDATE_PROFILES[("v4", "candidate")]["metadata_digests"]
 _SCOPE_FIELDS = ("identities", "case_decisions", "holds", "historical_excluded_mapping_ids",
                  "blocked_wave2_ids", "contextual_eligibility", "release_authorized")
 
@@ -76,12 +128,14 @@ def _load_candidate_authority(config):
     """
     _authority_require(set(config) == {"version", "status", "phenomenon", "provenance",
                                       "authority_manifest", "mappings"}, "Expected compact candidate YAML")
+    profile = CANDIDATE_PROFILES.get((config.get("version"), config.get("status")))
+    _authority_require(profile is not None, "Unsupported candidate profile")
     ref = config["authority_manifest"]
     _authority_require(isinstance(ref, dict) and set(ref) == {"path", "sha256"}, "Invalid authority reference")
     name, digest = ref["path"], ref["sha256"]
     # A single canonical POSIX relative locator also rejects drives, UNC paths,
     # backslashes, traversal, aliases and references to other production files.
-    _authority_require(name == AUTHORITY_MANIFEST_PATH, "Unsafe or unexpected authority path")
+    _authority_require(name == profile["path"], "Unsafe or unexpected authority path")
     _authority_require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), "Invalid authority SHA-256")
     root = REPO_ROOT.resolve()
     path = (root / name).resolve()
@@ -93,13 +147,15 @@ def _load_candidate_authority(config):
                            parse_constant=_reject_json_constant)
     expected_keys = {"schema_version", "resource_version", "resource_status", "release_authorized",
                      "contextual_eligibility", "historical_release_id", "resources"}
+    if config["version"] == "v8":
+        expected_keys.add("v8_scope")
     _authority_require(isinstance(authority, dict) and set(authority) == expected_keys, "Invalid authority schema fields")
-    _authority_require(authority["schema_version"] == AUTHORITY_SCHEMA and authority["resource_version"] == "v3"
+    _authority_require(authority["schema_version"] == profile["schema"] and authority["resource_version"] == config["version"]
                        and authority["resource_status"] == "candidate" and authority["release_authorized"] is False
                        and authority["contextual_eligibility"] == "NOT_ESTABLISHED"
                        and authority["historical_release_id"] == "G2_RESOURCES_V2_20261018_R1", "Invalid authority schema/lifecycle")
     resources = authority["resources"]
-    _authority_require(isinstance(resources, dict) and set(resources) == set(AUTHORITY_METADATA_DIGESTS),
+    _authority_require(isinstance(resources, dict) and set(resources) == set(profile["metadata_digests"]),
                        "Authority phenomenon scope mismatch")
     all_ids = set()
     fields = set(_SCOPE_FIELDS) | {"provenance", "source_yaml_sha256", "source_configuration_digest_sha256",
@@ -116,25 +172,43 @@ def _load_candidate_authority(config):
                            and len(set(triples)) == len(triples), "Duplicate identity or wrong phenomenon binding")
         all_ids.update(ids)
         semantic = json.dumps(resource, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-        _authority_require(hashlib.sha256(semantic.encode("utf-8")).hexdigest() == AUTHORITY_METADATA_DIGESTS[ph],
+        _authority_require(hashlib.sha256(semantic.encode("utf-8")).hexdigest() == profile["metadata_digests"][ph],
                            "Candidate authority metadata/constraint mismatch: " + ph)
     ph = config["phenomenon"]
     _authority_require(ph in resources and config["provenance"] == {
         "historical_release_id": authority["historical_release_id"]}, "Candidate YAML provenance/phenomenon mismatch")
     resource = resources[ph]
     # Reconstruct the old in-memory shape; projection/case/HOLD code is unchanged.
-    return {"version": config["version"], "status": config["status"], "phenomenon": ph,
-            "provenance": resource["provenance"], "mappings": config["mappings"],
-            "candidate_scope": {key: resource[key] for key in _SCOPE_FIELDS}}
+    expanded = {"version": config["version"], "status": config["status"], "phenomenon": ph,
+                "provenance": resource["provenance"], "mappings": config["mappings"],
+                "candidate_scope": {key: resource[key] for key in _SCOPE_FIELDS}}
+    if config["version"] == "v8":
+        extension = authority["v8_scope"]
+        _authority_require(isinstance(extension, dict) and set(extension) == {
+            "baseline_pins", "guard_policy_version", "proposal_and_owner_acceptance_refs",
+            "lookup_aliases", "warning_index", "parent_rule_ids"}, "Invalid v8 extension fields")
+        semantic = json.dumps(extension, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        _authority_require(hashlib.sha256(semantic.encode("utf-8")).hexdigest() == profile["extension_sha256"],
+                           "Invalid v8 extension seal")
+        groups = config["mappings"]
+        _authority_require(isinstance(groups, dict) and all(isinstance(v, list) for v in groups.values()),
+                           "Invalid v8 lookup groups")
+        _authority_require(Counter((parent, v) for parent, values in groups.items() for v in values) ==
+                           Counter((p["yaml_group"], p["variant"]) for p in resource["identities"]),
+                           "Invalid v8 exact group projection")
+        expanded["v8_scope"] = extension
+    return expanded
 
 
 def _candidate_config(payload):
     config = json.loads(payload)
-    if (not isinstance(config, dict) or config.get("version") != "v3"
-            or config.get("status") != "candidate"):
-        raise ValueError("Expected v3/candidate lexical scope")
+    if not isinstance(config, dict):
+        raise ValueError("Expected registered candidate lexical scope")
+    profile = CANDIDATE_PROFILES.get((config.get("version"), config.get("status")))
+    if profile is None:
+        raise ValueError("Expected registered v3/v4/v5/v6/v7 candidate lexical scope")
     canonical = json.dumps(config, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    if hashlib.sha256(canonical.encode("utf-8")).hexdigest() != CANDIDATE_SCOPE_DIGESTS.get(config.get("phenomenon")):
+    if hashlib.sha256(canonical.encode("utf-8")).hexdigest() != profile["scope_digests"].get(config.get("phenomenon")):
         raise ValueError("Candidate exact identity/provenance/constraint scope mismatch")
     return config
 
@@ -192,15 +266,27 @@ def _lexical_form(value):
     return " ".join(normalize_nfc(value).split())
 
 
+def _v8_left_boundary(text, start):
+    """Residual combining marks belong to their preceding token."""
+    previous = start - 1
+    while previous >= 0 and unicodedata.category(text[previous]).startswith("M"):
+        previous -= 1
+    return previous < 0 or not (text[previous].isalnum() or text[previous] == "_")
+
+
 def _validate_rules(rules):
     seen_units, seen_ids = set(), set()
     candidate_configs = {}
     manifest_refs = set()
+    if any(r.config_status == "candidate" for r in rules) and len({
+            (r.config_version, r.config_status) for r in rules}) != 1:
+        raise ValueError("Mixed lexical resource versions/statuses are not permitted")
     for rule in rules:
         if rule.phenomenon not in {"teencode", "abbreviation"}:
             raise ValueError("Only Teencode/Abbreviation lexical rules are supported")
         if rule.config_status == "candidate":
-            if (rule.authority_manifest_path != AUTHORITY_MANIFEST_PATH or
+            profile = CANDIDATE_PROFILES.get((rule.config_version, rule.config_status))
+            if (profile is None or rule.authority_manifest_path != profile["path"] or
                     not re.fullmatch(r"[0-9a-f]{64}", rule.authority_manifest_sha256)):
                 raise ValueError("Candidate rule requires verified authority reference")
             manifest_refs.add((rule.authority_manifest_path, rule.authority_manifest_sha256))
@@ -209,15 +295,17 @@ def _validate_rules(rules):
             if rule.candidate_config_json not in candidate_configs:
                 candidate_configs[rule.candidate_config_json] = _candidate_config(rule.candidate_config_json)
             cfg = candidate_configs[rule.candidate_config_json]
-            if (rule.config_version != "v3" or rule.phenomenon != cfg["phenomenon"]
+            if (rule.config_version != cfg["version"] or rule.phenomenon != cfg["phenomenon"]
                     or cfg["mappings"].get(rule.canonical) != list(rule.variants)
                     or not re.fullmatch(r"[0-9a-f]{64}", rule.config_sha256)):
                 raise ValueError("Candidate rule does not match pinned YAML identity")
+            if rule.config_version == "v8" and rule.rule_id != cfg["v8_scope"]["parent_rule_ids"][rule.phenomenon][rule.canonical]:
+                raise ValueError("Candidate v8 parent ID differs from the sealed parent ID")
         elif rule.config_status and rule.config_status != "frozen":
             raise ValueError("Mapping config must be frozen")
-        elif (rule.config_version == "v3" or rule.candidate_config_json
+        elif (rule.config_version in {v for v, _ in CANDIDATE_PROFILES} or rule.candidate_config_json
               or rule.authority_manifest_path or rule.authority_manifest_sha256):
-            raise ValueError("v3 lexical resources are candidate only")
+            raise ValueError("Registered lexical resources are candidate only")
         key = (rule.phenomenon, _lexical_form(rule.canonical).casefold())
         if key in seen_units or not rule.rule_id or rule.rule_id in seen_ids:
             raise ValueError("Duplicate mapping/rule identity")
@@ -230,6 +318,38 @@ def _validate_rules(rules):
             raise ValueError("Duplicate or identity variant")
 
 
+def _v6_rule_ids(config):
+    """Keep inherited IDs; disambiguate only new parents in slug collisions.
+
+    The exact sealed YAML parent key is hashed without normalization. Full
+    SHA-256 plus the final uniqueness check avoids order/platform-dependent
+    counters and keeps punctuation/whitespace-distinct parents independent.
+    """
+    ph = config["phenomenon"]
+    new_ids = set(config["provenance"].get("nsw128_integration", {}).get("new_mapping_ids", []))
+    inherited = {p["yaml_group"] for p in config["candidate_scope"]["identities"]
+                 if p["mapping_id"] not in new_ids}
+    ids, buckets = {}, {}
+    for parent in config["mappings"]:
+        base = f"{ph.upper()}_{_slug(_lexical_form(parent)).upper()}"
+        ids[parent] = base
+        buckets.setdefault(base, []).append(parent)
+    for base, parents in buckets.items():
+        if len(parents) < 2:
+            continue
+        if sum(parent in inherited for parent in parents) > 1:
+            raise ValueError("Inherited v6 parent rule IDs collide")
+        for parent in parents:
+            if parent not in inherited:
+                exact = json.dumps(["v6-parent-rule-v1", ph, parent],
+                                   ensure_ascii=False, separators=(",", ":"))
+                digest = hashlib.sha256(exact.encode("utf-8")).hexdigest()
+                ids[parent] = f"{base}__V6_PARENT_{digest}"
+    if len(set(ids.values())) != len(ids):
+        raise ValueError("V6 parent rule-ID disambiguation collision")
+    return ids
+
+
 def load_mapping_rules(config_path: str | Path) -> list[MappingRule]:
     raw = Path(config_path).read_bytes()
     cfg = yaml.load(raw.decode("utf-8"), Loader=_UniqueKeyLoader)
@@ -237,11 +357,11 @@ def load_mapping_rules(config_path: str | Path) -> list[MappingRule]:
         raise ValueError("Expected a lexical mapping config")
     if cfg.get("phenomenon") not in {"teencode", "abbreviation"} or "symbol_mappings" in cfg:
         raise ValueError("Expected Teencode/Abbreviation lexical config, not character config")
-    candidate = cfg.get("version") == "v3" and cfg.get("status") == "candidate"
+    candidate = (cfg.get("version"), cfg.get("status")) in CANDIDATE_PROFILES
     if not candidate and ("candidate_scope" in cfg or "authority_manifest" in cfg):
         raise ValueError("Candidate scope cannot be relabeled as a legacy frozen config")
     if cfg.get("status") != "frozen" and not candidate:
-        raise ValueError("Mapping config must have status=frozen or verified v3/candidate")
+        raise ValueError("Mapping config must have status=frozen or verified v3/v4/v5/v6/v7 candidate")
     version = cfg.get("version")
     if not isinstance(version, str) or not re.fullmatch(r"v[1-9][0-9]*", version):
         raise ValueError("Mapping config requires version vN")
@@ -251,20 +371,28 @@ def load_mapping_rules(config_path: str | Path) -> list[MappingRule]:
     payload = json.dumps(cfg, ensure_ascii=False, sort_keys=True, separators=(",", ":")) if candidate else ""
     if candidate:
         _candidate_config(payload)
-    elif version == "v3":
-        raise ValueError("v3 lexical resources are candidate only")
+    elif version in {v for v, _ in CANDIDATE_PROFILES}:
+        raise ValueError("Registered lexical resources are candidate only")
     mappings = cfg.get("mappings")
     if not isinstance(mappings, dict) or not mappings:
         raise ValueError("Expected non-empty mappings dictionary")
     rules = []
     phenomenon = cfg["phenomenon"]
+    v6_ids = _v6_rule_ids(cfg) if version == "v6" and candidate else None
+    if version == "v7" and candidate:
+        from .tc_abb_taxalign105 import parent_rule_ids
+        v6_ids = parent_rule_ids(cfg, _slug, _lexical_form)
+    if version == "v8" and candidate:
+        v6_ids = cfg["v8_scope"]["parent_rule_ids"][phenomenon]
     for canonical, variants in mappings.items():
+        exact_parent = canonical
         canonical = _lexical_form(canonical)
         if not isinstance(variants, list) or not variants:
             raise ValueError("Mapping variants must be a non-empty YAML list")
         rules.append(MappingRule(
             phenomenon, canonical, tuple(_lexical_form(v) for v in variants),
-            f"{phenomenon.upper()}_{_slug(canonical).upper()}", version, cfg["status"],
+            v6_ids[exact_parent] if v6_ids is not None else f"{phenomenon.upper()}_{_slug(canonical).upper()}",
+            version, cfg["status"],
             hashlib.sha256(raw).hexdigest(), payload,
             ref.get("path", ""), ref.get("sha256", ""),
         ))
@@ -299,7 +427,7 @@ def _validate_held_sources(df, configs, *, text_col, source_id_col, label_col):
                 raise ValueError("Known HOLD source offset/reference drift")
 
 
-def _project_candidate(record, rule, config, input_text):
+def _project_candidate(record, rule, config, input_text, *, alias=None):
     """Apply original A2 case/HOLD mechanics, retaining lexical identity per pair.
 
     Pending/HOLD records remain candidate matches with zero usable alternatives;
@@ -314,14 +442,36 @@ def _project_candidate(record, rule, config, input_text):
                  and h["position_id"] == record["position_id"]), None)
     _, bounds = nfc_boundaries(input_text)
     os, oe = bounds[record["start_char"]], bounds[record["end_char"]]
+    if alias is not None:
+        pairs = [p for p in pairs if p["mapping_id"] == alias["v7_mapping_id"]]
+        _authority_require(len(pairs) == 1 and pairs[0]["canonical"] == alias["v7_exact_canonical"]
+                           and pairs[0]["variant"] == alias["variant"]
+                           and normalize_nfc(input_text[os:oe]) == record["canonical_unit"] == alias["raw_alternate"],
+                           "v8 alias authority or raw span mismatch")
+    novel_boundary = config["version"] != "v8" or _v8_left_boundary(record["canonical_text"], record["start_char"])
     surfaces, pending, details = [], [], []
+    technical_blocks = []
     for pair in pairs:
         value = None
-        if not hold:
-            if pair["mapping_id"] in cases:
+        if not hold and (pair["origin"] != "R41_P2C_ACCEPTED_NOVEL" or novel_boundary):
+            if alias is not None:
+                value = pair["variant"]
+            elif pair["mapping_id"] in cases:
                 value = adapt_reviewed_case(record["canonical_unit"], pair["variant"])
             elif record["canonical_unit"] == pair["canonical"]:
                 value = pair["variant"]
+        technical = {}
+        if config["version"] in {"v5", "v6", "v7", "v8"}:
+            from .tc_abb_consolidated147 import project_identity
+            value, technical = project_identity(pair, record, config, input_text, value, held=bool(hold))
+            if technical.get("technical_guard_status") == "BLOCKED_NUMERIC_CONTEXT":
+                technical_blocks.append(pair["mapping_id"])
+        if config["version"] in {"v6", "v7", "v8"}:
+            from .tc_abb_nsw128 import identity_metadata
+            technical.update(identity_metadata(pair, config, value, held=bool(hold)))
+        if config["version"] in {"v7", "v8"}:
+            from .tc_abb_taxalign105 import identity_metadata
+            technical.update(identity_metadata(pair, config, value, held=bool(hold)))
         if value is None:
             pending.append(pair["mapping_id"])
         elif value not in surfaces:
@@ -331,13 +481,40 @@ def _project_candidate(record, rule, config, input_text):
                         "origin": pair["origin"], "surface": value,
                         "contextual_restriction_exact": pair.get("contextual_restriction_exact", ""),
                         "context_review_required": True})
+        details[-1].update(technical)
+        if config["version"] == "v8" and pair["origin"] == "R41_P2C_ACCEPTED_NOVEL":
+            details[-1].update(review_vote_id=pair["review_vote_id"],
+                               approved_parent_scope=pair["approved_parent_scope"],
+                               case_policy=pair["case_authority"],
+                               warning_group_ids=pair["warning_group_ids"],
+                               global_component_authorized=False,
+                               evidence_reference=pair["evidence_reference"])
     status = "HOLD_CASE_ONLY" if hold else "CASE_PENDING" if pending else "CONTEXTUAL_VALIDATION_REQUIRED"
+    if technical_blocks and not surfaces and not hold:
+        status = "TECHNICAL_GUARD_BLOCKED"
     note = {"scope": "CANDIDATE_ONLY_NOT_RELEASED", "emission_status": status,
             "lexical_identities": details, "pending_mapping_ids": pending,
             "human_contextual_eligible": False, "release_authorized": False,
             "config_sha256": rule.config_sha256, "input_start_char": os, "input_end_char": oe,
             "derived_sentences": [input_text[:os] + v + input_text[oe:] for v in surfaces],
             "human_hold_reference": hold["review_record_id"] if hold else None}
+    if config["version"] in {"v5", "v6", "v7", "v8"}:
+        note.update(human_review_status="NOT_YET_CONTEXTUALLY_VALIDATED",
+                    technical_guard_blocked_ids=technical_blocks)
+    if config["version"] in {"v7", "v8"}:
+        note.update(preview_scope="CANDIDATE_PREVIEW_ONLY", review_status="STAGE_J_PENDING",
+                    context_restriction_status="CONTEXT_RESTRICTION_UNVERIFIED",
+                    contextual_eligibility=False, official_release=False,
+                    C5_train_only_eligibility="NOT_ESTABLISHED")
+    if alias is not None:
+        note.update(alias_id=alias["alias_id"], resolved_mapping_id=alias["v7_mapping_id"],
+                    resolved_authority_canonical=alias["v7_exact_canonical"],
+                    raw_matched_surface=input_text[os:oe], nfc_matched_surface=record["canonical_unit"],
+                    nfc_start_char=record["start_char"], nfc_end_char=record["end_char"],
+                    input_text_exact=input_text, input_text_sha256=hashlib.sha256(input_text.encode("utf-8")).hexdigest(),
+                    authority_manifest_sha256=rule.authority_manifest_sha256,
+                    derived_sentence_sha256=[hashlib.sha256(s.encode("utf-8")).hexdigest()
+                                             for s in note["derived_sentences"]])
     record.update(candidate_variants=json.dumps(surfaces, ensure_ascii=False),
                   num_candidate_variants=len(surfaces),
                   reason_code="CANDIDATE_" + status,
@@ -360,12 +537,27 @@ def detect_mapping_candidates(
     validate_sources(df, text_col=text_col, source_id_col=source_id_col, label_col=label_col)
     rules = list(rules)
     _validate_rules(rules)
-    configs = {r.candidate_config_json: _candidate_config(r.candidate_config_json)
-               for r in rules if r.config_status == "candidate"}
+    configs = {}
+    for rule in rules:
+        if rule.config_status == "candidate" and rule.candidate_config_json not in configs:
+            configs[rule.candidate_config_json] = _candidate_config(rule.candidate_config_json)
     if configs:
         _validate_held_sources(df, configs, text_col=text_col, source_id_col=source_id_col, label_col=label_col)
-    compiled = [(r, _compile_unit_pattern(_lexical_form(r.canonical)))
+    compiled = [(r, _compile_unit_pattern(_lexical_form(r.canonical)), None)
                 for r in sorted(rules, key=lambda r: (r.phenomenon, r.canonical.casefold()))]
+    if any(r.config_version == "v8" for r in rules):
+        v8_configs = {cfg["phenomenon"]: cfg for cfg in configs.values() if cfg["version"] == "v8"}
+        _authority_require(set(v8_configs) == {"teencode", "abbreviation"} and len(configs) == 2,
+                           "v8 discovery requires the paired TC/ABB candidate resources")
+        for ph, cfg in v8_configs.items():
+            _authority_require({r.canonical for r in rules if r.phenomenon == ph} == set(cfg["mappings"]),
+                               "Incomplete v8 resource rules")
+        abb = v8_configs["abbreviation"]
+        by_parent = {r.canonical: r for r in rules if r.phenomenon == "abbreviation"}
+        by_id = {p["mapping_id"]: p for p in abb["candidate_scope"]["identities"]}
+        for alias in abb["v8_scope"]["lookup_aliases"]:
+            rule = by_parent[by_id[alias["v7_mapping_id"]]["yaml_group"]]
+            compiled.append((rule, _compile_unit_pattern(alias["raw_alternate"]), alias))
     rows = []
     for source_id, text, label in df[[source_id_col, text_col, label_col]].itertuples(index=False, name=None):
         if pd.isna(text) or not text.strip():
@@ -373,9 +565,11 @@ def detect_mapping_candidates(
         input_text = text
         text = normalize_nfc(text)
         excluded = excluded_special_token_spans(text)
-        for rule, pattern in compiled:
+        for rule, pattern, alias in compiled:
             for match in pattern.finditer(text):
                 start, end = match.span(1)
+                if alias is not None and (match.group(1) != alias["raw_alternate"] or not _v8_left_boundary(text, start)):
+                    continue
                 if overlaps_excluded_span(start, end, excluded):
                     continue
                 if not all(is_grapheme_boundary(text, i) for i in (start, end)):
@@ -389,7 +583,7 @@ def detect_mapping_candidates(
                     reason_code="AUTOMATIC_MAPPING_MATCH", config_version=rule.config_version,
                 )
                 if rule.config_status == "candidate":
-                    record = _project_candidate(record, rule, configs[rule.candidate_config_json], input_text)
+                    record = _project_candidate(record, rule, configs[rule.candidate_config_json], input_text, alias=alias)
                 rows.append(record)
     # Preserve input source order; within a source use text position, then phenomenon.
     source_order = {sid: i for i, sid in enumerate(df[source_id_col])}

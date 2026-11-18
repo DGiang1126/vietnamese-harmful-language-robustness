@@ -1,9 +1,11 @@
 # Teencode / Social Spelling — Operational Rules v1
 
-Working TC32 `v3/candidate`: operational mappings ở `configs/perturbations/teencode.yaml`,
-authority/provenance ở `data/manifests/g2/tc_abb_candidate_authority_v3.json`, được
+Working TC32 `v4/candidate` (chờ Giang acceptance): operational mappings ở `configs/perturbations/teencode.yaml`,
+authority/provenance ở `data/manifests/g2/tc_abb_candidate_authority_v4.json`, được
 loader kiểm tra SHA trước parse. Xem [candidate contract](tc_abb_wave2_candidate.md).
 Đây là candidate configuration, chưa cấp quyền official release/contextual eligibility.
+TC32 identities/mechanics giữ nguyên; chỉ đổi version/ref envelope chung với ABB135.
+Baseline v3 vẫn load độc lập. Xem [v4 receipt](../releases/G2_TC_ABB_READY35_CANDIDATE_V4.md).
 
 > **Revision 2026-09-27:** alphabetic-only social respelling/social coding được ưu tiên về Teencode thay vì Obfuscation `SUB_ALPHA`. Ví dụ `vô → zô` là Teencode candidate nếu có evidence + human review; chưa tự động thêm vào frozen mapping.
 

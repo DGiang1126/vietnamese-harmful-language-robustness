@@ -53,7 +53,7 @@ def parse_args() -> argparse.Namespace:
         description=(
             "Run selected Stage A candidate detectors. "
             "Candidate-only: not Official A2 activation or A3 execution. "
-            "V3 candidate configs enforce recorded identity case/HOLD constraints; "
+            "Registered TC/ABB candidate configs enforce their recorded case/HOLD constraints; "
             "legacy frozen configs retain generic casing. Human context validation "
             "and external official-run approvals remain required."
         )
@@ -73,7 +73,7 @@ def parse_args() -> argparse.Namespace:
         "--configs",
         nargs="+",
         default=None,
-        help=("Lexical configs (current defaults: Wave2 v3/candidate TC/ABB); "
+        help=("Lexical configs (defaults: READY35 v4/candidate; archived v3, opt-in Consolidated147 v5, NSW128 v6 and TAXALIGN105 v7 supported); "
               "loading YAML alone does not activate Official A2/A3"),
     )
     parser.add_argument(
@@ -144,10 +144,14 @@ def main() -> None:
             raise ValueError("Lexical configs must match the selected detectors")
         versions = sorted({f"{r.phenomenon}={r.config_version}/{r.config_status}" for r in rules})
         print("Stage A lexical candidate configuration: " + ", ".join(versions))
+        if any(r.config_version == "v8" for r in rules):
+            print("R4.1 v8 opt-in discovery preserves overlaps. Stage J and pre-freeze arbitration are separate gates.",
+                  file=sys.stderr)
         print(
-            "CANDIDATE_ONLY: v3 enforces recorded identity-specific case decisions "
-            "and occurrence HOLDs; pending/HOLD records have zero usable variants. "
-            "Explicit legacy configs retain their historical generic behavior. "
+            "CANDIDATE_ONLY: v3/v4/v5/v6/v7 enforce recorded identity-specific case decisions "
+            "and occurrence HOLDs; partly pending records can retain usable old alternatives. "
+            "Explicit legacy configs retain their historical generic behavior; "
+            "identity-specific case decisions and occurrence HOLDs are not enforced here for legacy configs. "
             "Not Official A2 activation or A3 execution; use the released runner "
             "with the original external manifest, approvals and authority controls.",
             file=sys.stderr,
@@ -267,6 +271,12 @@ def main() -> None:
         sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
         code_files = ["scripts/05_run_eligibility.py", "src/eligibility/mapping_detector.py",
                       "src/eligibility/candidate_utils.py", "src/eligibility/tc_abb_release.py"]
+        if any(r.config_version in {"v5", "v6", "v7", "v8"} for r in rules):
+            code_files.append("src/eligibility/tc_abb_consolidated147.py")
+        if any(r.config_version in {"v6", "v7", "v8"} for r in rules):
+            code_files.append("src/eligibility/tc_abb_nsw128.py")
+        if any(r.config_version in {"v7", "v8"} for r in rules):
+            code_files.append("src/eligibility/tc_abb_taxalign105.py")
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT,
             env=dict(os.environ, GIT_OPTIONAL_LOCKS="0"), text=True).strip()
         resource_pins = [{"path": str(Path(p).resolve()), "sha256": sha(p),
@@ -288,6 +298,10 @@ def main() -> None:
             outputs={str(p.resolve()): sha(p) for p in [output_path, counts_path]
                      + ([Path(args.subtype_counts_output)] if args.subtype_counts_output else [])},
             human_contextual_eligible=False, release_authorized=False, official_benchmark_authorized=False)
+        if any(r.config_version in {"v7", "v8"} for r in rules):
+            receipt.update(preview_scope="CANDIDATE_PREVIEW_ONLY", review_status="STAGE_J_PENDING",
+                           contextual_eligibility=False, official_release=False,
+                           C5_train_only_eligibility="NOT_ESTABLISHED")
         receipt_path = output_path.with_suffix(output_path.suffix + ".tc_abb_receipt.json")
         receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"TC/ABB candidate provenance: {receipt_path}")

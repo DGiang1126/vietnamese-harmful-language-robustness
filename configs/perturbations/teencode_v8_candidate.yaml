@@ -1,0 +1,1156 @@
+version: v8
+status: candidate
+phenomenon: teencode
+provenance:
+  historical_release_id: G2_RESOURCES_V2_20261018_R1
+authority_manifest:
+  path: data/manifests/g2/tc_abb_candidate_authority_v8.json
+  sha256: f511b7f2c1239e346a5a464eef61c9d912a849dab506ddd45d842949ee5f89c2
+mappings:
+  không:
+  - khum
+  - hong
+  - hok
+  - hem
+  - hơm
+  - hông
+  - khưm
+  - hổng
+  - dell
+  - hôg
+  - hõng
+  - hum
+  - hg
+  - hk
+  - khun
+  - khom
+  - khônh
+  - hôk
+  - khôm
+  - hog
+  - honk
+  - hoq
+  - hăm
+  yêu:
+  - iu
+  - ju
+  - êu
+  - iêu
+  vợ:
+  - vk
+  - zk
+  - dzợ
+  - dợ
+  với:
+  - vs
+  - zới
+  - vứi
+  - dzới
+  - dí
+  - zứi
+  - zs
+  - zí
+  - dứ
+  - zdí
+  - vz
+  - vưới
+  tôi:
+  - toy
+  - tui
+  - tôy
+  - toai
+  - tuôi
+  gì:
+  - j
+  - giề
+  - dzì
+  - zj
+  - ji
+  - rì
+  - zì
+  - rỳ
+  - dì
+  rồi:
+  - gòi
+  - òi
+  - rùi
+  - rui
+  - rồu
+  - zòi
+  - gùi
+  - ùi
+  - gồy
+  - òy
+  - roày
+  - oy
+  - ời
+  - ròy
+  - dùi
+  - rồy
+  - dòi
+  - dồi
+  - gồi
+  - gòy
+  - dzồi
+  - roài
+  thôi:
+  - hoy
+  - thoai
+  - thoy
+  - hoi
+  - thui
+  - thôy
+  - thôu
+  - hoai
+  vậy:
+  - z
+  - zậy
+  - dị
+  - zị
+  - zạy
+  - zay
+  - dzợ
+  - dọ
+  - vại
+  - dợ
+  - dzọ
+  - dzị
+  - dzậy
+  nói:
+  - ns
+  - noái
+  cũng:
+  - cũm
+  - cx
+  - cũnh
+  - cũq
+  - cux
+  nữa:
+  - nx
+  khóc:
+  - khók
+  - khok
+  - khox
+  mình:
+  - mik
+  - Mk
+  - mink
+  - mềnh
+  - mừn
+  - mìnk
+  - mjh
+  - mìk
+  vô:
+  - dô
+  - zô
+  - zo
+  - dzô
+  trời:
+  - chời
+  - chòi
+  - choy
+  - zời
+  - chừi
+  - trừi
+  - trùi
+  coi:
+  - koi
+  - coai
+  giúp:
+  - gjup
+  phim:
+  - fim
+  bạn:
+  - pạn
+  - bạnk
+  - bẹn
+  - pạng
+  tim:
+  - tym
+  - tuym
+  đĩ:
+  - đỹ
+  - đỷ
+  - đủy
+  - đũy
+  - đix
+  bé:
+  - pé
+  chim:
+  - chym
+  - trym
+  nhiều:
+  - nhjeu
+  - nhèo
+  - nkìu
+  bay:
+  - pay
+  thì:
+  - thj
+  - thỳ
+  - thf
+  chị:
+  - chj
+  - chế
+  - chỵ
+  - chỉ
+  - chụy
+  - cj
+  con:
+  - kon
+  - coan
+  cái:
+  - caj
+  phải:
+  - fai
+  - fải
+  - phẻi
+  cao:
+  - kao
+  vui:
+  - zui
+  - dui
+  - dzui
+  dày:
+  - zầy
+  vấn:
+  - zấn
+  cho:
+  - cko
+  - choa
+  bị:
+  - bj
+  - pị
+  phát:
+  - fat
+  dạ:
+  - zạ
+  - za
+  - dzạ
+  - dọ
+  khi:
+  - khj
+  vũ:
+  - zũ
+  giờ:
+  - zờ
+  - h
+  việt:
+  - ziệt
+  cảnh:
+  - kảnh
+  bánh:
+  - pánh
+  - pánk
+  vụng:
+  - zụng
+  chắc:
+  - ckac
+  các:
+  - kác
+  nghĩa:
+  - nghỹa
+  duyên:
+  - zuyên
+  - ziên
+  - diên
+  có:
+  - kó
+  - coa
+  - cóa
+  về:
+  - zề
+  - dzìa
+  - dìa
+  - dzề
+  - zìa
+  viễn:
+  - ziễn
+  giáo:
+  - záo
+  văn:
+  - zăn
+  - dzăn
+  giống:
+  - zóng
+  - zống
+  ơi:
+  - oy
+  - êy
+  - êi
+  - ưi
+  - ei
+  liếm:
+  - lyếm
+  bờ:
+  - pờ
+  buồn:
+  - puồn
+  - pùn
+  - buần
+  cua:
+  - kua
+  xin:
+  - xyn
+  - chin
+  bày:
+  - pày
+  bói:
+  - pói
+  cầm:
+  - kầm
+  bèo:
+  - pèo
+  bốc:
+  - pốc
+  lỗi:
+  - lỗy
+  - nhỗi
+  - lũi
+  - lõy
+  cậu:
+  - kậu
+  bắp:
+  - pắp
+  bể:
+  - pể
+  dụng:
+  - zụng
+  chích:
+  - chít
+  ừ:
+  - uk
+  - ùm
+  - uhm
+  - ukm
+  - uh
+  biết:
+  - pk
+  - bjk
+  - pit
+  - pít
+  - bik
+  - pt
+  - piếc
+  - bic
+  - bk
+  - pik
+  - biếc
+  - bíc
+  - píc
+  vàng:
+  - dzàng
+  - zàng
+  gì vậy:
+  - jz
+  má:
+  - móa
+  - moé
+  - moá
+  - mía
+  - mé
+  - móe
+  - míe
+  - mắ
+  chồng:
+  - ck
+  - ckồnq
+  lắm:
+  - lúm
+  - lém
+  - lớm
+  - nhắm
+  - lứm
+  này:
+  - nài
+  - noày
+  sỉ:
+  - shỉ
+  rưỡi:
+  - gữi
+  - gưỡi
+  bây giờ:
+  - bâyh
+  - bh
+  bóng:
+  - ponk
+  - pónk
+  - póng
+  - bónk
+  nhiên:
+  - nhiêng
+  xin lỗi:
+  - xuyn lũi
+  - sin lổy
+  - suynh lỗi
+  bảnh:
+  - pảnk
+  lồn:
+  - lz
+  - lồng
+  - loz
+  - lol
+  - lone
+  - lìn
+  đậu:
+  - độu
+  ngốc:
+  - ngốk
+  xong:
+  - xoq
+  tiền:
+  - xiền
+  cứt:
+  - cớt
+  - cức
+  - cít
+  lực:
+  - lựk
+  tới:
+  - ts
+  chết:
+  - chéc
+  - chít
+  - chếc
+  - chếch
+  - chớt
+  báo:
+  - páo
+  vọng:
+  - dzọng
+  - zọng
+  việc:
+  - ziệc
+  bệnh:
+  - bịnh
+  - bịn
+  nội:
+  - nụi
+  quá:
+  - qó
+  - wá
+  - wa
+  - wua
+  - wé
+  - quó
+  - qoá
+  - quák
+  - quớ
+  - qué
+  - quo
+  - qé
+  của:
+  - kủa
+  - cụa
+  à:
+  - ak
+  - ah
+  - àk
+  - àh
+  qua:
+  - wa
+  - wua
+  dè:
+  - zè
+  vãi lồn:
+  - vlol
+  quan:
+  - wan
+  dở:
+  - zở
+  địt:
+  - địx
+  - đệt
+  sao:
+  - xao
+  - shao
+  - seo
+  người yêu:
+  - người eo
+  mập:
+  - mụp
+  - mặp
+  á:
+  - ák
+  - ak
+  - áh
+  - ah
+  lạnh:
+  - lạnk
+  đéo:
+  - éo
+  - đếu
+  - đél
+  - dell
+  - đíu
+  - méo
+  - đell
+  chơi:
+  - chs
+  triệu:
+  - chiệu
+  - trẹo
+  - chẹo
+  yên:
+  - iên
+  khóc lóc:
+  - khók lok
+  cút:
+  - cúc
+  vụ:
+  - dụ
+  - dzụ
+  - zụ
+  hả:
+  - hở
+  - hẻ
+  trai:
+  - dzai
+  - dai
+  - troai
+  - zai
+  ba:
+  - be
+  - pa
+  nhe:
+  - nhen
+  - nke
+  nhá:
+  - nhó
+  mãi:
+  - moãi
+  xinh:
+  - xjnk
+  - xink
+  tình:
+  - tìnk
+  - tềnh
+  thích:
+  - thík
+  - thít
+  - thick
+  - thik
+  thiệt:
+  - thiệc
+  bò:
+  - boà
+  vẻ:
+  - zẻ
+  - dẻ
+  đánh:
+  - quánk
+  - đoánh
+  ghét:
+  - géc
+  - ghéc
+  béo:
+  - bếu
+  - péo
+  ảnh:
+  - ảnk
+  quê:
+  - cuê
+  - quơ
+  - guê
+  - wê
+  trà:
+  - troà
+  quạu:
+  - qạo
+  viện:
+  - ziện
+  giày:
+  - giầy
+  là:
+  - nà
+  vốn:
+  - dzốn
+  nghếch:
+  - ngheck
+  hết:
+  - hếc
+  xịn:
+  - hịn
+  và:
+  - zà
+  giá:
+  - zá
+  - já
+  thế:
+  - thía
+  - tek
+  ê:
+  - êk
+  - êi
+  đâu:
+  - đôu
+  - đou
+  chửi:
+  - chưởi
+  - chởi
+  ông:
+  - ônh
+  đó:
+  - đóa
+  - đók
+  giang:
+  - yang
+  - zang
+  to:
+  - toa
+  được:
+  - đựt
+  - đx
+  - đượk
+  - đk
+  - dk
+  ha:
+  - he
+  cười:
+  - kừi
+  ơ:
+  - ơh
+  dữ:
+  - zữ
+  - dzữ
+  đừng:
+  - đừnk
+  mọi:
+  - mụi
+  đây:
+  - đêy
+  - đei
+  đi:
+  - i
+  - đuy
+  - đy
+  - ik
+  - đê
+  chả:
+  - chạ
+  cặc:
+  - cặt
+  - cẹc
+  - kẹc
+  - cak
+  đấy:
+  - đếi
+  - đếy
+  chán:
+  - choán
+  thằng:
+  - thèng
+  - thk
+  - thèn
+  - thăk
+  - tk
+  mệt:
+  - mịt
+  - mợt
+  - mệc
+  bây:
+  - pây
+  - bey
+  hỏi:
+  - hoải
+  giật:
+  - dựt
+  mới:
+  - ms
+  gàu:
+  - gồu
+  vài:
+  - zài
+  vậy trời:
+  - z chài
+  - zị chèn
+  ra:
+  - re
+  - ja
+  - za
+  nè:
+  - nek
+  - nì
+  - nèk
+  - neh
+  - nà
+  sợ:
+  - shợ
+  - xợ
+  cảm ơn:
+  - cẻm ưn
+  - củm ưn
+  - củm ow
+  - cảm ưn
+  ruột:
+  - guột
+  trĩ:
+  - trũy
+  em:
+  - iêm
+  - eim
+  - ẻm
+  - iem
+  sang:
+  - soang
+  bao giờ:
+  - baoh
+  - bjo
+  nay:
+  - ni
+  hoàng:
+  - quàng
+  - woàng
+  tao:
+  - tau
+  - kao
+  - teo
+  chân:
+  - chưn
+  bự:
+  - pự
+  những:
+  - nhx
+  kinh:
+  - kink
+  chưa:
+  - ckua
+  - chx
+  - chw
+  bà:
+  - pà
+  mà:
+  - mừ
+  - mờ
+  - mò
+  - màk
+  - mak
+  - mòa
+  truyện:
+  - chiện
+  vật:
+  - zật
+  - dzật
+  giang hồ:
+  - yangho
+  cu:
+  - ku
+  trẻ:
+  - chẻ
+  lùng:
+  - lùnk
+  dễ thương:
+  - dthw
+  - dĩa huông
+  - dệ huông
+  vĩnh:
+  - zĩn
+  nhỉ:
+  - nhie
+  - nhề
+  - nhở
+  - nhể
+  - nhểy
+  - nhò
+  nhé:
+  - nhó
+  - nhóe
+  - nhoé
+  giận:
+  - dựn
+  lêu:
+  - lew
+  - liu
+  xanh:
+  - xank
+  ok:
+  - oce
+  nhất:
+  - nhứt
+  rất:
+  - gấc
+  - rấc
+  - gất
+  bả:
+  - pả
+  đẹp trai:
+  - đz
+  - đẹp chai
+  - đzai
+  ví:
+  - zí
+  cơ:
+  - kơ
+  chuyện:
+  - chiện
+  - chg
+  - chiệng
+  ác:
+  - áck
+  vời:
+  - dzời
+  - zời
+  vú:
+  - zú
+  - dzú
+  luôn:
+  - nun
+  - luông
+  nhưng:
+  - nhưnzg
+  - nhx
+  mỹ:
+  - mẽo
+  túc:
+  - túk
+  vãi:
+  - vaiz
+  - quãi
+  - qãi
+  - voãi
+  tui:
+  - kui
+  mong:
+  - moq
+  anh:
+  - ank
+  chó:
+  - chóa
+  - tróa
+  - tró
+  bình:
+  - pìnk
+  hoài:
+  - quài
+  tĩnh:
+  - tữn
+  lịch:
+  - lịt
+  há:
+  - hák
+  nhật:
+  - nhựt
+  đít:
+  - đuýt
+  - đýt
+  bắt:
+  - pắt
+  kêu:
+  - kiu
+  bà nội:
+  - pà nọy
+  thương:
+  - thw
+  - huông
+  - tkươnq
+  thật:
+  - thiệc
+  - thậc
+  sinh:
+  - sjnk
+  cảm:
+  - kảm
+  - củm
+  - cẻm
+  vòm:
+  - zòm
+  nào:
+  - nài
+  - nèo
+  - nàu
+  đúng:
+  - đúq
+  - đúm
+  nó:
+  - nóa
+  từng:
+  - tuèng
+  chảnh:
+  - choảnh
+  vé:
+  - zé
+  giác:
+  - dác
+  trang:
+  - chang
+  vừa:
+  - dừa
+  - zừa
+  - dzừa
+  mày:
+  - mài
+  mẹ:
+  - mịe
+  - mịa
+  - moẹ
+  - mie
+  - mọe
+  - mje
+  ấy:
+  - éy
+  - í
+  - ík
+  - ý
+  trung:
+  - truq
+  hai:
+  - hei
+  vịt:
+  - zịt
+  - dzịt
+  như vậy:
+  - như dậy
+  bí:
+  - pí
+  ngục:
+  - ngụk
+  răng:
+  - zăng
+  ạ:
+  - ạh
+  - ạk
+  - ah
+  chúa hề:
+  - chmúa hmề
+  giời:
+  - zời
+  ghê:
+  - gke
+  - ghêk
+  - ghia
+  gái:
+  - géi
+  dạy:
+  - dzạy
+  đá:
+  - đoá
+  tinh:
+  - tink
+  tức:
+  - tứk
+  thảnh:
+  - thảnk
+  nách:
+  - náck
+  trăm:
+  - trem
+  đã:
+  - đoã
+  cay:
+  - kay
+  ngầu:
+  - ngồu
+  máu:
+  - máo
+  bài:
+  - pài
+  bảo:
+  - bẩu
+  mèo:
+  - mòe
+  - meow
+  - mều
+  nha:
+  - nka
+  - nhak
+  - nhoa
+  nhức:
+  - nhứt
+  đùng:
+  - đùnh
+  bất:
+  - pất
+  lắc:
+  - lắk
+  già:
+  - dà
+  - zà
+  chuẩn bị:
+  - cbj
+  - chửn pị
+  khuya:
+  - phia
+  tộc:
+  - tộk
+  nếu:
+  - níu
+  mừng:
+  - mừnk
+  chính:
+  - chínk
+  trộm:
+  - chộm
+  nhau:
+  - nhao
+  băng:
+  - pănk
+  quý:
+  - wuý
+  tế:
+  - tếk
+  giả:
+  - dả
+  mai:
+  - mơi
+  vào:
+  - zào
+  cháy:
+  - troáy
+  cứu:
+  - cíu
+  một:
+  - mụt
+  quốc:
+  - quắc
+  vía:
+  - zía
+  ca:
+  - ka
+  trước:
+  - trk
+  rén:
+  - zén
+  hồi:
+  - hùi
+  bán:
+  - pán
+  bồ:
+  - pồ
+  yếu:
+  - íu
+  triển:
+  - chiển
+  bê:
+  - buê
+  làm gì:
+  - lmj
+  độc:
+  - độk
+  chúc mừng:
+  - trúk mừnk
+  bỏ:
+  - pỏ
+  chịu:
+  - chiệu
+  - chẹo
+  trầm:
+  - chầm
+  thơm:
+  - thươm
+  xem:
+  - shem
+  gục:
+  - gụk
+  khùng:
+  - khùm
+  chứ:
+  - chớ
+  đỉnh:
+  - đỉnk
+  - đỉk
+  gớm:
+  - gứm
+  khỏe:
+  - phẻ
+  đêm:
+  - đim
+  hệt:
+  - hịt
+  ăn:
+  - ănk
+  chất:
+  - chuất
+  sĩ:
+  - sj
+  ỉa:
+  - ẻ
+  khoái:
+  - phái
+  vì:
+  - zì
+  đếch:
+  - đếu
+  dỗi:
+  - zỗi
+  vị:
+  - zị
+  - dzị
+  theo:
+  - thêo
+  rảnh:
+  - gảnh
+  - gảnk
+  vẫn:
+  - zẫn
+  rớt:
+  - gớt
+  dòm:
+  - zòm
+  tạch:
+  - toạch
+  lần:
+  - lừn
+  phê:
+  - phơ
+  hôn:
+  - hun
+  đầu:
+  - đồu
+  nghe:
+  - ngke
+  học:
+  - hk
+  thời:
+  - thoèi
+  giẫy:
+  - dẫy
+  đê:
+  - đuê
+  ghen:
+  - gken
+  rơi:
+  - gơi
+  dậy:
+  - dzậy
+  nổi:
+  - nủi
+  bẩn:
+  - bửn
+  hơn:
+  - hưn
+  ráng:
+  - gáng
+  riêng:
+  - ziêng
+  quen:
+  - wen
+  hôm:
+  - hum
+  mấy:
+  - mí
+  ta:
+  - tar
+  phò:
+  - fò
+  vầy:
+  - zầy
+  tổn:
+  - tổnk
+  ỉa chảy:
+  - ẻ chải
+  hoảng loạn:
+  - hỏn lọn
+  làm:
+  - lèm
+  viên:
+  - ziên
+  sầu:
+  - sồu
+  thấy:
+  - thí
+  chuyền:
+  - chiền
+  dám:
+  - dzam
+  giàu:
+  - zàu

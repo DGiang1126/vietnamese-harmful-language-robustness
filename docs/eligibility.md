@@ -267,17 +267,22 @@ Phần này chỉ mô tả điều kiện phát hiện candidate ở mức tổn
 
 ### 6.1. Teencode
 
-Working TC/ABB hiện dùng `v3/candidate`: TC32 + ABB100, giữ 101 identities frozen-v2
-và thêm 31 Wave2 candidates. `không sao → kh s` được user chấp nhận candidate
+Working TC/ABB hiện dùng `v4/candidate`: TC32 + ABB135 (chờ Giang acceptance), giữ nguyên
+132 identities v3 và thêm đúng 35 STRICT355 READY35. Baseline v3 TC32 + ABB100 load độc lập
+từ `tests/fixtures/tc_abb_ready35/baseline_v3/`. `không sao → kh s` được user chấp nhận candidate
 integration ngày 2026-10-23; evidence `VLXSUP_000008` vẫn AMBIGUOUS_ALIGNMENT. Xem
 [TC/ABB Wave2 candidate contract](rules/tc_abb_wave2_candidate.md) về exact identity,
 21 case decisions, 5 occurrence HOLDs và contextual restrictions. Hai YAML gọn cùng
-tham chiếu `data/manifests/g2/tc_abb_candidate_authority_v3.json`; loader kiểm tra
-SHA-256 trước parse và kiểm tra scope bằng independent semantic seals. Với v3,
+tham chiếu `data/manifests/g2/tc_abb_candidate_authority_v4.json`; loader kiểm tra
+SHA-256 trước parse và kiểm tra scope bằng independent semantic seals cho từng v3/v4 profile.
+Không trộn phiên bản. READY35 chỉ được thay trên exact reviewed NFC case/spacing;
+không thêm DEFAULT_ADAPT. Với v3/v4,
 pending/HOLD records có thể có `candidate_variants=[]`; `review_note` JSON ghi rõ
 status/provenance, không tự xác nhận eligibility. Counts vẫn là matched positions.
 Frozen Operational Rules dưới đây giữ traceability; candidate integration không
 thay official release authority hoặc Stage J Human Contextual Validation.
+Audit-only serializer giữ mọi parent position, mỗi preview thay một span; số preview
+khác Official Part1 Stable Hash selection. Xem [v4 receipt](releases/G2_TC_ABB_READY35_CANDIDATE_V4.md).
 
 Source rule:
 

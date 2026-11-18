@@ -1,5 +1,18 @@
 # TC/ABB Wave2 — working candidate resources
 
+Current 2026-10-29: canonical YAMLs đã chuyển sang `v4/candidate` TC32 + ABB135,
+thêm đúng ordered STRICT355 READY35 theo bounded authorization. Chờ Giang acceptance;
+không cấp official release hoặc Stage J. Manifest hiện tại là
+`data/manifests/g2/tc_abb_candidate_authority_v4.json`; v3 baseline được giữ nguyên,
+YAML snapshots tại `tests/fixtures/tc_abb_ready35/baseline_v3/`. Closed loader hỗ trợ
+hai profile riêng, từ chối cross-version mixing. Không đổi matcher/case/HOLD/operator.
+35 ID mới chỉ dùng exact reviewed NFC base/spacing; không thừa hưởng adaptation của
+identity cũ cùng target. Mọi người có `[mn,mng,mnguoi]` trên exact lowercase base.
+Original source/Giang/Tín restrictions lưu riêng và labeled JSON string trong
+`contextual_restriction_exact`, tiếp tục chuyển vào review_note.
+Xem [implementation/QA receipt](../releases/G2_TC_ABB_READY35_CANDIDATE_V4.md)
+về tests, audit-only coverage, byte pins và rollback. Phần sau giữ lịch sử v3.
+
 Ngày 2026-10-23: cập nhật trực tiếp `teencode.yaml` và `abbreviation.yaml` trong
 `configs/perturbations/`, version `v3`, status `candidate`. Không có production
 YAML song song. Frozen v2 lịch sử được giữ nguyên trong A2

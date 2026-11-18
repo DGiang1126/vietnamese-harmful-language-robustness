@@ -45,13 +45,13 @@ class AuthorityManifestTests(unittest.TestCase):
         for cfg in self.configs.values():
             self.assertEqual(set(cfg),{"version","status","phenomenon","provenance","authority_manifest","mappings"})
             self.assertNotIn("candidate_scope",cfg)
-            self.assertEqual((cfg["version"],cfg["status"]),("v3","candidate"))
+            self.assertEqual((cfg["version"],cfg["status"]),("v4","candidate"))
         self.assertEqual(self.configs["teencode"]["authority_manifest"],self.configs["abbreviation"]["authority_manifest"])
         self.assertEqual(self.configs["teencode"]["authority_manifest"],
                          {"path":REL,"sha256":hashlib.sha256(self.authority_bytes).hexdigest()})
 
     def test_manifest_load_needs_no_historical_workbook_or_external_archive(self):
-        for ph,count in [("teencode",32),("abbreviation",100)]:
+        for ph,count in [("teencode",32),("abbreviation",135)]:
             rules=self.load_fixture(ph=ph)
             self.assertEqual(sum(len(r.variants) for r in rules),count)
             # Fixture root only contained concise YAML and authority JSON.

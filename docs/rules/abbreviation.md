@@ -1,9 +1,11 @@
 # Abbreviation / Shortening — Operational Rules v1
 
-Working ABB100 `v3/candidate`: operational mappings ở `configs/perturbations/abbreviation.yaml`,
-authority/provenance ở `data/manifests/g2/tc_abb_candidate_authority_v3.json`, được
+Working ABB135 `v4/candidate` (chờ Giang acceptance): operational mappings ở `configs/perturbations/abbreviation.yaml`,
+authority/provenance ở `data/manifests/g2/tc_abb_candidate_authority_v4.json`, được
 loader kiểm tra SHA trước parse. Xem [candidate contract](tc_abb_wave2_candidate.md).
 Đây là candidate configuration, chưa cấp quyền official release/contextual eligibility.
+READY35 chỉ dùng exact NFC reviewed base + exact spacing; không thêm case authority.
+Baseline v3/ABB100 vẫn load độc lập. Xem [v4 receipt](../releases/G2_TC_ABB_READY35_CANDIDATE_V4.md).
 
 ## 1. Definition
 

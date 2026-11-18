@@ -1,4 +1,4 @@
-"""Current v2 config integrity, candidate-only CLI and historical v1 recovery."""
+"""Current v4 defaults, explicit frozen v2 fixtures and historical v1 recovery."""
 import hashlib
 import json
 from pathlib import Path
@@ -26,12 +26,15 @@ V1_PINS = {
 
 
 class CurrentLexicalConfigTests(unittest.TestCase):
-    def test_default_config_paths_select_exact_frozen_v2(self):
+    def test_default_paths_select_v4_and_historical_v2_remains_pinned(self):
         runner = runpy.run_path(str(ROOT / "scripts/05_run_eligibility.py"))
         self.assertEqual(runner["DEFAULT_CONFIGS"], [
             "configs/perturbations/teencode.yaml", "configs/perturbations/abbreviation.yaml"])
         for ph, (count, digest) in V2_PINS.items():
-            path = ROOT / "configs/perturbations" / f"{ph}.yaml"
+            current = load_mapping_rules(ROOT / "configs/perturbations" / f"{ph}.yaml")
+            self.assertTrue(all(r.config_version == "v4" and r.config_status == "candidate" for r in current))
+            self.assertEqual(sum(len(r.variants) for r in current), {"teencode":32,"abbreviation":135}[ph])
+            path = ROOT / "tests/fixtures/tc_abb_wave2" / f"{ph}_v2.yaml"
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
             rules = load_mapping_rules(path)
             self.assertEqual(sum(len(r.variants) for r in rules), count)
@@ -45,6 +48,8 @@ class CurrentLexicalConfigTests(unittest.TestCase):
             result = subprocess.run([
                 sys.executable, "-B", str(ROOT / "scripts/05_run_eligibility.py"),
                 "--input", str(source), "--output", str(output), "--counts-output", str(counts),
+                "--configs", str(ROOT/"tests/fixtures/tc_abb_wave2/teencode_v2.yaml"),
+                str(ROOT/"tests/fixtures/tc_abb_wave2/abbreviation_v2.yaml"),
             ], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("teencode=v2/frozen", result.stdout)
@@ -67,7 +72,7 @@ class CurrentLexicalConfigTests(unittest.TestCase):
                                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("not Official A2 activation or A3 execution", " ".join(result.stdout.split()))
-        self.assertIn("external approvals remain required", " ".join(result.stdout.split()))
+        self.assertIn("external official-run approvals remain required", " ".join(result.stdout.split()))
 
     def test_historical_v1_bytes_and_detector_result_remain_reproducible(self):
         with tempfile.TemporaryDirectory(prefix="HISTORICAL_V1_QA_") as tmp:

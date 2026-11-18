@@ -72,7 +72,7 @@ khi có explicit release/cleanup approval. Xem `docs/rules/obf53_prerelease.md`.
 - `models/`: cấu hình PhoBERT, ViSoBERT, XLM-R.
 - `perturbations/`: mapping/rules cho 7 phenomena.
 
-TC/ABB `v3/candidate` dùng YAML gọn trong `configs/perturbations/` cho operational
+TC/ABB `v4/candidate` (TC32 + ABB135, chờ Giang acceptance) dùng YAML gọn trong `configs/perturbations/` cho operational
 mappings và tham chiếu SHA-256 tới authority manifest chung bên dưới; metadata
 identity/restriction chi tiết không lặp lại trong YAML.
 
@@ -83,10 +83,13 @@ Theo dõi data lineage.
 - `interim/`: dữ liệu trung gian như preprocessing, canonical draft, eligibility.
 - `processed/`: benchmark/dataset đã hoàn thiện để chạy experiment.
 - `manifests/`: source IDs, sampling seed, benchmark version và metadata tái lập.
-- `manifests/g2/tc_abb_candidate_authority_v3.json`: authority/provenance có version
+- `manifests/g2/tc_abb_candidate_authority_v4.json`: working authority/provenance có version
   cho TC/ABB candidate; giữ identities, case decisions, occurrence HOLDs, exclusions
   theo phenomenon và contextual restrictions. Loader kiểm tra hash trước khi parse.
   Historical evidence locators là lineage, không là phụ thuộc runtime bên ngoài repo.
+- `manifests/g2/tc_abb_candidate_authority_v3.json`: baseline TC32 + ABB100 bất biến;
+  YAML byte-exact tại `tests/fixtures/tc_abb_ready35/baseline_v3/`, load độc lập qua closed registry.
+  Chi tiết candidate và audit-only serializer: `docs/releases/G2_TC_ABB_READY35_CANDIDATE_V4.md`.
 - `manifests/g2/obf35_candidate_authority_v3.json`: OBF35 lexical/first-pass/evidence
   authority và variant guards cho dedicated v3 candidate YAML; không thay OBF18
   historical resource hoặc cấp official release. Chi tiết ở `docs/rules/obf35_candidate_v3.md`.

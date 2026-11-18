@@ -1,12 +1,11 @@
-# Working lexical candidates only; not an official frozen release.
-version: v3
+version: v4
 status: candidate
 phenomenon: abbreviation
 provenance:
   historical_release_id: G2_RESOURCES_V2_20261018_R1
 authority_manifest:
-  path: data/manifests/g2/tc_abb_candidate_authority_v3.json
-  sha256: 78b4f003ac52992244848e172875f03a3dec0510e182579e2c0b07577ef2069f
+  path: data/manifests/g2/tc_abb_candidate_authority_v4.json
+  sha256: e636df1eb05ceba4707e8add8530944cc3099de9beb53414a7294d0256c75aa7
 mappings:
   không:
   - k
@@ -17,6 +16,8 @@ mappings:
   - dc
   mọi người:
   - mn
+  - mng
+  - mnguoi
   quá:
   - qá
   - qa
@@ -175,3 +176,65 @@ mappings:
   - bn
   chuyện:
   - chn
+  làm:
+  - lm
+  học:
+  - hc
+  dễ thương:
+  - dth
+  trước:
+  - trc
+  bác sĩ:
+  - bs
+  bây giờ:
+  - bgiờ
+  vấn đề:
+  - vđề
+  xong:
+  - xg
+  - xog
+  thiệt:
+  - tht
+  chúng nó:
+  - cno
+  chúng ta:
+  - cta
+  chương trình:
+  - ctrinh
+  chị em:
+  - ce
+  hôm nay:
+  - hnay
+  hôm nọ:
+  - hno
+  không biết:
+  - kbt
+  kết quả:
+  - kq
+  người khác:
+  - ngkhac
+  người ta:
+  - ngta
+  - nta
+  người yêu:
+  - ngy
+  người yêu cũ:
+  - nyc
+  nhưng:
+  - nhg
+  - nhưg
+  quan trọng:
+  - qtrong
+  thời gian:
+  - tgian
+  - thgian
+  trà sữa:
+  - tsua
+  video:
+  - vid
+  xây dựng:
+  - xd
+  đang:
+  - đag
+  điện thoại:
+  - đth

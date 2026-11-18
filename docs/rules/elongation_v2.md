@@ -89,3 +89,24 @@ Official EL51 cần package/profile/manifest mới, approvals mới và committe
 code pins phù hợp. Old release gates phải từ chối active candidate hoặc code/hash
 không khớp. Task implementation không thay đổi authorization, Frozen Stable Hash,
 Part1 position selection, source-balanced evaluation hoặc model methodology.
+
+## Technical Owner Acceptance — 2026-11-07
+
+**EL51 Technical Closure — DONE.** Giang chấp nhận technical candidate
+`v2/candidate` theo exact SHA-256
+`e809eb3518ac3139aad727744bf83fb763fb4ee3ac1b962d517a3a810afb282f`.
+Phạm vi là 51 targets theo thứ tự (20 EL20 + 31 Human APPROVE), với
+`dịch` giữ UNCERTAIN và excluded. Scoped QA đạt 256/256 regression
+PASS và 51/51 frozen Part1 tests PASS ở suite riêng. Certificate 23/10
+và original hash được bảo toàn.
+
+`thật` giữ primary support `EL_B3_EVID_002375`.
+`V2_VLN_PAIR_000140` vẫn excluded khỏi verified support. Provenance
+exception vẫn OPEN và ba Stage B FAIL lịch sử giữ nguyên.
+
+G2 Resource Closure vẫn IN PROGRESS. EL51 vẫn là candidate,
+`release_authorized=false` và contextual eligibility chưa được xác lập.
+Official Stage H/I/J, C3 Part1, C5, dataset freeze và release cần thẩm quyền
+riêng. Chưa xác lập C5 Train-only independence.
+
+[Immutable Technical Owner Acceptance record](../../data/manifests/g2/elongation_owner_technical_candidate_acceptance_el51_20261107_r1.json).

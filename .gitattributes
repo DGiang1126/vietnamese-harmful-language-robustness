@@ -32,6 +32,14 @@
 /data/manifests/g2/snapshots/obf_v5_candidate_20261025/obf53_prerelease_authority_v4_r2.json -text
 /data/manifests/g2/snapshots/obf_v5_candidate_20261025/obfuscation_targets_v4_prerelease.yaml -text
 /data/manifests/g2/tc_abb_candidate_authority_v3.json -text
+/data/manifests/g2/tc_abb_candidate_authority_v4.json -text
+/tests/fixtures/tc_abb_ready35/baseline_v3/teencode.yaml -text
+/tests/fixtures/tc_abb_ready35/baseline_v3/abbreviation.yaml -text
+/tests/fixtures/tc_abb_ready35/ready35_oracles.csv -text
+/tests/test_tc_abb_ready35_candidate.py -text
+/src/analysis/tc_abb_candidate_coverage.py -text
+/scripts/audit_tc_abb_candidate_coverage.py -text
+/docs/releases/G2_TC_ABB_READY35_CANDIDATE_V4.md -text
 /docs/rules/obf53_prerelease.md -text
 /docs/rules/obf_pm001_whole_span_v6_candidate.md -text
 /docs/rules/obf_pm004_unicode_boundary_v7_candidate.md -text
@@ -78,9 +86,38 @@
 /tests/fixtures/tc_abb_wave2/teencode_v2.yaml -text
 /tests/fixtures/tc_abb_wave2/wave2_approved_oracles.csv -text
 
-# Preserve accepted frozen Part1 source bytes.
-/src/data/c3_part1_builder.py -text
+# Opt-in STRICT355 Consolidated147. Accepted v3/v4 bytes remain unchanged.
+/configs/perturbations/teencode_v5_candidate.yaml -text
+/configs/perturbations/abbreviation_v5_candidate.yaml -text
+/data/manifests/g2/tc_abb_candidate_authority_v5.json -text
+/src/eligibility/tc_abb_consolidated147.py -text
+/src/eligibility/tc_abb_release.py -text
+/tests/fixtures/tc_abb_consolidated147/baseline_v4/teencode.yaml -text
+/tests/fixtures/tc_abb_consolidated147/baseline_v4/abbreviation.yaml -text
+/tests/fixtures/tc_abb_consolidated147/oracles.json -text
+/tests/test_tc_abb_consolidated147_candidate.py -text
+/docs/releases/G2_TC_ABB_CONSOLIDATED147_CANDIDATE_V5.md -text
 
-# Preserve accepted R4.1 methodology document bytes.
+# Opt-in NSW128 v6. Historical v3/v4/v5 and default resources stay unchanged.
+/configs/perturbations/teencode_v6_candidate.yaml -text
+/configs/perturbations/abbreviation_v6_candidate.yaml -text
+/data/manifests/g2/tc_abb_candidate_authority_v6.json -text
+/src/eligibility/tc_abb_nsw128.py -text
+/tests/fixtures/tc_abb_nsw128/oracles.json -text
+/tests/test_tc_abb_nsw128_candidate.py -text
+/docs/releases/G2_TC_ABB_NSW128_CANDIDATE_V6.md -text
+
+# Opt-in TAXALIGN105 R2 v7; accepted v6/default v4 bytes remain unchanged.
+/configs/perturbations/teencode_v7_candidate.yaml -text
+/configs/perturbations/abbreviation_v7_candidate.yaml -text
+/data/manifests/g2/tc_abb_candidate_authority_v7.json -text
+/src/eligibility/tc_abb_taxalign105.py -text
+/tests/fixtures/tc_abb_taxalign105/oracles.json -text
+/tests/test_tc_abb_taxalign105_candidate.py -text
+/docs/releases/G2_TC_ABB_TAXALIGN105_CANDIDATE_V7.md -text
+/data/manifests/g2/tc_abb_owner_technical_baseline_acceptance_v6_20261101_r1.json -text
+
+# Preserve frozen C3 scientific source and methodology bytes.
+/src/data/c3_part1_builder.py -text
 /docs/c3_sixphenom_human_review_protocol.md -text
 /docs/master_pipeline.md -text

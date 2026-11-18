@@ -24,6 +24,8 @@ from src.eligibility import mapping_detector as mapping_implementation
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT/"tests/fixtures/tc_abb_wave2"
+BASELINE = ROOT/"tests/fixtures/tc_abb_ready35/baseline_v3"
+V3_AUTHORITY = mapping_implementation.CANDIDATE_PROFILES[("v3", "candidate")]["path"]
 PINS = {
     "abbreviation_v2.yaml": "100c847644794dadd9fec0a99bb88b6bd167225138c4dd8055e902c34c576a38",
     "case_policy_oracles.csv": "0fe1c17c33624d71bd8431ec7097e8273f94403f1da79ec60ed49efcbd1303af",
@@ -53,7 +55,7 @@ class TCABBWave2CandidateTests(unittest.TestCase):
                 raise AssertionError("Pinned independent fixture changed: "+name)
         cls.rules=[];cls.configs={};cls.operational_configs={}
         for ph in ("teencode","abbreviation"):
-            p=ROOT/f"configs/perturbations/{ph}.yaml"
+            p=BASELINE/f"{ph}.yaml"
             cls.operational_configs[ph]=yaml.safe_load(p.read_text("utf-8"))
             loaded=load_mapping_rules(p)
             # Test the actual compact loader; retain the old assertion shape
@@ -82,10 +84,10 @@ class TCABBWave2CandidateTests(unittest.TestCase):
                 p.write_text(raw,encoding="utf-8")
             else:
                 ph=config["candidate_scope"]["identities"][0]["phenomenon"]
-                authority=json.loads((ROOT/mapping_implementation.AUTHORITY_MANIFEST_PATH).read_text("utf-8"))
+                authority=json.loads((ROOT/V3_AUTHORITY).read_text("utf-8"))
                 authority["resources"][ph].update(copy.deepcopy(config["candidate_scope"]))
                 authority["resources"][ph]["provenance"]=copy.deepcopy(config["provenance"])
-                path=root/mapping_implementation.AUTHORITY_MANIFEST_PATH
+                path=root/V3_AUTHORITY
                 path.parent.mkdir(parents=True)
                 path.write_bytes((json.dumps(authority,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode("utf-8"))
                 compact=copy.deepcopy(self.operational_configs[ph])
@@ -325,7 +327,8 @@ class TCABBWave2CandidateTests(unittest.TestCase):
             root=Path(tmp);source=root/"in.csv";out=root/"out.csv";counts=root/"counts.csv"
             pd.DataFrame([dict(source_id="0001",canonical_draft="tôi anh em thằng thường không sao",label=0)]).to_csv(source,index=False)
             cmd=[sys.executable,"-B","-X","utf8",str(ROOT/"scripts/05_run_eligibility.py"),"--input",str(source),
-                 "--output",str(out),"--counts-output",str(counts)]
+                 "--output",str(out),"--counts-output",str(counts),
+                 "--configs",str(BASELINE/"teencode.yaml"),str(BASELINE/"abbreviation.yaml")]
             proc=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True,encoding="utf-8")
             self.assertEqual(proc.returncode,0,proc.stderr)
             df=pd.read_csv(out,dtype={"source_id":str})
@@ -351,7 +354,8 @@ class TCABBWave2CandidateTests(unittest.TestCase):
             pd.DataFrame([dict(source_id="SYN_SEVEN",canonical_draft="tôi anh em không đẹp ngu chia tay",label=0)]).to_csv(source,index=False)
             cmd=[sys.executable,"-B","-X","utf8",str(ROOT/"scripts/05_run_eligibility.py"),"--input",str(source),
                  "--output",str(out),"--counts-output",str(counts),"--detectors","teencode","abbreviation",
-                 "missing_diacritics","keyboard","elongation","obfuscation","spacing"]
+                 "missing_diacritics","keyboard","elongation","obfuscation","spacing",
+                 "--configs",str(BASELINE/"teencode.yaml"),str(BASELINE/"abbreviation.yaml")]
             proc=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True,encoding="utf-8")
             self.assertEqual(proc.returncode,0,proc.stderr)
             df=pd.read_csv(out,keep_default_na=False)
