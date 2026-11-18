@@ -1,0 +1,4 @@
+# Additional dependency for synthetic SentencePiece ModelProto QA only.
+# Actual model execution must use Tin's separately reviewed C1 V2 environment lock.
+sentencepiece==0.2.1
+protobuf>=3.20.3

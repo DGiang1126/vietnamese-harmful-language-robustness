@@ -1,5 +1,6 @@
 """Hash-verified local fine-tuned C1 checkpoints; no pretrained/network fallback."""
 from __future__ import annotations
+from contextlib import nullcontext
 import hashlib
 import json
 import math
@@ -28,7 +29,7 @@ def _under(root, relative):
     return p
 
 
-def verify_checkpoint(manifest_path, model_id, frozen_root=None):
+def verify_checkpoint(manifest_path, model_id, frozen_root=None, *, tokenizer_contract=None):
     """Verify all component bytes in FINALIZE_CHECKPOINT_FREEZE manifest.
 
     Root override only relocates the frozen snapshot; hashes remain mandatory.
@@ -38,6 +39,27 @@ def verify_checkpoint(manifest_path, model_id, frozen_root=None):
         raise InferenceError("Unknown model ID")
     manifest_path = Path(manifest_path)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    # Explicit derived C1 V2 schema; the historical fast-tokenizer path below
+    # remains unchanged. Import lazily to keep Part1 independent of this adapter.
+    schema = manifest.get("schema_version")
+    if isinstance(schema, str) and schema.startswith("c1-v2-slow-snapshot"):
+        from src.models.c3_c1_v2_adapter import verify_snapshot, equal
+        root = Path(frozen_root) if frozen_root else Path(manifest["frozen_root"])
+        snapshot = verify_snapshot(manifest, root)
+        contract = snapshot["models"][model_id]["tokenizer_contract"]
+        if tokenizer_contract is not None and not equal(tokenizer_contract, contract):
+            raise InferenceError("C1 V2 tokenizer contract differs from verified provenance")
+        key = "XLM_R" if model_id == "XLM-R" else model_id
+        return root / key / "best_model", {
+            "model_id": model_id, "checkpoint_sha256_manifest": sha256_file(manifest_path),
+            "component_hashes": {r["relative_path"]: r["sha256"] for r in snapshot["files"] if r["model"] == key},
+            "baseline_approval": "PENDING_GIANG_CONFIRMATION", "snapshot_schema": snapshot["schema_version"],
+            "tokenizer_contract": contract, "tokenizer_dependencies": snapshot["tokenizer_dependencies"],
+            "runtime_packages": snapshot["runtime_packages"], "evidence_sha256": snapshot["evidence"],
+            "inference_contract": snapshot["inference_contract"],
+        }
+    if tokenizer_contract is not None:
+        raise InferenceError("Slow tokenizer contract requires the verified C1 V2 snapshot schema")
     if manifest.get("snapshot_status") != "SNAPSHOT_COMPLETE":
         raise InferenceError("Frozen snapshot is incomplete")
     root = Path(frozen_root) if frozen_root else Path(manifest["frozen_root"])
@@ -121,15 +143,25 @@ class FrozenClassifier:
             raise InferenceError("Historical C1 max_length=128 must be preserved")
         if use_fast is not None and type(use_fast) is not bool:
             raise InferenceError("use_fast must be an explicit boolean or None")
-        if use_fast is None:
-            use_fast = model_id != "PhoBERT"
         folder, provenance = verify_checkpoint(manifest_path, model_id, frozen_root)
+        contract = provenance.get("tokenizer_contract")
+        if contract is not None:
+            if use_fast not in (None, False):
+                raise InferenceError("C1 V2 requires use_fast=False")
+            use_fast = False
+            from src.models.c3_c1_v2_adapter import verify_runtime
+            verify_runtime(provenance)
+        elif use_fast is None:
+            use_fast = model_id != "PhoBERT"
         import torch
         from transformers import AutoTokenizer, AutoModelForSequenceClassification, set_seed
         set_seed(42)
         config = json.loads((folder / "tokenizer_config.json").read_text(encoding="utf-8"))
         self.tokenizer = AutoTokenizer.from_pretrained(str(folder), local_files_only=True,
                 use_fast=use_fast, trust_remote_code=False, **tokenizer_compat_kwargs(config))
+        if contract is not None:
+            from src.models.c3_c1_v2_adapter import verify_loaded_tokenizer
+            verify_loaded_tokenizer(self.tokenizer, contract)
         model, loading_info = AutoModelForSequenceClassification.from_pretrained(
             str(folder), local_files_only=True, trust_remote_code=False, output_loading_info=True)
         if any(loading_info.get(k) for k in ("missing_keys", "unexpected_keys", "mismatched_keys", "error_msgs")):
@@ -138,7 +170,10 @@ class FrozenClassifier:
             raise InferenceError("Loaded classifier head/mapping mismatch")
         if len(self.tokenizer) > model.get_input_embeddings().num_embeddings:
             raise InferenceError("Tokenizer vocabulary exceeds embedding table")
+        if contract is not None:
+            model = model.float()  # C1 V2 FP32 inference, never autocast or resize.
         self.model = model.to(device).eval()
+        self._c1_v2_slow = contract is not None
         self.torch = torch
         self.batch_size, self.max_length, self.device = batch_size, max_length, device
         self.provenance = {**provenance, "device": str(device), "batch_size": batch_size,
@@ -151,7 +186,9 @@ class FrozenClassifier:
         if not texts or any(not isinstance(t, str) or not t.strip() for t in texts):
             raise InferenceError("Empty batch or blank/non-string text")
         output = []
-        with self.torch.inference_mode():
+        precision = (self.torch.autocast(device_type=str(self.device).split(":")[0], enabled=False)
+                     if getattr(self, "_c1_v2_slow", False) else nullcontext())
+        with self.torch.inference_mode(), precision:
             for start in range(0, len(texts), self.batch_size):
                 batch = texts[start:start + self.batch_size]
                 encoded = self.tokenizer(batch, padding=True, truncation=True,
