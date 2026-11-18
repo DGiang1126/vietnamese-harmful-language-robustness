@@ -1,0 +1,618 @@
+{
+  "status": "C3_PART2_INFERENCE_RUNNER_ENGINEERING_QA_PASS",
+  "date_local": "2026-11-16",
+  "timezone": "Asia/Saigon",
+  "engineering_owner": "Giang",
+  "future_official_executor": "Tín",
+  "official_inference_status": "PENDING_FUTURE_C1_V2_AND_MODE_APPROVALS",
+  "real_model_inference_executed": false,
+  "actual_modes_executed": [
+    "validate-only",
+    "synthetic"
+  ],
+  "real_mode_code_paths": "Automated fixtures use test-only checkpoint bytes, authority documents and mock classifier objects.",
+  "files": {
+    "src/models/c3_part2_authority.py": {
+      "sha256": "c877b30a43a987008f838a993c03a3ced73a055089149cd7d28f7edee6100a06",
+      "lines": 174,
+      "bytes": 9313
+    },
+    "src/models/c3_part2_shards.py": {
+      "sha256": "0e4815779e353a516ef5d53e066ac24db287e7f406b3d1cc57cf07bff020640a",
+      "lines": 227,
+      "bytes": 11329
+    },
+    "scripts/c3_part2_severity_inference.py": {
+      "sha256": "4c63a36710945b358c1e1aff829cecf5f640cde556c44f603f5a6b89cac3209b",
+      "lines": 319,
+      "bytes": 18382
+    },
+    "tests/test_c3_part2_authority.py": {
+      "sha256": "125836e6dd1a13bb991d5dcc9f8531f3aeef18b55808ffd6bbfab2cc7806b128",
+      "lines": 200,
+      "bytes": 9989
+    },
+    "tests/test_c3_part2_inference.py": {
+      "sha256": "bcc1a30325d197310db1107a433f0df67f9c362e26c592572b2e7df80ab2fbc6",
+      "lines": 379,
+      "bytes": 16768
+    },
+    "docs/c3_part2_severity_inference_runner.md": {
+      "sha256": "4f4f4c873579c5a70ca87260caab907830dac39e4509a08d151ef768cd08e615",
+      "lines": 342,
+      "bytes": 23382
+    }
+  },
+  "helper_justification": "src/models/c3_part2_shards.py owns atomic publication, process locks, context binding, shard revalidation and deterministic merge. It reuses Task3 prediction validation without partial scoring.",
+  "cli": {
+    "entrypoint": "python -B scripts/c3_part2_severity_inference.py",
+    "required": [
+      "--mode",
+      "--benchmark-root",
+      "--output-dir"
+    ],
+    "optional": [
+      "--evidence-root",
+      "--durable-root",
+      "--resume",
+      "--c1-authority",
+      "--c1-authority-sha256",
+      "--owner-approval",
+      "--owner-approval-sha256",
+      "--checkpoint-root",
+      "--device",
+      "--batch-size"
+    ],
+    "modes": [
+      "validate-only",
+      "synthetic",
+      "real-smoke",
+      "full"
+    ],
+    "documentation": "docs/c3_part2_severity_inference_runner.md",
+    "exit_codes": {
+      "0": "completed technical/authorized mode",
+      "2": "blocked run or invalid CLI arguments"
+    }
+  },
+  "authority_contract": {
+    "c1_schema": "c3-part2-c1-authority-v1",
+    "approval_schema": "c3-part2-owner-approval-v1",
+    "approval_mode": "Exactly one real-smoke or full per separate mode-specific record.",
+    "independent_checksums": "Both authority and Owner approval SHA-256 must be supplied independently by Giang.",
+    "shared_part1_snapshot": "Pinned Part1 C1 V2 authority must agree on baseline, checkpoint manifest, model/tokenizer/component/input contracts, training-input evidence, runtime and labels.",
+    "frozen_benchmark": "All eight CSV/manifest pin pairs must agree with independent release registry and reader.",
+    "code": "Exact Git HEAD, runner version and complete executable code SHA-256 mapping are approved.",
+    "adapter_capabilities": "Existing FrozenClassifier supports exact text, no external segmentation, max_length 128, truncation and dynamic batch padding. These capabilities do not establish the pending final C1 V2 contract.",
+    "actual_final_c1_values_provided": false
+  },
+  "output_contract": {
+    "prediction_fields": [
+      "model_id",
+      "package_id",
+      "record_id",
+      "input_sha256",
+      "pred_label_id",
+      "logit_0",
+      "logit_1",
+      "logit_2"
+    ],
+    "shard_schema": "c3-part2-shard-v1",
+    "full_expected_shards": 30,
+    "full_rows_per_shard": 1800,
+    "smoke_expected_shards": 30,
+    "smoke_rows_per_shard": 12,
+    "context": "Immutable code/Git/benchmark/input/model/authority/runtime/hardware/execution/storage binding.",
+    "shard_receipt": "COMPLETED status, context/model/condition/mode/origin, benchmark/checkpoint pins, exact identity digest, row count, output SHA-256 and model/tokenizer provenance.",
+    "temporary_outputs": ".staging directories are uncommitted and ignored on recovery.",
+    "final_outputs": "context/, shards/, optional smoke/, complete/ with deterministic merged JSONL, permitted metric file and hashed run_manifest.json.",
+    "durable_storage": "Real modes require declared persistent root. /content paths require a mounted /content/drive. Cross-client cloud sync and actual Colab reset behavior remain executor environment checks."
+  },
+  "pytest": {
+    "command": "python -B -m pytest -q tests/test_c3_part2_authority.py tests/test_c3_part2_inference.py tests/test_c3_part2_frozen.py tests/test_c3_part2_metrics.py tests/test_c3_part1_v2_inference.py tests/test_c3_frozen_inference.py tests/test_c3_source_balanced_metrics.py",
+    "exit_code": 0,
+    "passed": 280,
+    "new_task4_tests": 55,
+    "existing_regression_tests": 225,
+    "output": "........................................................................ [ 25%]\r\n........................................................................ [ 51%]\r\n........................................................................ [ 77%]\r\n................................................................         [100%]\r\n280 passed in 54.61s\r\n"
+  },
+  "actual_integration": {
+    "output_root": "C:\\Users\\pc\\Downloads\\C3_PART2_RUNNER_ENGINEERING_QA_20261116",
+    "commands": [
+      {
+        "name": "validate-only",
+        "cmd": "python -B -X utf8 scripts/c3_part2_severity_inference.py --mode validate-only --benchmark-root 'C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT' --evidence-root 'C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT' --output-dir 'C:\\Users\\pc\\Downloads\\C3_PART2_RUNNER_ENGINEERING_QA_20261116\\validate_only_v2' --durable-root 'C:\\Users\\pc\\Downloads\\C3_PART2_RUNNER_ENGINEERING_QA_20261116'"
+      },
+      {
+        "name": "synthetic",
+        "cmd": "python -B -X utf8 scripts/c3_part2_severity_inference.py --mode synthetic --benchmark-root 'C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT' --evidence-root 'C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT' --output-dir 'C:\\Users\\pc\\Downloads\\C3_PART2_RUNNER_ENGINEERING_QA_20261116\\synthetic_v2' --durable-root 'C:\\Users\\pc\\Downloads\\C3_PART2_RUNNER_ENGINEERING_QA_20261116'"
+      }
+    ],
+    "validate_only": {
+      "status": "C3_PART2_DATASET_VALIDATED",
+      "mode": "validate-only",
+      "official_metrics": false,
+      "prediction_count": 0,
+      "shard_count": 0,
+      "result_group_count": 0,
+      "macro_f1_observation_count": 0,
+      "robustness_drop_count": 0,
+      "runtime_packages": {
+        "tokenizers": "0.21.1",
+        "torch": "2.9.0",
+        "transformers": "4.51.3"
+      },
+      "storage": {
+        "durable_root_declared": true,
+        "recovery_scope": "DECLARED_PERSISTENT_STORAGE",
+        "storage_verification": "Caller declares durability; filesystem must support locks, fsync and atomic rename"
+      },
+      "code_state": {
+        "code_sha256": {
+          "scripts/c3_part2_severity_inference.py": "4c63a36710945b358c1e1aff829cecf5f640cde556c44f603f5a6b89cac3209b",
+          "src/data/c3_part1_v2_frozen.py": "8a73ad57237643a793d66ecf28cb165a12ce24afe559137873a86b3d63eae4e0",
+          "src/data/c3_part2_frozen.py": "f9822f4c50833648286ad53a2f52aae8cd825c5fc01faee5c72e1250083fdf0b",
+          "src/evaluation/c3_part2_metrics.py": "3e5be506d8a230e7f1cfb0939fa4613a85553064aa26143b4618d7effd9a41a1",
+          "src/evaluation/c3_source_balanced_metrics.py": "71d8ee5cb3b0c0691896f068c93586b28486f46b4f9855d0f4c98439344915e4",
+          "src/models/c3_frozen_inference.py": "9537d9dec2ab5d20d73449aa4ee10c73ea045863d1b5d2cc588ab30775b315a4",
+          "src/models/c3_part1_v2_authority.py": "45c721e0451afad99e01fa91b5bbbbcf8106aaf1e5f2de932cbacd31a6e50b2c",
+          "src/models/c3_part2_authority.py": "c877b30a43a987008f838a993c03a3ced73a055089149cd7d28f7edee6100a06",
+          "src/models/c3_part2_shards.py": "0e4815779e353a516ef5d53e066ac24db287e7f406b3d1cc57cf07bff020640a"
+        },
+        "git_branch": "giang-c3-part2-engineering",
+        "git_head": "f13b54d291ea5628b6adea91aefac5c5f6a3f61d"
+      },
+      "model_ids": [],
+      "context_sha256": "e834df6c409190db68dd1070cf9172087e5e34c55c670a2d5168a0ef798b944d",
+      "verified_input_files": 69,
+      "cli": {
+        "chunk_id": "e1f733",
+        "wall_time_seconds": 0.000022,
+        "exit_code": 0,
+        "original_token_count": 31,
+        "output": "C3_PART2_DATASET_VALIDATED: 0 predictions; C:\\Users\\pc\\Downloads\\C3_PART2_RUNNER_ENGINEERING_QA_20261116\\validate_only_v2\r\n"
+      }
+    },
+    "synthetic": {
+      "status": "C3_PART2_SYNTHETIC_QA_PASS",
+      "mode": "synthetic",
+      "official_metrics": false,
+      "prediction_count": 54000,
+      "shard_count": 30,
+      "result_group_count": 30,
+      "macro_f1_observation_count": 120,
+      "robustness_drop_count": 90,
+      "runtime_packages": {
+        "tokenizers": "0.21.1",
+        "torch": "2.9.0",
+        "transformers": "4.51.3"
+      },
+      "storage": {
+        "durable_root_declared": true,
+        "recovery_scope": "DECLARED_PERSISTENT_STORAGE",
+        "storage_verification": "Caller declares durability; filesystem must support locks, fsync and atomic rename"
+      },
+      "code_state": {
+        "code_sha256": {
+          "scripts/c3_part2_severity_inference.py": "4c63a36710945b358c1e1aff829cecf5f640cde556c44f603f5a6b89cac3209b",
+          "src/data/c3_part1_v2_frozen.py": "8a73ad57237643a793d66ecf28cb165a12ce24afe559137873a86b3d63eae4e0",
+          "src/data/c3_part2_frozen.py": "f9822f4c50833648286ad53a2f52aae8cd825c5fc01faee5c72e1250083fdf0b",
+          "src/evaluation/c3_part2_metrics.py": "3e5be506d8a230e7f1cfb0939fa4613a85553064aa26143b4618d7effd9a41a1",
+          "src/evaluation/c3_source_balanced_metrics.py": "71d8ee5cb3b0c0691896f068c93586b28486f46b4f9855d0f4c98439344915e4",
+          "src/models/c3_frozen_inference.py": "9537d9dec2ab5d20d73449aa4ee10c73ea045863d1b5d2cc588ab30775b315a4",
+          "src/models/c3_part1_v2_authority.py": "45c721e0451afad99e01fa91b5bbbbcf8106aaf1e5f2de932cbacd31a6e50b2c",
+          "src/models/c3_part2_authority.py": "c877b30a43a987008f838a993c03a3ced73a055089149cd7d28f7edee6100a06",
+          "src/models/c3_part2_shards.py": "0e4815779e353a516ef5d53e066ac24db287e7f406b3d1cc57cf07bff020640a"
+        },
+        "git_branch": "giang-c3-part2-engineering",
+        "git_head": "f13b54d291ea5628b6adea91aefac5c5f6a3f61d"
+      },
+      "model_ids": [
+        "SYNTHETIC_PhoBERT",
+        "SYNTHETIC_ViSoBERT",
+        "SYNTHETIC_XLM-R"
+      ],
+      "context_sha256": "eb9d93c1a4fcf3697d0f6b37dcb185a86ffb1f661d5b5c88153d4eb33e630ad1",
+      "verified_input_files": 69,
+      "cli": {
+        "chunk_id": "2750a2",
+        "wall_time_seconds": 0.0000598,
+        "exit_code": 0,
+        "original_token_count": 31,
+        "output": "C3_PART2_SYNTHETIC_QA_PASS: 54000 predictions; C:\\Users\\pc\\Downloads\\C3_PART2_RUNNER_ENGINEERING_QA_20261116\\synthetic_v2\r\n"
+      }
+    },
+    "serialized_prediction_qa": {
+      "merged_rows": 54000,
+      "unique_model_package_record_keys": 54000,
+      "rescored_from_disk_matches_published_metrics": true,
+      "result_groups": 30,
+      "macro_f1_observations": 120,
+      "signed_comparisons": 90,
+      "official_metrics": false
+    }
+  },
+  "recovery_qa": {
+    "same_context_resume_command": "python -B -X utf8 scripts/c3_part2_severity_inference.py --mode synthetic --benchmark-root 'C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT' --evidence-root 'C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT' --output-dir 'C:\\Users\\pc\\Downloads\\C3_PART2_RUNNER_ENGINEERING_QA_20261116\\synthetic_v2' --durable-root 'C:\\Users\\pc\\Downloads\\C3_PART2_RUNNER_ENGINEERING_QA_20261116' --resume",
+    "same_context_resume_result": {
+      "chunk_id": "1ca5a1",
+      "wall_time_seconds": 0.0000356,
+      "exit_code": 0,
+      "original_token_count": 31,
+      "output": "C3_PART2_SYNTHETIC_QA_PASS: 54000 predictions; C:\\Users\\pc\\Downloads\\C3_PART2_RUNNER_ENGINEERING_QA_20261116\\synthetic_v2\r\n"
+    },
+    "completed_files_byte_identical_after_resume": 64,
+    "model_condition_shards_verified_after_resume": 30,
+    "changed_code_resume_rejection": {
+      "command": [
+        "C:\\Users\\pc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/c3_part2_severity_inference.py",
+        "--mode",
+        "synthetic",
+        "--benchmark-root",
+        "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT",
+        "--evidence-root",
+        "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT",
+        "--output-dir",
+        "C:\\Users\\pc\\Downloads\\C3_PART2_RUNNER_ENGINEERING_QA_20261116\\synthetic",
+        "--durable-root",
+        "C:\\Users\\pc\\Downloads\\C3_PART2_RUNNER_ENGINEERING_QA_20261116",
+        "--resume"
+      ],
+      "returncode": 2,
+      "stderr": "C3_PART2_RUNNER_BLOCKED: InferenceError: Resume with changed authority/benchmark/code/runtime/context\n",
+      "expected_rejection": true
+    },
+    "interruption_tests": [
+      "One committed mock-real shard survives an inference interruption, restart computes the remaining 29 shards, complete resume loads no classifier.",
+      "Failure before completion-receipt publication leaves only uncommitted staging, then retries safely.",
+      "A separate process exits via os._exit(73), releases the OS lock, and a cold process resumes from disk.",
+      "Corrupted/incomplete/missing/duplicate/mixed-model/mixed-benchmark/mixed-provenance shards are rejected.",
+      "Changed valid Owner approval is rejected during resume.",
+      "Changed merged files and synthetic output marked official are rejected.",
+      "Publication paths escaping the run directory are rejected."
+    ]
+  },
+  "frozen_input_revalidation": {
+    "files_checked_before": 69,
+    "files_checked_after": 69,
+    "all_sha256_and_sizes_unchanged": true,
+    "before_snapshot_sha256": "53f07d2f74de2f4730843fc0a1517641025b43ad16ffc3f32a90a36ff858f197",
+    "after_snapshot_sha256": "53f07d2f74de2f4730843fc0a1517641025b43ad16ffc3f32a90a36ff858f197",
+    "snapshot_format": "SHA-256 of sorted, indented UTF-8 JSON path -> {sha256,bytes}, newline terminated.",
+    "actual_run_manifests_contain_individual_file_pins": true
+  },
+  "completed_output_files_sha256": {
+    "validate_only_v2": {
+      "complete\\run_manifest.json": {
+        "sha256": "8dc518f832271c182e0021000d14f84739234b424af0c8f6a22160c6333f9ff1",
+        "bytes": 24676
+      },
+      "context\\run_context.json": {
+        "sha256": "e834df6c409190db68dd1070cf9172087e5e34c55c670a2d5168a0ef798b944d",
+        "bytes": 16719
+      }
+    },
+    "synthetic_v2": {
+      "complete\\predictions.jsonl": {
+        "sha256": "5f933fd5ec3698b4cb9576d95559937a3be58fe2c944c26fabb4e7d38ab36899",
+        "bytes": 18828000
+      },
+      "complete\\run_manifest.json": {
+        "sha256": "152f3dfccb047a90cbedca75a28dd3c37b250f2730690a4d954f9d9d48c57e63",
+        "bytes": 34161
+      },
+      "complete\\synthetic_metrics.json": {
+        "sha256": "94020125a7b3334ca2c62b12e3e678d5dd56f65dca026a6840d4288df7a65ee9",
+        "bytes": 1377503
+      },
+      "context\\run_context.json": {
+        "sha256": "eb9d93c1a4fcf3697d0f6b37dcb185a86ffb1f661d5b5c88153d4eb33e630ad1",
+        "bytes": 17047
+      },
+      "shards\\shard_014012b47287b89e13d71ccd5452a3dea544ee89858d871d1002288316294e7a\\completion_receipt.json": {
+        "sha256": "d8a957e0024ea8434f0656811a891d68776e52ba80b7c43eb400c4f26aa85747",
+        "bytes": 829
+      },
+      "shards\\shard_014012b47287b89e13d71ccd5452a3dea544ee89858d871d1002288316294e7a\\predictions.jsonl": {
+        "sha256": "80f6ef548e69eead6e04a44578ae21d33c07b82a93264cb07f9281e74f40dea8",
+        "bytes": 631800
+      },
+      "shards\\shard_0360ac8613ae603b0bcd569d0930f814fb85d3eaccfaf925618130fcd60449df\\completion_receipt.json": {
+        "sha256": "c6e03cb8b1ddf1aacfa91d224d92e7bdb64e42ba7faba0f1cfa379b592beb31a",
+        "bytes": 834
+      },
+      "shards\\shard_0360ac8613ae603b0bcd569d0930f814fb85d3eaccfaf925618130fcd60449df\\predictions.jsonl": {
+        "sha256": "a116506f39dd5b481e75010d554d0948646bb1b79a38752adb5f5f67cf33fc8f",
+        "bytes": 660600
+      },
+      "shards\\shard_089508e9039484298b162287b57bf9cd24ee603ddb1f39cdbe9c7fe62900082a\\completion_receipt.json": {
+        "sha256": "30633f2b5a44f0ddcb27ba0d827fcb5dc9d4451fa0f6cb4da02f6249a713ef55",
+        "bytes": 831
+      },
+      "shards\\shard_089508e9039484298b162287b57bf9cd24ee603ddb1f39cdbe9c7fe62900082a\\predictions.jsonl": {
+        "sha256": "b6764baa3b02f6834049156f91e1e3f27559d5bc7c43e197282b7634e9354bff",
+        "bytes": 655200
+      },
+      "shards\\shard_1a7e63c1ddc50f2951a6e354e71618eb6ce4010727a0b58556381f76e821bd66\\completion_receipt.json": {
+        "sha256": "e1b1fa02c7bfa88636ddae247fbadccd472e92fb50f198d4dde0455d9c501954",
+        "bytes": 826
+      },
+      "shards\\shard_1a7e63c1ddc50f2951a6e354e71618eb6ce4010727a0b58556381f76e821bd66\\predictions.jsonl": {
+        "sha256": "135c231a38aa3f05a23583226f97c7b132452710a4e2c54e6774ed8270a1e13c",
+        "bytes": 628200
+      },
+      "shards\\shard_1b3dfa4e89837e1e51af4494e99c227a165968c2a31b9fce9827f90dac065767\\completion_receipt.json": {
+        "sha256": "3c64b8802d311aa59db6b82880f2a0335eca341a615fe323ea9a2951018ff1a6",
+        "bytes": 828
+      },
+      "shards\\shard_1b3dfa4e89837e1e51af4494e99c227a165968c2a31b9fce9827f90dac065767\\predictions.jsonl": {
+        "sha256": "4fe48425addcf01960b43ad1dea1fe7c39c3f96f59f25432b3749587457b8574",
+        "bytes": 649800
+      },
+      "shards\\shard_2186168a25e1f7329f716b1449bfcf297f6db4bf12bbeb4f310c5043d3a2df5c\\completion_receipt.json": {
+        "sha256": "30ea342f2fe64dbe363a53026664bde1ea23e39390e9ac0ab2f0d3b34aa6ba9b",
+        "bytes": 824
+      },
+      "shards\\shard_2186168a25e1f7329f716b1449bfcf297f6db4bf12bbeb4f310c5043d3a2df5c\\predictions.jsonl": {
+        "sha256": "e3a457233829c198dab15d4afd50444df4710e1530428180955d9a96f9e2ec7a",
+        "bytes": 624600
+      },
+      "shards\\shard_257b32b4d82515c8b3fe4594795ff6effd401dc5fdeb325963186a7d68edbe0c\\completion_receipt.json": {
+        "sha256": "81ef15c678d3ae165a0e7425682807cd557a51aab5863cfc367ca0a7c82243b8",
+        "bytes": 832
+      },
+      "shards\\shard_257b32b4d82515c8b3fe4594795ff6effd401dc5fdeb325963186a7d68edbe0c\\predictions.jsonl": {
+        "sha256": "26fc4a830cb5209de188437a1cc08f1098a46e545779aec69f66935ff351ed7a",
+        "bytes": 637200
+      },
+      "shards\\shard_59143b7c5e6eaec416598200b0d07df5cb6d11ef2e7b0db261e4c663bef3e372\\completion_receipt.json": {
+        "sha256": "3d942ed936d044a4f38c1af9c972301ca6586cfae7c37a49e5aab08b9ef03821",
+        "bytes": 838
+      },
+      "shards\\shard_59143b7c5e6eaec416598200b0d07df5cb6d11ef2e7b0db261e4c663bef3e372\\predictions.jsonl": {
+        "sha256": "a34990513f79f880635c6eae45b37681994ca57bb7e42077c8b7d3856ab972b1",
+        "bytes": 662400
+      },
+      "shards\\shard_5dbf33703388978651f87d547787c10901cd95a22a8ebad4f5877d8459c31ab5\\completion_receipt.json": {
+        "sha256": "e774b490f2a380c739b47f84dd4b5e26781d6b2b7bb201f3a9deb43531bfa9f7",
+        "bytes": 823
+      },
+      "shards\\shard_5dbf33703388978651f87d547787c10901cd95a22a8ebad4f5877d8459c31ab5\\predictions.jsonl": {
+        "sha256": "ca15820b1a7b7bb7c374c94ce8ae755b2c77a0629abfe60a46c5713392285e3f",
+        "bytes": 624600
+      },
+      "shards\\shard_75a0bd22ac80e64bf21c335b814d48d6403ddec3720df5cfef027359d11d775d\\completion_receipt.json": {
+        "sha256": "1c9c33984235b87028c019ee24fe8eea96641e3f3e1ccc14339bca06c0add843",
+        "bytes": 824
+      },
+      "shards\\shard_75a0bd22ac80e64bf21c335b814d48d6403ddec3720df5cfef027359d11d775d\\predictions.jsonl": {
+        "sha256": "beeedaba4017c79149c49885960cce9f9159c7c143aae81fc40e3d1ade761856",
+        "bytes": 624600
+      },
+      "shards\\shard_824cde044b54c473ed10dc5bd4482ef398dfc19537f18d024f9f2b577bf4c2d0\\completion_receipt.json": {
+        "sha256": "c2196eb65aea5d20ca6f4ebf5a200923308c0686c3f08363b8e142f5ad9a10a9",
+        "bytes": 830
+      },
+      "shards\\shard_824cde044b54c473ed10dc5bd4482ef398dfc19537f18d024f9f2b577bf4c2d0\\predictions.jsonl": {
+        "sha256": "c0dd4c51b436c3fe9265fc216945a31b193b07dd25aaca9c0ed8703636d9aa62",
+        "bytes": 653400
+      },
+      "shards\\shard_8e0da7bc88404a79396f20ebd1bba8c15b21bcf0809865de0082baf5fa8e19fc\\completion_receipt.json": {
+        "sha256": "e59fc6266eb4bd3e24ad1ac176333740cc7d9d091f29a373d27d7d61c42bad02",
+        "bytes": 833
+      },
+      "shards\\shard_8e0da7bc88404a79396f20ebd1bba8c15b21bcf0809865de0082baf5fa8e19fc\\predictions.jsonl": {
+        "sha256": "b287377c3b021ca668171f9984bd0735307066fe45781e686000e45cc8eace11",
+        "bytes": 658800
+      },
+      "shards\\shard_8eeefe0deb7919cf1fe1fa6b69133872c92feaef06187812500aea70a94f46c1\\completion_receipt.json": {
+        "sha256": "8442d75992a0f0356c56b36e12cf47e0db2c4fad75833ce743c8a13a65b89215",
+        "bytes": 839
+      },
+      "shards\\shard_8eeefe0deb7919cf1fe1fa6b69133872c92feaef06187812500aea70a94f46c1\\predictions.jsonl": {
+        "sha256": "864679ad1fef322baa5ca096e82d40ff72531699e891cf6f76547170d8a6ff3d",
+        "bytes": 664200
+      },
+      "shards\\shard_9a0dd9f86e3e93e592f8e28b4f7e78b49a56061af162083704376c67174f8d1e\\completion_receipt.json": {
+        "sha256": "85328e2cf9c7fa370b7182d7ab7ed4f3d2dd44db33fd0999234c39402bfd82bc",
+        "bytes": 827
+      },
+      "shards\\shard_9a0dd9f86e3e93e592f8e28b4f7e78b49a56061af162083704376c67174f8d1e\\predictions.jsonl": {
+        "sha256": "52916ccb297f1ef8d7fafb0d2a567236c599713f871b1e4c6b493eab29185ea7",
+        "bytes": 630000
+      },
+      "shards\\shard_9ce5a393626b9c25f1e7df61df9247b8fb4fddea972257df7b7b1f7191d952ec\\completion_receipt.json": {
+        "sha256": "ed89a6e261d8cc07cc2ceabdae99bc7456ab5616c6028ded9bf6aef8e6d04023",
+        "bytes": 831
+      },
+      "shards\\shard_9ce5a393626b9c25f1e7df61df9247b8fb4fddea972257df7b7b1f7191d952ec\\predictions.jsonl": {
+        "sha256": "35a4a07c4afa110b78a2885e747914e727fdb1eca163f04ad2805feb5102497c",
+        "bytes": 635400
+      },
+      "shards\\shard_9e858a438f1404ebb3925038cbfcde60f458d37da185c7f44ae87f8f02646594\\completion_receipt.json": {
+        "sha256": "217a9d59a693ae3c9ba6c00b6765b4410f3960d7b944df9ac9009f0479a8d116",
+        "bytes": 826
+      },
+      "shards\\shard_9e858a438f1404ebb3925038cbfcde60f458d37da185c7f44ae87f8f02646594\\predictions.jsonl": {
+        "sha256": "eef12a1cad546c43326cef758260282519b51dba2e8d9df2631d8f7a8dbc0dca",
+        "bytes": 556200
+      },
+      "shards\\shard_aa64f1eb52d33b5be02b7d566478fca1e3780091e7abc80471ae9634a95c3fb0\\completion_receipt.json": {
+        "sha256": "54fdd4c794b74adcfc837ba3c294ef8cfeaf5e487eb7dbbfc06094f90c03713b",
+        "bytes": 827
+      },
+      "shards\\shard_aa64f1eb52d33b5be02b7d566478fca1e3780091e7abc80471ae9634a95c3fb0\\predictions.jsonl": {
+        "sha256": "3e572f3df3152d1173d38ae45df60fa692fe7c0f9f740bc0ad55bdce16d108f8",
+        "bytes": 630000
+      },
+      "shards\\shard_add9420d5cbf1b83d12328774a8be5a29e39f4d9ad8bb2200c0d56ec51ce4f52\\completion_receipt.json": {
+        "sha256": "c09fa01f7fed4e8d323c50c868a58a3f696d178e1c3ec1464c72da324b057d05",
+        "bytes": 833
+      },
+      "shards\\shard_add9420d5cbf1b83d12328774a8be5a29e39f4d9ad8bb2200c0d56ec51ce4f52\\predictions.jsonl": {
+        "sha256": "3482976b98043ee96085d3bb5c9bee7152695da39f42303e4e8db0f2937d40c2",
+        "bytes": 660600
+      },
+      "shards\\shard_b457af965baa098c3d1e047b20434ef03bbf9a57b1438746b098fbc15b3fe3ad\\completion_receipt.json": {
+        "sha256": "19e4594cb137f6b0f1b2bee405dc50d85bf81fb4b023357435089afe59587ac4",
+        "bytes": 832
+      },
+      "shards\\shard_b457af965baa098c3d1e047b20434ef03bbf9a57b1438746b098fbc15b3fe3ad\\predictions.jsonl": {
+        "sha256": "ac196b4800725fb4c0c89d83fb811726ff6fda3d4c52df315cb7384268315f88",
+        "bytes": 658800
+      },
+      "shards\\shard_ba83d9f357c89363ab163a200beb8c561cc16f2a2caef145260b743eae9cd836\\completion_receipt.json": {
+        "sha256": "3275a972c333f36aaeb78cad050bb3511f5e2089c6aed3dbecfb852a904f560c",
+        "bytes": 825
+      },
+      "shards\\shard_ba83d9f357c89363ab163a200beb8c561cc16f2a2caef145260b743eae9cd836\\predictions.jsonl": {
+        "sha256": "e5d2bb71ce4f37e68556a757be76f2415e4419b301bd3808501832260ba0bcd4",
+        "bytes": 628200
+      },
+      "shards\\shard_be8faccd0878af98b38e15499f2e43647c47f3a4057999bdc48f59971d1d579a\\completion_receipt.json": {
+        "sha256": "1b11040aeaa0a9b3a2f707c66dad9cd742ab2fab22113ca9757bd499e8c32f99",
+        "bytes": 836
+      },
+      "shards\\shard_be8faccd0878af98b38e15499f2e43647c47f3a4057999bdc48f59971d1d579a\\predictions.jsonl": {
+        "sha256": "aed24799363da1c65179a06e3164b559e6ecc1e5fcb2c20ae4640a6ddd24ff79",
+        "bytes": 658800
+      },
+      "shards\\shard_c9e863453d25f443fc5227cc2cf196242f8f2ce192d8ae1f98e3e660e26e8194\\completion_receipt.json": {
+        "sha256": "ec534ffbdaf961ff5085d13ba77f56058bf080d5d23eee7773fd7a504124faac",
+        "bytes": 828
+      },
+      "shards\\shard_c9e863453d25f443fc5227cc2cf196242f8f2ce192d8ae1f98e3e660e26e8194\\predictions.jsonl": {
+        "sha256": "b707b0f061ccbdb5cb5e15e309c9891415254dcd7346719ddda3d14ccaeae934",
+        "bytes": 559800
+      },
+      "shards\\shard_cea3bc56225c3a2b18534d1eb18e62236c78ef55f6159cf9cbc13a1b0edfc93d\\completion_receipt.json": {
+        "sha256": "9b88271290efd12850178a07781240bc141af4c33dcd4d7979e7de6a055f71f9",
+        "bytes": 832
+      },
+      "shards\\shard_cea3bc56225c3a2b18534d1eb18e62236c78ef55f6159cf9cbc13a1b0edfc93d\\predictions.jsonl": {
+        "sha256": "5b3c81205cc688e5899b595216b8a295cad1dc387ea54e92db9de141afddc488",
+        "bytes": 568800
+      },
+      "shards\\shard_defde2ea27e01c6398d565ce2318074b6b2e4fae19c7ec729abb754e34971780\\completion_receipt.json": {
+        "sha256": "b3e578dba591a2a8432baac89e8337c2c0e70f017736108bb966edd0558bc0dd",
+        "bytes": 833
+      },
+      "shards\\shard_defde2ea27e01c6398d565ce2318074b6b2e4fae19c7ec729abb754e34971780\\predictions.jsonl": {
+        "sha256": "cfc3f5735bbf73275bc9d09bb00b777ca1fd7e107a40ba1da7d413391a93505f",
+        "bytes": 570600
+      },
+      "shards\\shard_e8d168205c535ce6f7d81af03462065fa5a47b615afaab7493e5afb5b7058130\\completion_receipt.json": {
+        "sha256": "35b9495be90c4474e06b95252ffedfa8882b7e910dddec96cfce919d55768538",
+        "bytes": 830
+      },
+      "shards\\shard_e8d168205c535ce6f7d81af03462065fa5a47b615afaab7493e5afb5b7058130\\predictions.jsonl": {
+        "sha256": "b638aa0d90ea5bff2bdb63e92f47cd9b9267f1013071bbecd17663655ffe9742",
+        "bytes": 565200
+      },
+      "shards\\shard_eadfdc13035d39ede7f4ab13a6bbb7da6e345914adeb4501db1e9b8d0989f762\\completion_receipt.json": {
+        "sha256": "24b8f28bc2fa5605923113f668a558513b7e8358fd243a0bbdb6f7fc8b6eca14",
+        "bytes": 826
+      },
+      "shards\\shard_eadfdc13035d39ede7f4ab13a6bbb7da6e345914adeb4501db1e9b8d0989f762\\predictions.jsonl": {
+        "sha256": "ca535dd2f62d09d4976b0c182939c89ec2ab1e3505c4d73e4f23b5866bc57b38",
+        "bytes": 630000
+      },
+      "shards\\shard_eb7731b6d3c9120a3269c4a54c0d4d7541b34738da76252da98c938828a8ff57\\completion_receipt.json": {
+        "sha256": "8d5f72dbd6bae0470f803a6b41ccc01309847b4d5e57a2d6914130c0df714049",
+        "bytes": 831
+      },
+      "shards\\shard_eb7731b6d3c9120a3269c4a54c0d4d7541b34738da76252da98c938828a8ff57\\predictions.jsonl": {
+        "sha256": "82918d4bd6e66881a773b35dc59e0f8df588c504384a394994afd3014248c135",
+        "bytes": 655200
+      },
+      "shards\\shard_fcba4ee3339a13b37915fd441b6a227bd082aa40b1856e36276fdf31ed5f9c30\\completion_receipt.json": {
+        "sha256": "a59f235c190f14b0556df295c8f0b980d863f9443da77b9a5463fe08f702f083",
+        "bytes": 829
+      },
+      "shards\\shard_fcba4ee3339a13b37915fd441b6a227bd082aa40b1856e36276fdf31ed5f9c30\\predictions.jsonl": {
+        "sha256": "69f51688e263cc17d62b5206a4d591703878305c5d773cc8053acb7ad5b83e5f",
+        "bytes": 561600
+      },
+      "shards\\shard_fdb2dabf4b7ed03257718a72eb28d415d24b5461d7392b8557fcd4a425facf7e\\completion_receipt.json": {
+        "sha256": "bd45dc39d970420628b7d327c0eb331ae2c43f16c0d0d9bcdbdec6516f993119",
+        "bytes": 830
+      },
+      "shards\\shard_fdb2dabf4b7ed03257718a72eb28d415d24b5461d7392b8557fcd4a425facf7e\\predictions.jsonl": {
+        "sha256": "0cc33a883a338ff8a6613f1c651dc523465e7f089f713f81bebbe27e061bec3e",
+        "bytes": 655200
+      },
+      "shards\\shard_ff0ce892ba7e043db9aa25c82976fd8cde35e6db2db3ee0912430a55d187bc1d\\completion_receipt.json": {
+        "sha256": "debb4bbee3ccb9330da25e6e1bf24607c53cf976fe3cc2df0567fac791fc1ad1",
+        "bytes": 826
+      },
+      "shards\\shard_ff0ce892ba7e043db9aa25c82976fd8cde35e6db2db3ee0912430a55d187bc1d\\predictions.jsonl": {
+        "sha256": "6cb9f394db5e7366a77a6c6de6532c214b2afdc311de95dbbd50b96efad45cc5",
+        "bytes": 628200
+      }
+    }
+  },
+  "execution_code_state": {
+    "git_head": "f13b54d291ea5628b6adea91aefac5c5f6a3f61d",
+    "git_branch": "giang-c3-part2-engineering",
+    "code_sha256": {
+      "scripts/c3_part2_severity_inference.py": "4c63a36710945b358c1e1aff829cecf5f640cde556c44f603f5a6b89cac3209b",
+      "src/models/c3_part2_authority.py": "c877b30a43a987008f838a993c03a3ced73a055089149cd7d28f7edee6100a06",
+      "src/models/c3_part2_shards.py": "0e4815779e353a516ef5d53e066ac24db287e7f406b3d1cc57cf07bff020640a",
+      "src/data/c3_part2_frozen.py": "f9822f4c50833648286ad53a2f52aae8cd825c5fc01faee5c72e1250083fdf0b",
+      "src/evaluation/c3_part2_metrics.py": "3e5be506d8a230e7f1cfb0939fa4613a85553064aa26143b4618d7effd9a41a1",
+      "src/evaluation/c3_source_balanced_metrics.py": "71d8ee5cb3b0c0691896f068c93586b28486f46b4f9855d0f4c98439344915e4",
+      "src/models/c3_frozen_inference.py": "9537d9dec2ab5d20d73449aa4ee10c73ea045863d1b5d2cc588ab30775b315a4",
+      "src/models/c3_part1_v2_authority.py": "45c721e0451afad99e01fa91b5bbbbcf8106aaf1e5f2de932cbacd31a6e50b2c",
+      "src/data/c3_part1_v2_frozen.py": "8a73ad57237643a793d66ecf28cb165a12ce24afe559137873a86b3d63eae4e0"
+    }
+  },
+  "protected_files_sha256_before_after": {
+    "scripts/c3_part1_v2_inference.py": "83b3d2f5d253bddcbadcbc8131291ace6e8203bda192ddddcbc25805dfdd45fd",
+    "src/data/c3_part1_v2_frozen.py": "8a73ad57237643a793d66ecf28cb165a12ce24afe559137873a86b3d63eae4e0",
+    "src/models/c3_part1_v2_authority.py": "45c721e0451afad99e01fa91b5bbbbcf8106aaf1e5f2de932cbacd31a6e50b2c",
+    "src/models/c3_frozen_inference.py": "9537d9dec2ab5d20d73449aa4ee10c73ea045863d1b5d2cc588ab30775b315a4",
+    "src/evaluation/c3_source_balanced_metrics.py": "71d8ee5cb3b0c0691896f068c93586b28486f46b4f9855d0f4c98439344915e4",
+    "src/evaluation/c3_part1_v2_metrics.py": "f303634785780bd7d64fce00ead7f44744a8d260924b770ae1d15121875d0449",
+    "src/data/c3_part2_frozen.py": "f9822f4c50833648286ad53a2f52aae8cd825c5fc01faee5c72e1250083fdf0b",
+    "src/evaluation/c3_part2_metrics.py": "3e5be506d8a230e7f1cfb0939fa4613a85553064aa26143b4618d7effd9a41a1",
+    "tests/test_c3_part2_frozen.py": "3cc3d54cc7e34df9305fe807e0832341d56cf4d84a0c6e5e06c530c14950e03c",
+    "tests/test_c3_part2_metrics.py": "a7f359d217b2be3846f8a9f31b51de658db475b35a0070f0019af33cc9108e8f",
+    "docs/c3_part2_schema_mapping.md": "9c9c32e8c6076fa1ab7bc4e322c54be683ab4fe0957f00638c24959e7ecbd808"
+  },
+  "protected_files_unchanged": 11,
+  "git_summary": {
+    "tracked_diff": "",
+    "task4_new_files": [
+      "src/models/c3_part2_authority.py",
+      "src/models/c3_part2_shards.py",
+      "scripts/c3_part2_severity_inference.py",
+      "tests/test_c3_part2_authority.py",
+      "tests/test_c3_part2_inference.py",
+      "docs/c3_part2_severity_inference_runner.md",
+      "results/c3/part2_runner_engineering_qa_20261116/validation_receipt.json"
+    ],
+    "preexisting_task1_task2_task3_changes": "Preserved. They remain untracked from earlier tasks.",
+    "status_before_receipt": "?? docs/c3_part2_schema_mapping.md\n?? docs/c3_part2_severity_inference_runner.md\n?? results/c3/part2_frozen_reader_qa_20261116/\n?? results/c3/part2_metrics_qa_20261116/\n?? scripts/c3_part2_severity_inference.py\n?? src/data/c3_part2_frozen.py\n?? src/evaluation/c3_part2_metrics.py\n?? src/models/c3_part2_authority.py\n?? src/models/c3_part2_shards.py\n?? tests/test_c3_part2_authority.py\n?? tests/test_c3_part2_frozen.py\n?? tests/test_c3_part2_inference.py\n?? tests/test_c3_part2_metrics.py\n",
+    "commit_performed": false,
+    "push_performed": false
+  },
+  "methodology_deviations": [],
+  "engineering_amendments_to_completed_task2_task3_or_part1": [],
+  "remaining_engineering_blockers": [],
+  "remaining_real_execution_dependencies": [
+    "Giang and Tín finalize the actual C1 V2 baseline, training-input evidence, tokenizer class/backend/resources, preprocessing and approved runtime.",
+    "Supply actual approved shared Part1 C1 V2 and Part2 authority documents with independent SHA-256.",
+    "Approve the exact reviewed execution commit/code pins and separate real-smoke/full mode records and settings.",
+    "Tín verifies unchanged checkpoint/evidence relocation, available GPU and persistent mounted storage semantics before real execution.",
+    "An actual Colab reset and cloud synchronization were not exercised by Windows local-filesystem QA."
+  ],
+  "development_notes": [
+    "Earlier integration outputs validate_only/ and synthetic/ were retained from the preceding code iteration. Current-code outputs are validate_only_v2/ and synthetic_v2/.",
+    "The older synthetic context was used for the actual changed-code resume rejection probe.",
+    "Fixture import namespace and POSIX-path simulation were corrected during development. Final tests and CLI runs above passed."
+  ]
+}

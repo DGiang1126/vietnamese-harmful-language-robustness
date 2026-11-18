@@ -1,0 +1,43 @@
+{
+  "git_head": "f13b54d291ea5628b6adea91aefac5c5f6a3f61d",
+  "branch": "giang-c3-part2-engineering",
+  "status": "?? docs/c3_part2_schema_mapping.md\n?? docs/c3_part2_severity_inference_runner.md\n?? results/c3/part2_frozen_reader_qa_20261116/\n?? results/c3/part2_metrics_qa_20261116/\n?? results/c3/part2_runner_engineering_qa_20261116/\n?? scripts/c3_part2_severity_inference.py\n?? src/data/c3_part2_frozen.py\n?? src/evaluation/c3_part2_metrics.py\n?? src/models/c3_part2_authority.py\n?? src/models/c3_part2_shards.py\n?? tests/test_c3_part2_authority.py\n?? tests/test_c3_part2_frozen.py\n?? tests/test_c3_part2_inference.py\n?? tests/test_c3_part2_metrics.py\n",
+  "protected_sha256": {
+    "docs/c3_part2_schema_mapping.md": "9c9c32e8c6076fa1ab7bc4e322c54be683ab4fe0957f00638c24959e7ecbd808",
+    "results/c3/.gitkeep": "1022e9d449409c661ce2b2da882d5916ad509e327e8d6c0248ea9f0357e0b0ab",
+    "results/c3/part2_frozen_reader_qa_20261116/validation_receipt.json": "6c5617a6efe4d7b51862ac8806fa54e7ac9ea5fa4b05d9ba8fe231ae123695de",
+    "results/c3/part2_metrics_qa_20261116/validation_receipt.json": "9e539646dbbfdb72a5f7bd9bb7ec4554cfc9c3fa6ac35ca8b98f46235c9738c9",
+    "results/c3/part2_runner_engineering_qa_20261116/validation_receipt.json": "ab4a8e91f48a2f39cedb02e14d4232dc06292711f85e047c7ae92b2595def620",
+    "scripts/c3_part1_v2_inference.py": "83b3d2f5d253bddcbadcbc8131291ace6e8203bda192ddddcbc25805dfdd45fd",
+    "src/data/c3_part1_v2_frozen.py": "8a73ad57237643a793d66ecf28cb165a12ce24afe559137873a86b3d63eae4e0",
+    "src/data/c3_part2_frozen.py": "f9822f4c50833648286ad53a2f52aae8cd825c5fc01faee5c72e1250083fdf0b",
+    "src/evaluation/c3_part1_v2_metrics.py": "f303634785780bd7d64fce00ead7f44744a8d260924b770ae1d15121875d0449",
+    "src/evaluation/c3_part2_metrics.py": "3e5be506d8a230e7f1cfb0939fa4613a85553064aa26143b4618d7effd9a41a1",
+    "src/evaluation/c3_source_balanced_metrics.py": "71d8ee5cb3b0c0691896f068c93586b28486f46b4f9855d0f4c98439344915e4",
+    "src/models/c3_part1_v2_authority.py": "45c721e0451afad99e01fa91b5bbbbcf8106aaf1e5f2de932cbacd31a6e50b2c",
+    "tests/test_c3_frozen_inference.py": "abe5a1f705f4da627fb81b9436ea15674da985528053dddf030d9f50670b131b",
+    "tests/test_c3_part1_builder.py": "0f17b132d276e6e01392d72908b0a60b73849833a8b56f5a058ea48b36b8514b",
+    "tests/test_c3_part1_v2_inference.py": "a96b365b36405808ea36b543ff22307f1ed0b55e16dd2f9036742511292ad00f",
+    "tests/test_c3_part2_authority.py": "125836e6dd1a13bb991d5dcc9f8531f3aeef18b55808ffd6bbfab2cc7806b128",
+    "tests/test_c3_part2_frozen.py": "3cc3d54cc7e34df9305fe807e0832341d56cf4d84a0c6e5e06c530c14950e03c",
+    "tests/test_c3_part2_inference.py": "bcc1a30325d197310db1107a433f0df67f9c362e26c592572b2e7df80ab2fbc6",
+    "tests/test_c3_part2_metrics.py": "a7f359d217b2be3846f8a9f31b51de658db475b35a0070f0019af33cc9108e8f",
+    "tests/test_c3_pilot_review.py": "953eb3dcdec150a3ee6514a49af4087f5432246837a81c6454ce8f77a1254bdb",
+    "tests/test_c3_prepare_pilot_qa.py": "6235b1d17f17bdb5c7dc717da18e86db531b9c1d88f23594eb0e2789fa80735b",
+    "tests/test_c3_prepare_review_preview.py": "cc0325ce032f62829db5715dc93da8b0f40dda432cb67f8e665d73e96098eef2",
+    "tests/test_c3_resource_hit_matrix.py": "15eeb37ef3264de718b4f4474a10b2a3e2b431532d9dcf5243e7ab0e6a84fa74",
+    "tests/test_c3_smoke_readiness.py": "a3cf6dace6a54a61f9d45d07a874fe0bebf564811b7ade2ec1605def5bfbf535",
+    "tests/test_c3_source_balanced_metrics.py": "b97c465881cf45d63113d19c462c19d284d8831b1ca830a2fa6161e49f059888"
+  },
+  "code_sha256": {
+    "scripts/c3_part2_severity_inference.py": "4c63a36710945b358c1e1aff829cecf5f640cde556c44f603f5a6b89cac3209b",
+    "src/models/c3_part2_authority.py": "c877b30a43a987008f838a993c03a3ced73a055089149cd7d28f7edee6100a06",
+    "src/models/c3_part2_shards.py": "0e4815779e353a516ef5d53e066ac24db287e7f406b3d1cc57cf07bff020640a",
+    "src/data/c3_part2_frozen.py": "f9822f4c50833648286ad53a2f52aae8cd825c5fc01faee5c72e1250083fdf0b",
+    "src/evaluation/c3_part2_metrics.py": "3e5be506d8a230e7f1cfb0939fa4613a85553064aa26143b4618d7effd9a41a1",
+    "src/evaluation/c3_source_balanced_metrics.py": "71d8ee5cb3b0c0691896f068c93586b28486f46b4f9855d0f4c98439344915e4",
+    "src/models/c3_frozen_inference.py": "9537d9dec2ab5d20d73449aa4ee10c73ea045863d1b5d2cc588ab30775b315a4",
+    "src/models/c3_part1_v2_authority.py": "45c721e0451afad99e01fa91b5bbbbcf8106aaf1e5f2de932cbacd31a6e50b2c",
+    "src/data/c3_part1_v2_frozen.py": "8a73ad57237643a793d66ecf28cb165a12ce24afe559137873a86b3d63eae4e0"
+  }
+}

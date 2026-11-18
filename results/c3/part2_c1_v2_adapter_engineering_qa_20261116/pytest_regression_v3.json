@@ -1,0 +1,22 @@
+{
+  "command": [
+    "C:\\Users\\pc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_c3_c1_v2_adapter.py",
+    "tests/test_c3_part2_authority.py",
+    "tests/test_c3_part2_inference.py",
+    "tests/test_c3_part2_frozen.py",
+    "tests/test_c3_part2_metrics.py",
+    "tests/test_c3_part1_v2_inference.py",
+    "tests/test_c3_frozen_inference.py",
+    "tests/test_c3_source_balanced_metrics.py",
+    "--basetemp=C:/Users/pc/Downloads/C3_PART2_ADAPTER_ENGINEERING_QA_20261116/pytest_regression_v3"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 155.0
+}
