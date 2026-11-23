@@ -68,3 +68,41 @@ data/interim/pilot/
 !data/interim/obfuscation_v2_m9e/final/
 !data/interim/obfuscation_v2_m9e/final/*.csv
 !data/interim/obfuscation_v2_m9e/final/*.json
+
+
+# C5 generated artifacts (local only)
+/outputs/
+/C5_FINAL_TEST_CODE.zip
+
+# Temporary and intermediate research data
+/data/interim/.c5-phase2-audit-*/
+/data/interim/c3_part1/
+/data/interim/c5_coverage/
+/data/interim/c5_dev_preparation/
+/data/interim/c5_preparation/
+/data/interim/c5b_dev/
+/data/interim/canonical_evidence/
+/data/interim/obfuscation_coverage/
+/data/interim/obfuscation_v2_m9d/
+/data/interim/obfuscation_v2_pilot/
+
+# Generated C5 datasets (store externally)
+/data/processed/c5_training/
+/data/processed/c5a_balanced/
+/data/processed/c5b_dev/
+/data/processed/c5b_targeted/
+
+# Full C5 execution outputs (retain locally)
+/results/c5/20261120*/
+/results/c5/20261121*/
+/results/c5/20261122*/
+
+
+# C5 official frozen training data
+# Keep large CSV/JSONL files locally and on Google Drive.
+# Preserve release manifests and metadata in Git.
+
+/data/releases/c5a_balanced/**/*.csv
+/data/releases/c5a_balanced/**/*.jsonl
+/data/releases/c5b_targeted/**/*.csv
+/data/releases/c5b_targeted/**/*.jsonl

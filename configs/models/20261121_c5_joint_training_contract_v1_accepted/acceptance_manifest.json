@@ -1,0 +1,48 @@
+{
+  "schema": "c5-joint-training-contract-v1-acceptance",
+  "status": "C5_JOINT_TRAINING_CONTRACT_V1_ACCEPTED",
+  "qa_status": "C5_TRAINING_CONTRACT_PIN_QA_PASS",
+  "approval": {
+    "approver": "Giang",
+    "date": "2026-11-21",
+    "decision": "GO — C5 Joint Training Contract V1",
+    "evidence": "Owner confirmation in the current request",
+    "approved_methodology": [
+      "Original TRAIN follows verified C1 source order. Augmentation follows original_train_row_index, then allocation_ordinal.",
+      "Keep selected C1 V2 model-specific hyperparameters and epochs. Plan 7,520 PhoBERT steps and 7,516 ViSoBERT/XLM-R steps per run, pending smoke verification.",
+      "Save checkpoints by epoch, verify Drive backups, retain best and latest, and resume within the same run.",
+      "Use Google Colab NVIDIA L4 and FP16, with one shared notebook and mirrored Drive structures for Giang and Tín.",
+      "Select best checkpoints using Original DEV Macro-F1. TEST is excluded from training tuning and checkpoint selection.",
+      "Pin the accepted YAML to exact SHA-256 62bcec05181f3569ad563320ef31cb2c36f853e31de6214e962c372a7d5a58e5."
+    ]
+  },
+  "approved_yaml_sha256": "62bcec05181f3569ad563320ef31cb2c36f853e31de6214e962c372a7d5a58e5",
+  "accepted_yaml": "c5_joint_training_contract_v1_accepted.yaml",
+  "source_draft": "configs/models/c5_joint_training_contract_v1_draft.yaml",
+  "design_evidence": "docs/audits/20261121_c5_joint_training_contract_v1",
+  "historical_yaml_owner_field": "C5_TRAINING_CONTRACT_OWNER_ACCEPTANCE_PENDING",
+  "execution_authorized": false,
+  "frozen_authority_verification": {
+    "C1": {
+      "status": "PASS",
+      "run_id": "C1_OPTUNA_V2_20261115_234902_a582dece",
+      "transfer_files": 436,
+      "owner_bound_bundle_files": 74,
+      "transfer_manifest_sha256": "f2b79015c47de1e812b93e39192a42c5ac4ec237381389bcf53eda11ef16e4e8",
+      "binding_manifest_sha256": "63d85df510d6e2ad6ac03aec3feda86600ed41d3f2b3b96b127d11052ac2d789"
+    },
+    "C5_A": {
+      "status": "PASS",
+      "release_id": "20261121_c5a_official_augmented_train_v2_frozen",
+      "files": 10,
+      "manifest_sha256": "5d4320b7176aa0040ace6b6fe9946357631def20868021c53cf3e4d6eb30ee1c"
+    },
+    "C5_B": {
+      "status": "PASS",
+      "release_id": "20261121_c5b_official_augmented_train_s0_v1_frozen",
+      "files": 10,
+      "manifest_sha256": "e1b3fbc7a81bd53917102f3dd349ff85f4bfa746abce7d9d19eb246b8cd2d431"
+    }
+  },
+  "verification_command": "python -B -X utf8 scripts/c5_pin_joint_training_contract_v1.py --verify"
+}
