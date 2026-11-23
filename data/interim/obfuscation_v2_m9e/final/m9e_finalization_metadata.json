@@ -1,0 +1,70 @@
+{
+  "milestone": "M9E",
+  "script_version": "m9e-finalization-pipeline-v1",
+  "status": "FINALIZED_HUMAN_VALIDATED",
+  "created_at_utc": "2026-10-06T06:52:16+00:00",
+  "inputs": {
+    "comparison": "D:\\HK1_IUH_22646851_Final\\KLTN\\vietnamese-harmful-language-robustness\\data\\interim\\obfuscation_v2_m9e\\m9e_adjudication_comparison.xlsx",
+    "template": "D:\\HK1_IUH_22646851_Final\\KLTN\\vietnamese-harmful-language-robustness\\data\\interim\\obfuscation_v2_m9e\\m9e_contextual_review_template.xlsx",
+    "giang": "D:\\HK1_IUH_22646851_Final\\KLTN\\vietnamese-harmful-language-robustness\\data\\interim\\obfuscation_v2_m9e\\m9e_Giang_secondary_review.xlsx",
+    "tin": "D:\\HK1_IUH_22646851_Final\\KLTN\\vietnamese-harmful-language-robustness\\data\\interim\\obfuscation_v2_m9e\\m9e_Tin_first_review.xlsx",
+    "rulebook": "D:\\HK1_IUH_22646851_Final\\KLTN\\vietnamese-harmful-language-robustness\\docs\\rules\\obfuscation.md"
+  },
+  "input_sha256": {
+    "comparison": "9fb16e3b60f7b0feedb91bd9b16ab50ed20212333126e35cd6fca9507e545adf",
+    "template": "cac42a545c9960caa2879ab70cfa3ab6f962658d060d24f121470cc089f302d0",
+    "giang": "e3fbf6fe011c4a84d562d8bc6089bd9d99b9f357ce7cce63acfc5f17a0d7f8ea",
+    "tin": "574f4bb87dfb6099fee88f51d6e51a57a28c43dd7c8a3c18ace279b04cbd1adc",
+    "rulebook": "948aa3569c0c4ec55fd212cbad0810489dca7a5376804b28d0c8078a7d9d8be0"
+  },
+  "partition": {
+    "LEXICAL": {
+      "template_rows": 124,
+      "rule_excluded": 16,
+      "in_scope_consensus": 79,
+      "adjudication": 29,
+      "missing_keys": [],
+      "extra_keys": [],
+      "overlapping_keys": [],
+      "valid": true
+    },
+    "CONTEXTUAL": {
+      "template_rows": 330,
+      "rule_excluded": 45,
+      "in_scope_consensus": 251,
+      "adjudication": 34,
+      "missing_keys": [],
+      "extra_keys": [],
+      "overlapping_keys": [],
+      "valid": true
+    }
+  },
+  "row_counts": {
+    "LEXICAL": 124,
+    "CONTEXTUAL": 330,
+    "ELIGIBLE_CONTEXTUAL": 271
+  },
+  "final_decision_distribution": {
+    "LEXICAL": {
+      "OUT_OF_SCOPE": 16,
+      "uncertain": 24,
+      "eligible": 79,
+      "rejected": 5
+    },
+    "CONTEXTUAL": {
+      "eligible": 271,
+      "OUT_OF_SCOPE": 45,
+      "uncertain": 14
+    }
+  },
+  "eligible_contextual_count": 271,
+  "excluded_counts": {
+    "LEXICAL": 16,
+    "CONTEXTUAL": 45
+  },
+  "csv_sha256": {
+    "m9e_final_lexical_decisions.csv": "d00d1bc8cdd05026513d23a91650a9a549288e43c6f0e917e0af4227e425c19c",
+    "m9e_final_contextual_decisions.csv": "3ef6057cb80a6b85ec4c9d6a0dea35c29e5f2c673cb721279d529824c5ceb8a3",
+    "m9e_final_eligible_contextual.csv": "00f8236d709571e9a4ac95bfc5e44cc721e941cc25ee30ac00bef4f3de452aab"
+  }
+}

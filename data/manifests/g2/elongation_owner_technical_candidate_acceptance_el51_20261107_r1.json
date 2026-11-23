@@ -1,0 +1,174 @@
+{
+  "schema": "g2-elongation-owner-technical-candidate-acceptance-v1",
+  "record_id": "G2_EL51_OWNER_TECHNICAL_CANDIDATE_ACCEPTANCE_20261107_R1",
+  "record_type": "OWNER_DECISION_RECORD",
+  "record_path": "data/manifests/g2/elongation_owner_technical_candidate_acceptance_el51_20261107_r1.json",
+  "decision_date_local": "2026-11-07",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "owner": "Giang",
+  "owner_decision": "ACCEPT",
+  "owner_accepted": true,
+  "owner_authority": {
+    "basis": "Giang’s direct explicit confirmed decision in the current conversation, 07/11/2026.",
+    "separate_reviewer_signoff_inferred": false,
+    "cryptographic_signature": false
+  },
+  "acceptance_scope": "G2_TECHNICAL_CANDIDATE_ONLY",
+  "resource": {
+    "name": "EL51",
+    "path": "configs/perturbations/elongation_targets.yaml",
+    "version": "v2",
+    "status": "candidate",
+    "sha256": "e809eb3518ac3139aad727744bf83fb763fb4ee3ac1b962d517a3a810afb282f",
+    "targets": {
+      "total": 51,
+      "EL20_inherited": 20,
+      "Human_APPROVE": 31,
+      "order_preserved": true,
+      "ordered_inventory_sha256": "bccfca7753c7b2fb0cb08a112033c725500bf501615bd671adb4ebd47e2c7487",
+      "inventory_encoding": "Compact UTF-8 JSON array with a trailing LF",
+      "inventory_source": "EL51_RESOURCE_INTEGRITY_QA.json#exact_ordered_targets"
+    }
+  },
+  "human_authority": {
+    "source": "EL_WAVE2_32_JOINT_ADJUDICATED_FINAL.xlsx",
+    "sha256": "2783f4b7140c9d4e2261cedc255935fd3c3d17fe0d5cf40db77b64c44923f6af",
+    "reviewed": 32,
+    "APPROVE": 31,
+    "UNCERTAIN": 1,
+    "exclusion": {
+      "proposal_id": "TIN_EL_B3_0215",
+      "target": "dịch",
+      "decision": "UNCERTAIN",
+      "active": false
+    }
+  },
+  "open_provenance_exception": {
+    "status": "OPEN",
+    "historical_stage_b_status": "FAIL_WITH_OPEN_EXCEPTION",
+    "historical_stage_b_counts": {
+      "PASS": 46,
+      "FAIL": 3,
+      "WARNING": 4,
+      "PENDING": 3
+    },
+    "failed_checks": [
+      "cross_reviewer_evidence_cells_logically_equal",
+      "Tin_numeric_observed_offsets_match",
+      "Tin_EvidenceIndex_matches_packet"
+    ],
+    "affected_physical_record_count": 1,
+    "proposal_id": "TIN_EL_B3_0776",
+    "target": "thật",
+    "excluded_auxiliary_evidence_id": "V2_VLN_PAIR_000140",
+    "original_workbook_affected_cells": [
+      "AdditionalEvidence!J227",
+      "EvidenceIndex!J259"
+    ],
+    "original_raw_span_half_open": [
+      33,
+      41
+    ],
+    "issue": "The original Tín workbook displays the same auxiliary record twice without its leading U+0020. The unchanged endpoint exceeds the displayed text length.",
+    "pinned_upstream_source_sha256": "616757088b9103d6f39ea2f790e9469bde5c39f13cfcf0f676aaf840916fc8b1",
+    "pinned_upstream_raw_matches_evidence_packet": true,
+    "original_workbook_repaired": false,
+    "historical_failures_changed": false,
+    "retained_primary_support": {
+      "evidence_id": "EL_B3_EVID_002375",
+      "record": "train_022043",
+      "raw_span": [
+        34,
+        40
+      ],
+      "label": 2,
+      "sha256": "f6a2e991d5824d172ffd6084c14fa9c3e8ef2bc4978e72a07b1970588031a6a3",
+      "origin": "OfficialViHSD_train",
+      "test_informed": true
+    },
+    "decision": "Retain thật in the technical candidate with the verified separate primary record. Keep the auxiliary record outside verified support and preserve the historical failure status.",
+    "train_only_independence_established": false
+  },
+  "accepted_scoped_qa": {
+    "selected_regression": {
+      "total": 256,
+      "PASS": 256,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "mechanical_pass_included_in_selected_regression": 170,
+    "separate_frozen_part1_tests": {
+      "total": 51,
+      "PASS": 51
+    },
+    "full_historical_certification_cli_rerun": false,
+    "official_research_runs": 0
+  },
+  "historical_certification": {
+    "date": "2026-10-23",
+    "historical_resource_sha256": "61f601f34933f5c4ce55e0e16223906f0b06eb847e4a6532e01dfc5b87cb9257",
+    "archived_EL20_sha256": "7d928e513f009ac2eb33904464a684b79a5630d2735eb158d6e8c3eb40331066",
+    "artifact_sha256": {
+      "G2_EL51_170_MATRIX_IN_PLACE_EXECUTION.csv": "b310f7a7b9772e07050865ef02198ac63e3ad98cf256e8391ad173d90c88688b",
+      "G2_EL51_CERTIFICATION_QA.json": "f081363bc31a0ab66806b3f3836740e5e708c5b5f0f99d6cc1e241ec7ec58e40",
+      "G2_EL51_CERTIFICATION_RESULTS.csv": "97613be6001d38555d1e684d352401e2c42c372a0c5d73931dc4ca9aa2ccb8cf",
+      "G2_EL51_DIRECT_UPDATE_REPORT.md": "73a45677d99d96a27c59e627c831015cc34508c805ec4738ec230928f1b1aa36",
+      "G2_EL51_IMPLEMENTATION_CHANGE_MANIFEST.json": "cfca3b1554360f7cfb4b90c50880d625edef92af8ef489c1d38281f62871fe7a"
+    },
+    "preserved_unchanged": true,
+    "current_resource_delta": "One U+0020 byte at EOF; removing that byte in memory reproduces the historical resource SHA-256. Parsed content is identical.",
+    "current_byte_preservation_source": "G2_GIT_COMMIT_PUSH_REPORT.md, 2026-10-27"
+  },
+  "verified_code_and_dependency_sha256": {
+    "src/perturbations/elongation.py": "2180b12fb3914ab1d43d86e3c04fffa85921aee45460ade49015bf072d0bcc1d",
+    "src/perturbations/keyboard.py": "b68831196dff497b6499b34c37826c83b94fc81f86e06da0f73d449b80831efd",
+    "src/eligibility/candidate_utils.py": "372fb0cda5fd48db61007852159be657b3cf94cd5b5dcf9ba36b80b1c749af1e",
+    "src/eligibility/elongation_detector.py": "8b335cd7d0eaab26bf49d017bca4c5503a570e948c71c40104c58a0f1db4f7ab",
+    "src/eligibility/tc_abb_release.py": "705097e8e2b4f4b099bbf7ded62798552251735790c4c5029216a5025960422a",
+    "src/eligibility/release_audit.py": "a3a805cc2c59595f77d4950af13c77166c385348310ba08f8717aa9fe2664e4d",
+    "scripts/05_run_eligibility.py": "a49d453112ce22f0b581de87ffa936e0adf4fe60482e21524e5dafaea5384a79",
+    "scripts/certify_elongation_resource.py": "f1e8e9603644402cc3f3ee4fbd3ef86782e79c696419d17edaf0d22671a800b2",
+    "src/data/c3_part1_builder.py": "0037208bde3457ee59a20001ee5c592f9453661a6c25055bde4e892163095e37"
+  },
+  "audit_evidence": {
+    "local_artifact_root_from_Downloads": "task_07_11/EL51_TECHNICAL_CLOSURE_AUDIT",
+    "audit_outcome": "READY_FOR_EL51_OWNER_TECHNICAL_ACCEPTANCE",
+    "sha256": {
+      "EL51_CLOSURE_AUDIT_REPORT.md": "d03169d1a1b53743c5f762bb65fdc18d78b8eaeda3cef6f4468eb7c48ccc9d16",
+      "EL51_RESOURCE_INTEGRITY_QA.json": "a996a5caded04cbeb8c63eda5bae3126ef2964c662424f2539d90343b70647d1",
+      "EL51_EVIDENCE_EXCEPTION_RECONCILIATION.md": "8e106a963473e4fd48b0ac079432e9975652f99a32e6487e543620825a874072",
+      "EL51_REGRESSION_QA.json": "4e373bbee345426f69bc34cc889036b2bf631eafd197c5635edb9e04c2da4af1",
+      "EL51_TECHNICAL_OWNER_ACCEPTANCE_DRAFT.md": "1a6b3d79f626588ac04275d3c360e3094187aab1f95620bec9f71b31765c9506",
+      "EL51_OWNER_DECISION_PACKET.md": "68ca7c11b6544fe995697ee909acd78c6e0de86c431d8696f1af5d1ac1ff1011",
+      "evidence/exception_witness.json": "3ba557b3984636798ecf3ec228fa7fedb83acec9873ba48ec06501673f3ab0bf",
+      "logs/scoped_regression.xml": "fa08cf299fd06c7233752c09c458132bbcd56d7ca18d627ae331ed231cbb8a3b",
+      "logs/frozen_part1.xml": "2d45f31186c4c39a970e19d10b4cd76c2272ba027b378824969bc85f6a6d165f"
+    },
+    "audit_repository_head": "0e6c408ac999caa08b37c2637ada9acb940a1af6"
+  },
+  "milestones": {
+    "EL51_TECHNICAL_CLOSURE": "DONE",
+    "G2_RESOURCE_CLOSURE": "IN_PROGRESS",
+    "official_release_readiness": "NOT_ESTABLISHED",
+    "official_stage_h": "PENDING",
+    "official_stage_i": "PENDING",
+    "official_stage_j": "PENDING",
+    "official_c3_part1": "PENDING",
+    "c5": "PENDING"
+  },
+  "release_boundaries": {
+    "contextual_eligibility": "NOT_ESTABLISHED",
+    "release_authorized": false,
+    "official_benchmark_authorized": false,
+    "official_dataset_freeze_authorized": false,
+    "C5_train_only_independence_established": false
+  },
+  "immutability_policy": {
+    "creation": "Exclusive create; no existing decision record overwritten.",
+    "amendments": "Create a new dated revision referencing the SHA-256 of this record.",
+    "self_hash_policy": "Raw SHA-256 recorded in external ACCEPTANCE_RECORD.sha256.",
+    "read_only_attribute": "Windows read-only as an accidental-write guard.",
+    "git_status": "Untracked decision record; no stage, commit or push performed."
+  }
+}

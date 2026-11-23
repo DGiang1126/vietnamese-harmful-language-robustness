@@ -1,0 +1,215 @@
+{
+  "status": "C3_PART2_SEVERITY_METRICS_QA_PASS",
+  "date_local": "2026-11-16",
+  "timezone": "Asia/Saigon",
+  "engineering_owner": "Giang",
+  "official_experiment_results": false,
+  "public_api": "score(benchmark: Benchmark, predictions: Iterable[Mapping], *, expected_model_ids=MODEL_IDS) -> dict",
+  "api_contract": {
+    "required_fields": [
+      "model_id",
+      "package_id",
+      "record_id",
+      "input_sha256",
+      "pred_label_id",
+      "logit_0",
+      "logit_1",
+      "logit_2"
+    ],
+    "prediction_key": [
+      "model_id",
+      "package_id",
+      "record_id"
+    ],
+    "quartet_key": [
+      "package_id",
+      "source_profile_id"
+    ],
+    "default_expected_models": [
+      "PhoBERT",
+      "ViSoBERT",
+      "XLM-R"
+    ],
+    "synthetic_models": "Other unique model IDs may be explicitly expected. Every expected model must cover every benchmark record.",
+    "labels": {
+      "CLEAN": 0,
+      "OFFENSIVE": 1,
+      "HATE": 2
+    },
+    "label_type": "Python/JSON integer excluding booleans.",
+    "logits": "Finite real numbers excluding booleans and numeric strings.",
+    "tie_break": "Lowest label ID among tied maximum logits.",
+    "optional_lineage": "Any Sample field, record_key, quartet_key, or raw_row column must match the Sample. Sample fields take precedence. Fractions support Fraction/canonical rational strings, tuples support tuples/JSON arrays. Other optional fields use their exact Sample/raw types.",
+    "unexpected_fields": "Rejected.",
+    "result": "Deterministically sorted results per model/condition, each with levels k0..k3 and comparisons k1..k3. Includes per-class metrics, confusion matrices, paired numerators/denominators and exact severity diagnostics.",
+    "errors": "EvaluationError for invalid benchmark or prediction contracts.",
+    "io": "Scorer performs no file I/O or model loading."
+  },
+  "mathematical_definitions": {
+    "observation_weight": "One per source per condition per k.",
+    "confusion_matrix": "Gold label is row, predicted label is column, fixed order 0/1/2.",
+    "precision": "TP/(TP+FP), zero denominator -> 0.",
+    "recall": "TP/(TP+FN), zero denominator -> 0.",
+    "class_f1": "2TP/(2TP+FP+FN), zero denominator -> 0.",
+    "macro_f1": "Mean of all three class F1 scores.",
+    "signed_drop": "Macro-F1(k0) - Macro-F1(k), with negative values preserved.",
+    "flip_rate": "Count of quartet predictions differing from k0 / all matched source quartets.",
+    "degradation_rate": "Count clean-correct and perturbed-incorrect / count clean-correct.",
+    "zero_clean_correct": "rate=null, zero_denominator_reason=NO_CLEAN_CORRECT_SOURCES.",
+    "severity": "Validate Sample.severity_fraction == Fraction(Sample.k, Sample.E), report exact fraction histograms/min/max/mean and E histogram.",
+    "aggregation": "Each condition evaluated independently. No global cross-condition Macro-F1."
+  },
+  "numerical_goldens": [
+    {
+      "case": "All correct, one observation per class",
+      "macro_f1_expected": "1",
+      "actual": 1
+    },
+    {
+      "case": "All class 0, one observation per class",
+      "macro_f1_expected": "1/6",
+      "actual": 0.16666666666666666
+    },
+    {
+      "case": "Perfect baseline to all class 0",
+      "drop_expected": "5/6",
+      "actual_drop": 0.8333333333333334,
+      "flip_rate_expected": "2/3",
+      "degradation_rate_expected": "2/3"
+    },
+    {
+      "case": "All class 0 baseline to perfect",
+      "drop_expected": "-5/6",
+      "actual_drop": -0.8333333333333334
+    },
+    {
+      "case": "Conditional clean-correct subset",
+      "numerator": 1,
+      "denominator": 2,
+      "rate_expected": "1/2",
+      "flip_rate_expected": "2/3"
+    },
+    {
+      "case": "Zero clean-correct sources",
+      "rate": null,
+      "reason": "NO_CLEAN_CORRECT_SOURCES"
+    },
+    {
+      "case": "Asymmetric confusion reference",
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "macro_f1_expected": "3/10"
+    },
+    {
+      "case": "Exact diagnostic denominators 3,5,7",
+      "k1_mean_exact": "71/315",
+      "k3_mean_exact": "71/105"
+    }
+  ],
+  "independent_references": [
+    "Hard-coded numerical goldens and separate integer/Fraction TP/FP/FN reference in unit tests.",
+    "scikit-learn 1.5.1 confusion_matrix, f1_score and precision_recall_fscore_support for all 120 synthetic integration observations.",
+    "Independent integer/Fraction source-paired rates and exact k/E diagnostics for integration."
+  ],
+  "pytest_runs": [
+    {
+      "command": "python -B -m pytest -q tests/test_c3_part2_metrics.py",
+      "result": "59 passed in 0.44s",
+      "stage": "initial metrics suite"
+    },
+    {
+      "command": "python -B -m pytest -q tests/test_c3_part2_metrics.py tests/test_c3_part2_frozen.py tests/test_c3_part1_v2_inference.py tests/test_c3_source_balanced_metrics.py tests/test_c3_frozen_inference.py",
+      "passed": 225,
+      "part2_metrics_tests": 64,
+      "regression_tests": 161,
+      "output": "........................................................................ [ 32%]\n........................................................................ [ 64%]\n........................................................................ [ 96%]\n.........                                                                [100%]\n225 passed in 7.77s",
+      "exit_code": 0
+    }
+  ],
+  "synthetic_integration": {
+    "status": "SYNTHETIC_NUMERICAL_QA_PASS",
+    "prediction_origin": "SYNTHETIC_SHA256_RECORD_ID_STUB_NO_MODEL_INFERENCE",
+    "official_metrics": false,
+    "python": "3.12.4",
+    "sklearn_version": "1.5.1",
+    "model_ids": [
+      "SYNTHETIC_PhoBERT",
+      "SYNTHETIC_ViSoBERT",
+      "SYNTHETIC_XLM-R"
+    ],
+    "packages": 8,
+    "conditions": 10,
+    "records": 18000,
+    "quartets": 4500,
+    "synthetic_predictions": 54000,
+    "result_groups": 30,
+    "confusion_matrices_checked": 120,
+    "macro_f1_observations_checked": 120,
+    "paired_comparisons_checked": 90,
+    "maximum_absolute_macro_f1_error": 1.1102230246251565e-16,
+    "maximum_absolute_per_class_error": 0,
+    "tolerance": 1e-12,
+    "severity_fraction_diagnostics_checked": 120,
+    "frozen_input_files_rehashed": 69,
+    "input_snapshot_sha256_before": "ec18378f9c176528f1d271ae45ab0d6d7b5aa0be14839aeb5170fb8225885291",
+    "input_snapshot_sha256_after": "ec18378f9c176528f1d271ae45ab0d6d7b5aa0be14839aeb5170fb8225885291",
+    "all_inputs_unchanged": true,
+    "reference": "scikit-learn confusion_matrix/f1_score/precision_recall_fscore_support and independent integer/Fraction paired counts"
+  },
+  "synthetic_integration_command": "@'\nfrom collections import Counter\nfrom fractions import Fraction\nimport hashlib,json,platform,sys\nimport sklearn\nfrom sklearn.metrics import confusion_matrix,f1_score,precision_recall_fscore_support\nfrom src.data.c3_part2_frozen import load_official,reverify_inputs\nfrom src.evaluation.c3_part2_metrics import score\nfrom src.models.c3_frozen_inference import MODEL_IDS,sha256_file\n\nroot=r'C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT'\nbenchmark=load_official(root)\ndef snapshot(files):\n return hashlib.sha256(json.dumps([(str(f.path),f.sha256,f.size) for f in files],separators=(',',':')).encode()).hexdigest()\nbefore=snapshot(benchmark.verified_files)\nmodels=tuple('SYNTHETIC_'+model for model in MODEL_IDS)\npredictions=[]\nlabels={}\nfor model in models:\n for sample in benchmark.samples:\n  value=hashlib.sha256((model+'|'+sample.package_id+'|'+sample.record_id).encode()).digest()[0]%3\n  logits=[-1.0,-1.0,-1.0]\n  logits[value]=1.0\n  row={'model_id':model,'package_id':sample.package_id,'record_id':sample.record_id,\n       'input_sha256':sample.input_sha256,'pred_label_id':value,\n       'logit_0':logits[0],'logit_1':logits[1],'logit_2':logits[2]}\n  predictions.append(row)\n  labels[(model,*sample.record_key)]=value\nreport=score(benchmark,predictions,expected_model_ids=models)\nassert report['prediction_count']==54000\nassert report['result_group_count']==30\nassert report['macro_f1_observation_count']==120\nassert report['robustness_drop_count']==90\nmax_f1_error=0.0\nmax_per_class_error=0.0\npaired_checks=0\nmatrices_checked=0\nfor group in report['results']:\n model=group['model_id']\n rows=benchmark.by_condition[group['condition_id']]\n baseline={s.quartet_key:labels[(model,*s.record_key)] for s in rows if s.k==0}\n correct=sum(baseline[s.quartet_key]==s.gold_label_id for s in rows if s.k==0)\n references={}\n for level in group['levels']:\n  k=level['k']\n  samples=[s for s in rows if s.k==k]\n  assert len(samples)==450 and len({s.quartet_key for s in samples})==450\n  gold=[s.gold_label_id for s in samples]\n  predicted=[labels[(model,*s.record_key)] for s in samples]\n  matrix=confusion_matrix(gold,predicted,labels=[0,1,2]).tolist()\n  reference=float(f1_score(gold,predicted,labels=[0,1,2],average='macro',zero_division=0))\n  references[k]=reference\n  assert matrix==level['metrics']['confusion_matrix']\n  max_f1_error=max(max_f1_error,abs(reference-level['metrics']['macro_f1']))\n  precision,recall,f1,_=precision_recall_fscore_support(gold,predicted,labels=[0,1,2],zero_division=0)\n  for index,item in enumerate(level['metrics']['per_class']):\n   for name,expected in [('precision',precision[index]),('recall',recall[index]),('f1',f1[index])]:\n    max_per_class_error=max(max_per_class_error,abs(float(expected)-item[name]))\n  fractions=Counter(Fraction(s.k,s.E) for s in samples)\n  assert level['severity']['mean_exact']==str(sum((Fraction(s.k,s.E) for s in samples),Fraction())/450)\n  assert [(item['fraction'],item['source_count']) for item in level['severity']['actual_fraction_histogram']]==[(str(f),count) for f,count in sorted(fractions.items())]\n  matrices_checked+=1\n for comparison in group['comparisons']:\n  k=comparison['k']\n  samples=[s for s in rows if s.k==k]\n  flips=sum(labels[(model,*s.record_key)]!=baseline[s.quartet_key] for s in samples)\n  degraded=sum(baseline[s.quartet_key]==s.gold_label_id and labels[(model,*s.record_key)]!=s.gold_label_id for s in samples)\n  assert comparison['flipped_source_count']==flips\n  assert comparison['flip_denominator']==450\n  assert abs(comparison['prediction_flip_rate']-float(Fraction(flips,450)))<1e-12\n  assert comparison['clean_correct_to_perturbed_incorrect_count']==degraded\n  assert comparison['clean_correct_denominator']==correct\n  if correct:\n   assert abs(comparison['clean_correct_to_perturbed_incorrect_rate']-float(Fraction(degraded,correct)))<1e-12\n  else:\n   assert comparison['clean_correct_to_perturbed_incorrect_rate'] is None\n  assert abs(comparison['robustness_drop']-(references[0]-references[k]))<1e-12\n  paired_checks+=1\nassert max_f1_error<1e-12 and max_per_class_error<1e-12\nreverify_inputs(benchmark)\nfor file in benchmark.verified_files:\n assert sha256_file(file.path)==file.sha256 and file.path.stat().st_size==file.size\nafter=snapshot(benchmark.verified_files)\nassert before==after\nassert 'torch' not in sys.modules and 'transformers' not in sys.modules\nprint(json.dumps({\n 'status':'SYNTHETIC_NUMERICAL_QA_PASS','prediction_origin':'SYNTHETIC_SHA256_RECORD_ID_STUB_NO_MODEL_INFERENCE',\n 'official_metrics':False,'python':platform.python_version(),'sklearn_version':sklearn.__version__,\n 'model_ids':models,'packages':len(benchmark.packages),'conditions':len(benchmark.by_condition),\n 'records':len(benchmark.samples),'quartets':benchmark.quartet_count,'synthetic_predictions':len(predictions),\n 'result_groups':report['result_group_count'],'confusion_matrices_checked':matrices_checked,\n 'macro_f1_observations_checked':report['macro_f1_observation_count'],'paired_comparisons_checked':paired_checks,\n 'maximum_absolute_macro_f1_error':max_f1_error,'maximum_absolute_per_class_error':max_per_class_error,\n 'tolerance':1e-12,'severity_fraction_diagnostics_checked':120,\n 'frozen_input_files_rehashed':len(benchmark.verified_files),\n 'input_snapshot_sha256_before':before,'input_snapshot_sha256_after':after,'all_inputs_unchanged':True,\n 'reference':'scikit-learn confusion_matrix/f1_score/precision_recall_fscore_support and independent integer/Fraction paired counts'\n},indent=2))\n'@ | python -B -X utf8 -",
+  "git_and_code_state": {
+    "branch": "giang-c3-part2-engineering",
+    "head": "f13b54d291ea5628b6adea91aefac5c5f6a3f61d",
+    "status_before_receipt": "?? docs/c3_part2_schema_mapping.md\n?? results/c3/part2_frozen_reader_qa_20261116/\n?? src/data/c3_part2_frozen.py\n?? src/evaluation/c3_part2_metrics.py\n?? tests/test_c3_part2_frozen.py\n?? tests/test_c3_part2_metrics.py\n",
+    "tracked_diff": "",
+    "new_code_files": {
+      "src/evaluation/c3_part2_metrics.py": {
+        "sha256": "3e5be506d8a230e7f1cfb0939fa4613a85553064aa26143b4618d7effd9a41a1",
+        "lines": 255,
+        "bytes": 14739
+      },
+      "tests/test_c3_part2_metrics.py": {
+        "sha256": "a7f359d217b2be3846f8a9f31b51de658db475b35a0070f0019af33cc9108e8f",
+        "lines": 372,
+        "bytes": 18761
+      }
+    },
+    "protected_files_sha256_before_after": {
+      "src/data/c3_part2_frozen.py": "f9822f4c50833648286ad53a2f52aae8cd825c5fc01faee5c72e1250083fdf0b",
+      "tests/test_c3_part2_frozen.py": "3cc3d54cc7e34df9305fe807e0832341d56cf4d84a0c6e5e06c530c14950e03c",
+      "docs/c3_part2_schema_mapping.md": "9c9c32e8c6076fa1ab7bc4e322c54be683ab4fe0957f00638c24959e7ecbd808",
+      "src/evaluation/c3_source_balanced_metrics.py": "71d8ee5cb3b0c0691896f068c93586b28486f46b4f9855d0f4c98439344915e4",
+      "src/evaluation/c3_part1_v2_metrics.py": "f303634785780bd7d64fce00ead7f44744a8d260924b770ae1d15121875d0449",
+      "src/models/c3_frozen_inference.py": "9537d9dec2ab5d20d73449aa4ee10c73ea045863d1b5d2cc588ab30775b315a4",
+      "src/data/c3_part1_v2_frozen.py": "8a73ad57237643a793d66ecf28cb165a12ce24afe559137873a86b3d63eae4e0",
+      "src/models/c3_part1_v2_authority.py": "45c721e0451afad99e01fa91b5bbbbcf8106aaf1e5f2de932cbacd31a6e50b2c",
+      "scripts/c3_part1_v2_inference.py": "83b3d2f5d253bddcbadcbc8131291ace6e8203bda192ddddcbc25805dfdd45fd",
+      "results/c3/part2_frozen_reader_qa_20261116/validation_receipt.json": "6c5617a6efe4d7b51862ac8806fa54e7ac9ea5fa4b05d9ba8fe231ae123695de"
+    },
+    "protected_files_unchanged": true
+  },
+  "added_files": [
+    "src/evaluation/c3_part2_metrics.py",
+    "tests/test_c3_part2_metrics.py",
+    "results/c3/part2_metrics_qa_20261116/validation_receipt.json"
+  ],
+  "preexisting_task1_task2_artifacts": "Preserved, including reader/test code, schema mapping and Task2 receipt. Protected SHA-256 values are recorded above.",
+  "blockers": [],
+  "methodology_deviations": [],
+  "scope": "Task3 pure metrics, synthetic numerical QA and regression checks completed."
+}

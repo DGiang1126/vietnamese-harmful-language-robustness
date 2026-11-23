@@ -1,0 +1,182 @@
+version: v7
+status: candidate
+phenomenon: teencode
+provenance:
+  historical_release_id: G2_RESOURCES_V2_20261018_R1
+authority_manifest:
+  path: data/manifests/g2/tc_abb_candidate_authority_v7.json
+  sha256: 8361adeb406fc8f7fd9df5d9fd6ac4f48bb4300f5f71e79e3e9889b78c951a5d
+mappings:
+  không:
+  - khum
+  - hong
+  - hok
+  - hem
+  - hơm
+  - hông
+  yêu:
+  - iu
+  vợ:
+  - vk
+  với:
+  - vs
+  - zới
+  tôi:
+  - toy
+  - tui
+  gì:
+  - j
+  rồi:
+  - gòi
+  - òi
+  - rùi
+  thôi:
+  - hoy
+  - thoai
+  - thoy
+  - hoi
+  - thui
+  - thôy
+  vậy:
+  - z
+  - zậy
+  - dị
+  - zị
+  - zạy
+  - zay
+  nói:
+  - ns
+  cũng:
+  - cũm
+  - cx
+  nữa:
+  - nx
+  khóc:
+  - khók
+  mình:
+  - mik
+  - Mk
+  vô:
+  - dô
+  - zô
+  - zo
+  trời:
+  - chời
+  coi:
+  - koi
+  giúp:
+  - gjup
+  phim:
+  - fim
+  bạn:
+  - pạn
+  tim:
+  - tym
+  đĩ:
+  - đỹ
+  - đỷ
+  bé:
+  - pé
+  chim:
+  - chym
+  nhiều:
+  - nhjeu
+  bay:
+  - pay
+  thì:
+  - thj
+  - thỳ
+  chị:
+  - chj
+  con:
+  - kon
+  cái:
+  - caj
+  phải:
+  - fai
+  - fải
+  cao:
+  - kao
+  vui:
+  - zui
+  dày:
+  - zầy
+  vấn:
+  - zấn
+  cho:
+  - cko
+  bị:
+  - bj
+  - pị
+  phát:
+  - fat
+  dạ:
+  - zạ
+  - za
+  khi:
+  - khj
+  vũ:
+  - zũ
+  giờ:
+  - zờ
+  việt:
+  - ziệt
+  cảnh:
+  - kảnh
+  bánh:
+  - pánh
+  vụng:
+  - zụng
+  chắc:
+  - ckac
+  các:
+  - kác
+  nghĩa:
+  - nghỹa
+  duyên:
+  - zuyên
+  có:
+  - kó
+  về:
+  - zề
+  viễn:
+  - ziễn
+  giáo:
+  - záo
+  văn:
+  - zăn
+  giống:
+  - zóng
+  - zống
+  ơi:
+  - oy
+  liếm:
+  - lyếm
+  bờ:
+  - pờ
+  buồn:
+  - puồn
+  cua:
+  - kua
+  xin:
+  - xyn
+  bày:
+  - pày
+  bói:
+  - pói
+  cầm:
+  - kầm
+  bèo:
+  - pèo
+  bốc:
+  - pốc
+  lỗi:
+  - lỗy
+  cậu:
+  - kậu
+  bắp:
+  - pắp
+  bể:
+  - pể
+  dụng:
+  - zụng

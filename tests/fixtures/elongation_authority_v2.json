@@ -1,0 +1,429 @@
+{
+  "base_resource_sha256": "7d928e513f009ac2eb33904464a684b79a5630d2735eb158d6e8c3eb40331066",
+  "approved_candidates_sha256": "2a62010dbecc845db24918e04ddc8002bac865f43b227a9db2405b52b8d69d5e",
+  "final_decisions_sha256": "876557f92073463b2fd11356c76f0f9d5bc95bd9ee54256f72236e8cf287378e",
+  "EL20_targets": [
+    "nào",
+    "này",
+    "nữa",
+    "ơi",
+    "với",
+    "cay",
+    "dài",
+    "đã",
+    "đau",
+    "đây",
+    "đẹp",
+    "đi",
+    "điên",
+    "gì",
+    "luôn",
+    "nha",
+    "quá",
+    "sao",
+    "thôi",
+    "vãi"
+  ],
+  "targets": [
+    "nào",
+    "này",
+    "nữa",
+    "ơi",
+    "với",
+    "cay",
+    "dài",
+    "đã",
+    "đau",
+    "đây",
+    "đẹp",
+    "đi",
+    "điên",
+    "gì",
+    "luôn",
+    "nha",
+    "quá",
+    "sao",
+    "thôi",
+    "vãi",
+    "buồn",
+    "chơi",
+    "chưa",
+    "chết",
+    "cút",
+    "em",
+    "hay",
+    "hài",
+    "hết",
+    "kìa",
+    "lên",
+    "lắm",
+    "lồn",
+    "mà",
+    "nhanh",
+    "nhiều",
+    "nhé",
+    "nè",
+    "rồi",
+    "tao",
+    "thích",
+    "thật",
+    "toang",
+    "vậy",
+    "xem",
+    "xinh",
+    "xịn",
+    "yêu",
+    "ôi",
+    "đâu",
+    "đấy"
+  ],
+  "approved": [
+    {
+      "proposal_id": "TIN_EL_B3_0069",
+      "canonical_target": "buồn",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_002577",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0069"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0118",
+      "canonical_target": "chơi",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000721",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0118"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0120",
+      "canonical_target": "chưa",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_001769",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0120"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0124",
+      "canonical_target": "chết",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_003349",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0124"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0172",
+      "canonical_target": "cút",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000620",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0172"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0223",
+      "canonical_target": "em",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_003310",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0223"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0296",
+      "canonical_target": "hay",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_003409",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0296"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0337",
+      "canonical_target": "hài",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000234",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0337"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0356",
+      "canonical_target": "hết",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000427",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0356"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0410",
+      "canonical_target": "kìa",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_001656",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0410"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0455",
+      "canonical_target": "lên",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_002663",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0455"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0467",
+      "canonical_target": "lắm",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000957",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0467"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0469",
+      "canonical_target": "lồn",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_002142",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0469"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0509",
+      "canonical_target": "mà",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000565",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0509"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0550",
+      "canonical_target": "nhanh",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_001388",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0550"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0556",
+      "canonical_target": "nhiều",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_001441",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0556"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0564",
+      "canonical_target": "nhé",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000021",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0564"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0583",
+      "canonical_target": "nè",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_003330",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0583"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0679",
+      "canonical_target": "rồi",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000332",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0679"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0731",
+      "canonical_target": "tao",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000143",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0731"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0766",
+      "canonical_target": "thích",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000395",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0766"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0776",
+      "canonical_target": "thật",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_002375",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0776"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0792",
+      "canonical_target": "toang",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000642",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0792"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0887",
+      "canonical_target": "vậy",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_002284",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0887"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0903",
+      "canonical_target": "xem",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_003182",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0903"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0906",
+      "canonical_target": "xinh",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_002692",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0906"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0917",
+      "canonical_target": "xịn",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000086",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0917"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0936",
+      "canonical_target": "yêu",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_000537",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0936"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0958",
+      "canonical_target": "ôi",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_002178",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0958"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_0987",
+      "canonical_target": "đâu",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_001865",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_0987"
+      },
+      "context_review_required": true
+    },
+    {
+      "proposal_id": "TIN_EL_B3_1004",
+      "canonical_target": "đấy",
+      "final_decision": "APPROVE",
+      "primary_evidence_id": "EL_B3_EVID_002365",
+      "reason_reference": {
+        "filename": "EL_WAVE2_32_APPROVED_LEXICAL_CANDIDATES.csv",
+        "proposal_id": "TIN_EL_B3_1004"
+      },
+      "context_review_required": true
+    }
+  ],
+  "excluded_evidence": [
+    "V2_VLN_PAIR_000140"
+  ],
+  "historical_evidence_integrity": "FAIL_WITH_OPEN_EXCEPTION",
+  "historical_failed_checks_preserved": 3,
+  "upstream_repair": "DEFERRED_NOT_A_RELEASE_GATE"
+}

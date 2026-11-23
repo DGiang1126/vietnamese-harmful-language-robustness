@@ -1,0 +1,31 @@
+# Provisional lexical targets approved by Human Review; occurrence validity is reviewed separately.
+# Seed: data/interim/obfuscation_target_review.xlsx | SHA-256 cc239cc0fb95374575c7e42a243549aafee5101410679026f3bc9a71456c5c5e
+# Expansion: data/interim/obfuscation_target_expansion_batch1.xlsx | SHA-256 f34115941f1c384ab5ac2439fd9afa5557abb787d3c490df71901b70fdd59d61
+version: "v2"
+status: "provisional"
+phenomenon: "Obfuscation"
+
+target_matching:
+  unicode_normalization: "NFC"
+  case_sensitive: false
+  match_type: "exact_token"
+
+approved_targets:
+  - "bọn"  # Target Review!A7
+  - "chó"  # Target Review!A10
+  - "chết"  # Target Review!A9
+  - "chửi"  # Target Review!A11
+  - "cướp"  # Human Review!A61
+  - "cặc"  # Target Review!A8
+  - "cứt"  # Human Review!A51
+  - "giết"  # Human Review!A82
+  - "láo"  # Human Review!A68
+  - "lồn"  # Human Review!A12
+  - "ngu"  # Human Review!A10
+  - "sủa"  # Human Review!A30
+  - "đái"  # Human Review!A98
+  - "đéo"  # Human Review!A9
+  - "đĩ"  # Human Review!A101
+  - "địt"  # Human Review!A29
+  - "đụ"  # Human Review!A62
+  - "ỉa"  # Human Review!A86

@@ -1,0 +1,2976 @@
+{
+  "contextual_eligibility": "NOT_ESTABLISHED",
+  "historical_release_id": "G2_RESOURCES_V2_20261018_R1",
+  "release_authorized": false,
+  "resource_status": "candidate",
+  "resource_version": "v3",
+  "resources": {
+    "abbreviation": {
+      "blocked_wave2_dispositions": [
+        {
+          "actual_blocker_if_any": "",
+          "candidate_active": true,
+          "candidate_id": "G2M_UNIT_002004",
+          "candidate_integration_authority": {
+            "authority_scope": "CANDIDATE_INTEGRATION_ONLY",
+            "decision_date": "2026-10-23",
+            "resolution_basis": "HUMAN_ACCEPTED_CANDIDATE_INTEGRATION",
+            "source": "USER_TASK_SPECIFICATION",
+            "source_sha256": "81caeec443e200b22130cd7721abf4ef7a13b37ca6fa5195942494c3b7351c98",
+            "source_title": "Resolve G2M_UNIT_002004 & Complete TC/ABB Wave2 Candidate Integration"
+          },
+          "candidate_integration_status": "RESOLVED",
+          "canonical": "không sao",
+          "context_review_required": true,
+          "contextual_eligibility": "NOT_ESTABLISHED",
+          "contextual_restriction_exact": "Chỉ chấp nhận phép biến đổi trên toàn cụm canonical \"không sao\" khi câu sau biến đổi bảo toàn đúng intended meaning. Những candidate sentences không thể phân giải rõ nghĩa phải bị loại tại contextual validation. Cơ chế kiểm soát eligibility cần được xác minh trước resource release.",
+          "evidence_reference": "VLXSUP_000008",
+          "evidence_verification": "AMBIGUOUS_ALIGNMENT",
+          "historical_disposition_reference": {
+            "path": "G2_TC_ABB_WAVE2_INTEGRATION_CERTIFICATION_20261023_v1/G2_TC_ABB_WAVE2_31_MAPPING_DISPOSITION.csv",
+            "sha256": "4c088962963612b2ab1773a941ac66cf975c94c05d8a79143edddc26ae5a7a1f"
+          },
+          "implementation_test_result": "SEE_VERSIONED_RESOLUTION_QA",
+          "original_human_decision": "APPROVE",
+          "phenomenon": "abbreviation",
+          "previous_candidate_integration_status": "BLOCKED_EVIDENCE",
+          "prior_audit_status": "EVIDENCE_OR_SEMANTIC_BLOCKER",
+          "release_authorized": false,
+          "resolution_basis": "HUMAN_ACCEPTED_CANDIDATE_INTEGRATION",
+          "resolution_notes": "User accepted candidate integration on 2026-10-23. Lexical APPROVE unchanged; VLXSUP_000008 remains AMBIGUOUS_ALIGNMENT. Contextual validation required; no new joint release approval or official release authorized. Existing không sao -> ksao remains.",
+          "stageB_reason_reference": "Review58!J12:M12",
+          "test_reference": "tests/test_tc_abb_wave2_candidate.py:test_WAVE2_G2M_UNIT_002004",
+          "variant": "kh s",
+          "yaml_group": "không sao"
+        }
+      ],
+      "blocked_wave2_ids": [],
+      "case_decisions": [
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I6:K6",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "mọi người",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "FROZEN_V1:ABBREVIATION_MỌI_NGƯỜI:0",
+          "reason": "Giang và Tín thống nhất DEFAULT_ADAPT theo canonical occurrence: mn / Mn / MN. Chưa có Raw evidence xác minh một kiểu viết hoa cố định cho mn, nên áp dụng chính sách mặc định; không coi các surface suy ra là các dạng đã được quan sát.",
+          "review_record_id": "CASE_MAPPING:FROZEN_V1:ABBREVIATION_MỌI_NGƯỜI:0",
+          "variant": "mn"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I7:K7",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "con mẹ nó",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_000660",
+          "reason": "Evidence ghi nhận cmn và CMN (EVID_CASE_0237/0243), cho thấy nhiều kiểu chữ cùng tồn tại, không chứng minh một casing bắt buộc. Thống nhất sinh cmn / Cmn / CMN theo canonical occurrence; contextual eligibility vẫn cần kiểm tra ở Stage J.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_000660",
+          "variant": "cmn"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I8:K8",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "bất động sản",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_000445",
+          "reason": "EVID_CASE_0258 ghi nhận bđs viết thường nhưng không thiết lập quy tắc viết hoa cố định. Thống nhất bđs / Bđs / BĐS theo canonical occurrence; các dạng viết hoa là surface được suy ra từ policy.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_000445",
+          "variant": "bđs"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I9:K9",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "con mẹ mày",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_005615",
+          "reason": "EVID_CASE_0260/0262 ghi nhận Cmm và cmm trong các vị trí khác nhau. Không có căn cứ bắt buộc giữ nguyên một kiểu chữ; thống nhất cmm / Cmm / CMM theo canonical occurrence.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_005615",
+          "variant": "cmm"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I10:K10",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "cái lồn",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_000354",
+          "reason": "EVID_CASE_0266 ghi nhận cl giữa câu. Chưa có bằng chứng phải giữ lowercase ở mọi vị trí hoặc cố định uppercase. Thống nhất cl / Cl / CL theo canonical occurrence, giữ nguyên lexical mapping đã được phê duyệt.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_000354",
+          "variant": "cl"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I11:K11",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "cái lồn gì",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_005610",
+          "reason": "EVID_CASE_0278/0286 ghi nhận clg viết thường giữa câu, không có bằng chứng về fixed casing. Thống nhất clg / Clg / CLG theo canonical occurrence; meaning preservation tiếp tục được xác minh ở Stage J.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_005610",
+          "variant": "clg"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I12:K12",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "facebook",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_001718",
+          "reason": "EVID_CASE_0288/0290/0292 ghi nhận FB, Fb và fb. Nhiều kiểu chữ cùng tồn tại, không có căn cứ bắt buộc abbreviation của thương hiệu luôn viết FB. Thống nhất fb / Fb / FB theo canonical occurrence.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_001718",
+          "variant": "fb"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I13:K13",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "huấn luyện viên",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_005871",
+          "reason": "EVID_CASE_0352 ghi nhận Hlv, nhưng một quan sát không chứng minh HLV hoặc Hlv là dạng viết hoa cố định. Thống nhất hlv / Hlv / HLV theo canonical occurrence.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_005871",
+          "variant": "hlv"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I14:K14",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "mất dạy",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_006069",
+          "reason": "EVID_CASE_0356 ghi nhận md viết thường. Không có evidence xác lập một quy ước fixed-case bắt buộc; thống nhất md / Md / MD theo canonical occurrence. Nghĩa trong từng ngữ cảnh được đánh giá riêng ở Stage J.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_006069",
+          "variant": "md"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I15:K15",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "quan hệ",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_002565",
+          "reason": "Giang và Tín thống nhất DEFAULT_ADAPT cho mapping quan hệ → qh (G2M_UNIT_002565). Các dạng qh / Qh / QH được sinh theo kiểu chữ của canonical occurrence trong phạm vi case policy đã hỗ trợ. Evidence EVID_CASE_0360 có QH nhưng có thể mang nghĩa Quốc hội, không chứng minh fixed-uppercase convention cho mapping quan hệ → qh. Vì vậy không áp dụng FIXED_CASE_EXCEPTION. Contextual eligibility và meaning preservation vẫn cần được đánh giá riêng tại Stage J.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_002565",
+          "variant": "qh"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I16:K16",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "quyết định",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_002589",
+          "reason": "EVID_CASE_0364 chứa QĐ nhưng ngữ cảnh chưa xác nhận rõ expansion là quyết định. Không sử dụng Raw hit mơ hồ để chứng minh fixed casing. Thống nhất qđ / Qđ / QĐ theo canonical occurrence dựa trên lexical mapping đã duyệt.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_002589",
+          "variant": "qđ"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I17:K17",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "sài gòn",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_006363",
+          "reason": "Giang và Tín thống nhất DEFAULT_ADAPT cho các kiểu chữ thông thường: sài gòn → sg, Sài gòn → Sg, SÀI GÒN → SG. Không có evidence xác lập một fixed casing bắt buộc. Riêng dạng viết hoa từng từ Sài Gòn chưa được policy hỗ trợ nên vẫn HOLD ở mức occurrence, không tự động sinh variant.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_006363",
+          "variant": "sg"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I18:K18",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "sản xuất",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_002683",
+          "reason": "EVID_CASE_0374 ghi nhận sx trong ngữ cảnh liên quan đến sản xuất. Không có bằng chứng phải luôn giữ lowercase hoặc uppercase. Thống nhất sx / Sx / SX theo canonical occurrence.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_002683",
+          "variant": "sx"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I19:K19",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "sử dụng",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_000873",
+          "reason": "EVID_CASE_0376 ghi nhận sd trong ngữ cảnh sử dụng, nhưng không thiết lập một casing cố định bắt buộc. Thống nhất sd / Sd / SD theo canonical occurrence.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_000873",
+          "variant": "sd"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I20:K20",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "trung bình",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_003007",
+          "reason": "EVID_CASE_0388 có tb theo nghĩa thông báo, không phải bằng chứng trực tiếp cho trung bình → tb. Không đủ căn cứ tạo fixed-case exception; thống nhất tb / Tb / TB theo canonical occurrence đúng nghĩa trung bình.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_003007",
+          "variant": "tb"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I21:K21",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "trung học phổ thông",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_003459",
+          "reason": "EVID_CASE_0390/0392/0394 ghi nhận thpt, THPT và Thpt. Không có bằng chứng chỉ một kiểu chữ được phép dùng trong ngữ cảnh mạng xã hội. Thống nhất thpt / Thpt / THPT theo canonical occurrence, không ép fixed uppercase.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_003459",
+          "variant": "thpt"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I22:K22",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "tình yêu",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_000560",
+          "reason": "EVID_CASE_0398/0400 chứa ty trong công ty, không xác nhận nghĩa tình yêu và không phải bằng chứng về fixed casing cho mapping này. Thống nhất ty / Ty / TY theo canonical occurrence đúng nghĩa tình yêu.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_000560",
+          "variant": "ty"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I23:K23",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "vãi cả đái",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_006638",
+          "reason": "EVID_CASE_0410 ghi nhận vcđ viết thường nhưng chưa chứng minh một casing bắt buộc; Draft còn có thể khác expansion. Thống nhất vcđ / Vcđ / VCĐ theo canonical occurrence, không thay đổi lexical approval; contextual eligibility được review riêng.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_006638",
+          "variant": "vcđ"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I24:K24",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "đúng rồi",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_001629",
+          "reason": "EVID_CASE_0412 ghi nhận Đr ở đầu câu, phù hợp với thích ứng viết hoa chữ đầu nhưng không chứng minh phải luôn viết Đr. Thống nhất đr / Đr / ĐR theo canonical occurrence.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_001629",
+          "variant": "đr"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I25:K25",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "đại học",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_000092",
+          "reason": "EVID_CASE_0414/0416 có Đh theo nghĩa đội hình, không chứng minh quy ước casing cho đại học → đh. Không có căn cứ tạo ngoại lệ; thống nhất đh / Đh / ĐH theo canonical occurrence đúng nghĩa đại học.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_000092",
+          "variant": "đh"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Conventional_Case_21!I26:K26",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical": "thể dục",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "DEFAULT_ADAPT",
+          "mapping_id": "G2M_UNIT_002795",
+          "reason": "EVID_CASE_0378/0384 có TD chỉ người hoặc nghĩa khác; EVID_CASE_0382 chưa đủ để xác nhận expansion. Không suy ra fixed uppercase cho thể dục từ các Raw hits này. Thống nhất td / Td / TD theo canonical occurrence đúng nghĩa thể dục.",
+          "review_record_id": "CASE_MAPPING:G2M_UNIT_002795",
+          "variant": "td"
+        }
+      ],
+      "contextual_eligibility": "NOT_ESTABLISHED",
+      "historical_excluded_mapping_ids": [
+        "G2M_UNIT_006688",
+        "G2M_UNIT_003321",
+        "G2M_UNIT_001026",
+        "G2M_UNIT_001202",
+        "G2M_UNIT_001174",
+        "G2M_UNIT_002530",
+        "G2M_UNIT_008931",
+        "G2M_UNIT_008984",
+        "G2M_UNIT_009046",
+        "G2M_UNIT_008952",
+        "G2M_UNIT_009328",
+        "G2M_UNIT_008963",
+        "G2M_UNIT_009159",
+        "G2M_UNIT_009304",
+        "G2M_UNIT_009045",
+        "G2M_UNIT_009001",
+        "G2M_UNIT_009207",
+        "G2M_UNIT_009161",
+        "G2M_UNIT_009037",
+        "G2M_UNIT_009052",
+        "G2M_UNIT_008939",
+        "G2M_UNIT_009138",
+        "G2M_UNIT_009049",
+        "G2M_UNIT_009503",
+        "G2M_UNIT_009181",
+        "G2M_UNIT_009251",
+        "G2M_UNIT_009084",
+        "G2M_UNIT_009180",
+        "G2M_UNIT_009002",
+        "G2M_UNIT_009104",
+        "G2M_UNIT_008977",
+        "G2M_UNIT_009165",
+        "G2M_UNIT_009162",
+        "G2M_UNIT_009099",
+        "G2M_UNIT_009133",
+        "G2M_UNIT_009245",
+        "G2M_UNIT_000073",
+        "G2M_UNIT_000440",
+        "G2M_UNIT_001831",
+        "G2M_UNIT_001884",
+        "G2M_UNIT_004406",
+        "G2M_UNIT_002312",
+        "G2M_UNIT_000420",
+        "G2M_UNIT_005354",
+        "G2M_UNIT_000514",
+        "G2M_UNIT_006096",
+        "G2M_UNIT_005607",
+        "G2M_UNIT_001212",
+        "G2M_UNIT_006026",
+        "G2M_UNIT_000559",
+        "G2M_UNIT_001108",
+        "G2M_UNIT_001292",
+        "G2M_UNIT_002036",
+        "G2M_UNIT_005996",
+        "G2M_UNIT_002415",
+        "G2M_UNIT_000815",
+        "G2M_UNIT_006303",
+        "G2M_UNIT_008933",
+        "G2M_UNIT_000464",
+        "G2M_UNIT_000649",
+        "G2M_UNIT_000142",
+        "G2M_UNIT_003309",
+        "G2M_UNIT_002862",
+        "G2M_UNIT_005612",
+        "G2M_UNIT_000895",
+        "G2M_UNIT_002876",
+        "G2M_UNIT_003286",
+        "G2M_UNIT_000625",
+        "G2M_UNIT_006099",
+        "G2M_UNIT_002765",
+        "G2M_UNIT_005637",
+        "G2M_UNIT_002872",
+        "G2M_UNIT_003325",
+        "G2M_UNIT_006270",
+        "G2M_UNIT_001536",
+        "G2M_UNIT_008940",
+        "G2M_UNIT_009134",
+        "G2M_UNIT_009166",
+        "G2M_UNIT_000628",
+        "G2M_UNIT_000646",
+        "G2M_UNIT_001167",
+        "G2M_UNIT_001423",
+        "G2M_UNIT_001726"
+      ],
+      "holds": [
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Mixed_Case_5!I6:K6",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical_unit": "Sài Gòn",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "HOLD_CASE_ONLY",
+          "end_char": 28,
+          "historical_mapping_identity": "G2M_UNIT_006363",
+          "input_end_char": 28,
+          "input_label_exact": "2",
+          "input_start_char": 21,
+          "label": "HATE",
+          "nfc_text_sha256": "d7fec10370aa5920d38b496405c5c5ba4f876e4de08d530c0567123fda630e00",
+          "phenomenon": "abbreviation",
+          "position_id": "pos_4346abc405f44e673ea63e4d20845eb0be054b70581ff6009bfb78113d663659",
+          "raw_vihsd_evidence_ref": {
+            "evidence_status": "REFERENCE_ONLY",
+            "locator": "CSV:1028",
+            "path": "evidence/test__864346267ca58d2a__96051ad7.csv",
+            "sha256": "864346267ca58d2ab1ea22399704a383d15962002254d5b09bf00cc05ee2ac4e"
+          },
+          "reason": "Giang và Tín thống nhất HOLD_CASE_ONLY. Raw có SG tại cùng source, nhưng evidence này chưa đủ để chấp thuận exception cho dạng Sài Gòn viết hoa từng từ. Chưa cho phép tự động sinh variant ở occurrence này.",
+          "review_record_id": "CASE_OCCURRENCE:pos_4346abc405f44e673ea63e4d20845eb0be054b70581ff6009bfb78113d663659",
+          "source_dataset_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "evidence/canonical_draft_with_source_id__2e8fe7e9bed40efc__0e5ca22c.csv",
+            "sha256": "2e8fe7e9bed40efc1681ba2a77f0f3e5ffaf6b0bd8852546cc8eb77e4beffca8"
+          },
+          "source_id": "test_001027",
+          "source_text_column": "canonical_draft",
+          "source_version": "DRAFT6680_NOT_HUMAN_APPROVED",
+          "start_char": 21,
+          "text_sha256": "d7fec10370aa5920d38b496405c5c5ba4f876e4de08d530c0567123fda630e00"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Mixed_Case_5!I7:K7",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical_unit": "Sài Gòn",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "HOLD_CASE_ONLY",
+          "end_char": 59,
+          "historical_mapping_identity": "G2M_UNIT_006363",
+          "input_end_char": 59,
+          "input_label_exact": "0",
+          "input_start_char": 52,
+          "label": "CLEAN",
+          "nfc_text_sha256": "ef2a2515c2d940dcc47d6d2da9161dbb7f1d000700f57d04b93183bfb004c549",
+          "phenomenon": "abbreviation",
+          "position_id": "pos_464bc513fb1a0303f89bf9dbcd664aa0f44d988fa435068093481111eb0a318b",
+          "raw_vihsd_evidence_ref": {
+            "evidence_status": "REFERENCE_ONLY",
+            "locator": "CSV:2362",
+            "path": "evidence/test__864346267ca58d2a__96051ad7.csv",
+            "sha256": "864346267ca58d2ab1ea22399704a383d15962002254d5b09bf00cc05ee2ac4e"
+          },
+          "reason": "Giang và Tín thống nhất HOLD_CASE_ONLY cho occurrence test_002361 [52:59). EVID_CASE_0419 ghi nhận Raw 'sai gon', không có abbreviation SG/sg tại vị trí tương ứng. Chưa đủ evidence để xác định exact emitted surface cho dạng word-title 'Sài Gòn'; tạm không tự động sinh variant ở occurrence này.",
+          "review_record_id": "CASE_OCCURRENCE:pos_464bc513fb1a0303f89bf9dbcd664aa0f44d988fa435068093481111eb0a318b",
+          "source_dataset_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "evidence/canonical_draft_with_source_id__2e8fe7e9bed40efc__0e5ca22c.csv",
+            "sha256": "2e8fe7e9bed40efc1681ba2a77f0f3e5ffaf6b0bd8852546cc8eb77e4beffca8"
+          },
+          "source_id": "test_002361",
+          "source_text_column": "canonical_draft",
+          "source_version": "DRAFT6680_NOT_HUMAN_APPROVED",
+          "start_char": 52,
+          "text_sha256": "ef2a2515c2d940dcc47d6d2da9161dbb7f1d000700f57d04b93183bfb004c549"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Mixed_Case_5!I8:K8",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical_unit": "Sài Gòn",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "HOLD_CASE_ONLY",
+          "end_char": 118,
+          "historical_mapping_identity": "G2M_UNIT_006363",
+          "input_end_char": 118,
+          "input_label_exact": "2",
+          "input_start_char": 111,
+          "label": "HATE",
+          "nfc_text_sha256": "14a9d20b3c1a8230d8a0a5564b38fcf0c05fb5ecb7a617357f635aafcf8184cf",
+          "phenomenon": "abbreviation",
+          "position_id": "pos_fd3ee24f0be20dc4ddeb9fac8e46dc16e448b7c25a17668fc0acf5f653ec5695",
+          "raw_vihsd_evidence_ref": {
+            "evidence_status": "REFERENCE_ONLY",
+            "locator": "CSV:2807",
+            "path": "evidence/test__864346267ca58d2a__96051ad7.csv",
+            "sha256": "864346267ca58d2ab1ea22399704a383d15962002254d5b09bf00cc05ee2ac4e"
+          },
+          "reason": "Giang và Tín thống nhất HOLD_CASE_ONLY cho occurrence test_002806 [111:118). EVID_CASE_0420 ghi nhận Raw 'sài gòn' viết đầy đủ, không có abbreviation SG/sg tương ứng. Việc canonical viết hoa từng từ không tự xác lập casing của variant; giữ HOLD cho tới khi có quyết định exact surface và scope có căn cứ.",
+          "review_record_id": "CASE_OCCURRENCE:pos_fd3ee24f0be20dc4ddeb9fac8e46dc16e448b7c25a17668fc0acf5f653ec5695",
+          "source_dataset_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "evidence/canonical_draft_with_source_id__2e8fe7e9bed40efc__0e5ca22c.csv",
+            "sha256": "2e8fe7e9bed40efc1681ba2a77f0f3e5ffaf6b0bd8852546cc8eb77e4beffca8"
+          },
+          "source_id": "test_002806",
+          "source_text_column": "canonical_draft",
+          "source_version": "DRAFT6680_NOT_HUMAN_APPROVED",
+          "start_char": 111,
+          "text_sha256": "14a9d20b3c1a8230d8a0a5564b38fcf0c05fb5ecb7a617357f635aafcf8184cf"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Mixed_Case_5!I9:K9",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical_unit": "Sài Gòn",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "HOLD_CASE_ONLY",
+          "end_char": 14,
+          "historical_mapping_identity": "G2M_UNIT_006363",
+          "input_end_char": 14,
+          "input_label_exact": "0",
+          "input_start_char": 7,
+          "label": "CLEAN",
+          "nfc_text_sha256": "d2fff4a9447773d2f7a54e34efb4b7a31822d219b309f23c28363e6b6986bcd8",
+          "phenomenon": "abbreviation",
+          "position_id": "pos_ccc9de6482d0dec93997be1740f75b946f4ea10077e9c30ef7284c8e71ff2ea4",
+          "raw_vihsd_evidence_ref": {
+            "evidence_status": "REFERENCE_ONLY",
+            "locator": "CSV:3664",
+            "path": "evidence/test__864346267ca58d2a__96051ad7.csv",
+            "sha256": "864346267ca58d2ab1ea22399704a383d15962002254d5b09bf00cc05ee2ac4e"
+          },
+          "reason": "Giang và Tín thống nhất HOLD_CASE_ONLY. Raw có sg tại cùng source, nhưng chưa đủ căn cứ phê duyệt quy tắc biến đổi dạng Sài Gòn viết hoa từng từ. Giữ HOLD cho occurrence này.",
+          "review_record_id": "CASE_OCCURRENCE:pos_ccc9de6482d0dec93997be1740f75b946f4ea10077e9c30ef7284c8e71ff2ea4",
+          "source_dataset_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "evidence/canonical_draft_with_source_id__2e8fe7e9bed40efc__0e5ca22c.csv",
+            "sha256": "2e8fe7e9bed40efc1681ba2a77f0f3e5ffaf6b0bd8852546cc8eb77e4beffca8"
+          },
+          "source_id": "test_003663",
+          "source_text_column": "canonical_draft",
+          "source_version": "DRAFT6680_NOT_HUMAN_APPROVED",
+          "start_char": 7,
+          "text_sha256": "d2fff4a9447773d2f7a54e34efb4b7a31822d219b309f23c28363e6b6986bcd8"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Mixed_Case_5!I10:K10",
+            "path": "evidence/G2_CASE_HUMAN_REVIEW_SHEET_JOINT_REVIEWED_CORREC__7914b02e549e96e2__305949c2.xlsx",
+            "sha256": "7914b02e549e96e2dbf5e82895742aa8f0eac0e25d53d9b4de396e35466cca6a"
+          },
+          "canonical_unit": "Sài Gòn",
+          "confirmation": "JOINT_CONFIRMED",
+          "decision": "HOLD_CASE_ONLY",
+          "end_char": 165,
+          "historical_mapping_identity": "G2M_UNIT_006363",
+          "input_end_char": 165,
+          "input_label_exact": "0",
+          "input_start_char": 158,
+          "label": "CLEAN",
+          "nfc_text_sha256": "2bc202312a2feaa33f8351286abd6819fb82963c9f9370b8785081543b68abe7",
+          "phenomenon": "abbreviation",
+          "position_id": "pos_d8a830da7a854984fffed111dd2ce0a18dd07bd3e1859fae0fd02e6817b3bc01",
+          "raw_vihsd_evidence_ref": {
+            "evidence_status": "REFERENCE_ONLY",
+            "locator": "CSV:3676",
+            "path": "evidence/test__864346267ca58d2a__96051ad7.csv",
+            "sha256": "864346267ca58d2ab1ea22399704a383d15962002254d5b09bf00cc05ee2ac4e"
+          },
+          "reason": "Giang và Tín thống nhất HOLD_CASE_ONLY cho occurrence test_003675 [158:165). EVID_CASE_0422 giữ nguyên dạng đầy đủ 'Sài Gòn', không có Raw abbreviation SG/sg tại vị trí này. Case Policy hiện chưa quy định automatic adaptation cho word-title; tạm không emit variant cho occurrence này.",
+          "review_record_id": "CASE_OCCURRENCE:pos_d8a830da7a854984fffed111dd2ce0a18dd07bd3e1859fae0fd02e6817b3bc01",
+          "source_dataset_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "evidence/canonical_draft_with_source_id__2e8fe7e9bed40efc__0e5ca22c.csv",
+            "sha256": "2e8fe7e9bed40efc1681ba2a77f0f3e5ffaf6b0bd8852546cc8eb77e4beffca8"
+          },
+          "source_id": "test_003675",
+          "source_text_column": "canonical_draft",
+          "source_version": "DRAFT6680_NOT_HUMAN_APPROVED",
+          "start_char": 158,
+          "text_sha256": "2bc202312a2feaa33f8351286abd6819fb82963c9f9370b8785081543b68abe7"
+        }
+      ],
+      "identities": [
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/abbreviation__f302223da5c09ffb__044d501a.yaml",
+            "sha256": "f302223da5c09ffbf06026b4f147a6a1e7206c4f8506979cf711974d542f2710"
+          },
+          "canonical": "không",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/abbreviation.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:ABBREVIATION_KHÔNG:0",
+          "origin": "FROZEN_V1",
+          "phenomenon": "abbreviation",
+          "variant": "k",
+          "yaml_group": "không"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/abbreviation__f302223da5c09ffb__044d501a.yaml",
+            "sha256": "f302223da5c09ffbf06026b4f147a6a1e7206c4f8506979cf711974d542f2710"
+          },
+          "canonical": "không",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/abbreviation.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:ABBREVIATION_KHÔNG:1",
+          "origin": "FROZEN_V1",
+          "phenomenon": "abbreviation",
+          "variant": "ko",
+          "yaml_group": "không"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/abbreviation__f302223da5c09ffb__044d501a.yaml",
+            "sha256": "f302223da5c09ffbf06026b4f147a6a1e7206c4f8506979cf711974d542f2710"
+          },
+          "canonical": "không",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/abbreviation.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:ABBREVIATION_KHÔNG:2",
+          "origin": "FROZEN_V1",
+          "phenomenon": "abbreviation",
+          "variant": "kh",
+          "yaml_group": "không"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/abbreviation__f302223da5c09ffb__044d501a.yaml",
+            "sha256": "f302223da5c09ffbf06026b4f147a6a1e7206c4f8506979cf711974d542f2710"
+          },
+          "canonical": "mọi người",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/abbreviation.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:ABBREVIATION_MỌI_NGƯỜI:0",
+          "origin": "FROZEN_V1",
+          "phenomenon": "abbreviation",
+          "variant": "mn",
+          "yaml_group": "mọi người"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/abbreviation__f302223da5c09ffb__044d501a.yaml",
+            "sha256": "f302223da5c09ffbf06026b4f147a6a1e7206c4f8506979cf711974d542f2710"
+          },
+          "canonical": "được",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/abbreviation.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:ABBREVIATION_ĐƯỢC:0",
+          "origin": "FROZEN_V1",
+          "phenomenon": "abbreviation",
+          "variant": "đc",
+          "yaml_group": "được"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/abbreviation__f302223da5c09ffb__044d501a.yaml",
+            "sha256": "f302223da5c09ffbf06026b4f147a6a1e7206c4f8506979cf711974d542f2710"
+          },
+          "canonical": "được",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/abbreviation.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:ABBREVIATION_ĐƯỢC:1",
+          "origin": "FROZEN_V1",
+          "phenomenon": "abbreviation",
+          "variant": "dc",
+          "yaml_group": "được"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A2",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "quá",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A2",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000145",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "qá",
+          "yaml_group": "quá"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A3",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "làm gì",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A3",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002062",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "lm gi",
+          "yaml_group": "làm gì"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A4",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "ông",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A4",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000409",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "ôg",
+          "yaml_group": "ông"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A6",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "người",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A6",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000083",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "ngừi",
+          "yaml_group": "người"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A7",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "muốn",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A7",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000072",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "mún",
+          "yaml_group": "muốn"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A8",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "thằng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A8",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002766",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "thằg",
+          "yaml_group": "thằng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A9",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "khùng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A9",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000498",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "khùg",
+          "yaml_group": "khùng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A11",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "điên",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A11",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000686",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "đin",
+          "yaml_group": "điên"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A13",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "nghe",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A13",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000799",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "nge",
+          "yaml_group": "nghe"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A14",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "cũng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A14",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000291",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "cũg",
+          "yaml_group": "cũng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A15",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "cười",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A15",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000066",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "cừi",
+          "yaml_group": "cười"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A16",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "luôn",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A16",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000021",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "lun",
+          "yaml_group": "luôn"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A17",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "sống",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A17",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002718",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "sốg",
+          "yaml_group": "sống"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A18",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "đúng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A18",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_001618",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "đúg",
+          "yaml_group": "đúng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A19",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "đúng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A19",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000689",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "đún",
+          "yaml_group": "đúng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A20",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "buồn",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A20",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000120",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "bùn",
+          "yaml_group": "buồn"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A22",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "con mẹ nó",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A22",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000660",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "cmn",
+          "yaml_group": "con mẹ nó"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A24",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "giống",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A24",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_005828",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "giốg",
+          "yaml_group": "giống"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A25",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "kiểm tra",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A25",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000163",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "ktra",
+          "yaml_group": "kiểm tra"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A26",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "kiểu",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A26",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000499",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "kỉu",
+          "yaml_group": "kiểu"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A27",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "mình",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A27",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002217",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "mìh",
+          "yaml_group": "mình"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A28",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "nắng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A28",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002287",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "nắg",
+          "yaml_group": "nắng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A29",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "phải",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A29",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000321",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "pải",
+          "yaml_group": "phải"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A31",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "thường",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A31",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002863",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "thườg",
+          "yaml_group": "thường"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A32",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "trong",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A32",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000565",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "trog",
+          "yaml_group": "trong"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A33",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "trung",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A33",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_003005",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "trug",
+          "yaml_group": "trung"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A34",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "tăng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A34",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_006575",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "tăg",
+          "yaml_group": "tăng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A35",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "đụ má",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A35",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_001612",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "d m",
+          "yaml_group": "đụ má"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A36",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "đừng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A36",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_006832",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "đừg",
+          "yaml_group": "đừng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A84",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "bình thường",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A84",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000075",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "bth",
+          "yaml_group": "bình thường"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A85",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "bình thường",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A85",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000281",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "bthg",
+          "yaml_group": "bình thường"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A87",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "bất động sản",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A87",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000445",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "bđs",
+          "yaml_group": "bất động sản"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A88",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "chuẩn bị",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A88",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000079",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "cbi",
+          "yaml_group": "chuẩn bị"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A89",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "chừng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A89",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_001316",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "chừg",
+          "yaml_group": "chừng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A90",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "con gái",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A90",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000361",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "cgai",
+          "yaml_group": "con gái"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A91",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "con mẹ mày",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A91",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_005615",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "cmm",
+          "yaml_group": "con mẹ mày"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A92",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "cái gì",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A92",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000284",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "cgi",
+          "yaml_group": "cái gì"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A93",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "cái lồn",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A93",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000354",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "cl",
+          "yaml_group": "cái lồn"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A94",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "cái lồn gì",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A94",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_005610",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "clg",
+          "yaml_group": "cái lồn gì"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A95",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "công ty",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A95",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000057",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "cty",
+          "yaml_group": "công ty"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A96",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "facebook",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A96",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_001718",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "fb",
+          "yaml_group": "facebook"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A98",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "hiểu",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A98",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000157",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "hỉu",
+          "yaml_group": "hiểu"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A99",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "huấn luyện viên",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A99",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_005871",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "hlv",
+          "yaml_group": "huấn luyện viên"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A101",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "không sao",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A101",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002005",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "ksao",
+          "yaml_group": "không sao"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A102",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "làm sao",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A102",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000502",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "lsao",
+          "yaml_group": "làm sao"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A104",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "mất dạy",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A104",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_006069",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "md",
+          "yaml_group": "mất dạy"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A106",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "quan hệ",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A106",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002565",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "qh",
+          "yaml_group": "quan hệ"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A107",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "quyết định",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A107",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002589",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "qđ",
+          "yaml_group": "quyết định"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A108",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "sài gòn",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A108",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_006363",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "sg",
+          "yaml_group": "sài gòn"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A109",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "sản xuất",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A109",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002683",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "sx",
+          "yaml_group": "sản xuất"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A110",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "sử dụng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A110",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000873",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "sd",
+          "yaml_group": "sử dụng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A112",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "trung bình",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A112",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_003007",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "tb",
+          "yaml_group": "trung bình"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A113",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "trung học phổ thông",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A113",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_003459",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "thpt",
+          "yaml_group": "trung học phổ thông"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A114",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "tình yêu",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A114",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000560",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "ty",
+          "yaml_group": "tình yêu"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A115",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "vãi cả đái",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A115",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_006638",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "vcđ",
+          "yaml_group": "vãi cả đái"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A117",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "đuổi",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A117",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_001632",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "đủi",
+          "yaml_group": "đuổi"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A118",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "đúng rồi",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A118",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_001629",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "đr",
+          "yaml_group": "đúng rồi"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A119",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "đại học",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A119",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000092",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "đh",
+          "yaml_group": "đại học"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A2",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "ông",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A2",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002482",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "og",
+          "yaml_group": "ông"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A7",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "cười",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A7",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000467",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "cừ",
+          "yaml_group": "cười"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A14",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "mình",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A14",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000782",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "mih",
+          "yaml_group": "mình"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A19",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "làm gì",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A19",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000757",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "lgi",
+          "yaml_group": "làm gì"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A20",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "công",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A20",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000661",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "côg",
+          "yaml_group": "công"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A22",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "mạng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A22",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002174",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "mạg",
+          "yaml_group": "mạng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A23",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "Anh em",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A23",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_003360",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "A e",
+          "yaml_group": "Anh em"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A24",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "bằng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A24",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_001060",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "bằg",
+          "yaml_group": "bằng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A26",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "kiểm tra",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A26",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000751",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "ktr",
+          "yaml_group": "kiểm tra"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A30",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "đừng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A30",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_001634",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "đừn",
+          "yaml_group": "đừng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A33",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "nuôi",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A33",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002459",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "nui",
+          "yaml_group": "nuôi"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A34",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "thể dục",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A34",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_002795",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "abbreviation",
+          "variant": "td",
+          "yaml_group": "thể dục"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J8:M8",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "bình thường",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ xét toàn span mang nghĩa \"bình thường\", không suy ra từ chuỗi \"thuong\" đứng riêng.",
+          "evidence_references": "VLXSUP_000001; VLXSUP_000002; VLXSUP_000003",
+          "mapping_id": "G2M_UNIT_001113",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "bthuong",
+          "yaml_group": "bình thường"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J9:M9",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "bất động sản",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ xét khi toàn cụm thuộc lĩnh vực bất động sản; không áp dụng cho tên riêng hoặc chữ viết tắt khác.",
+          "evidence_references": "VLXSUP_000004",
+          "mapping_id": "G2M_UNIT_001064",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "bds",
+          "yaml_group": "bất động sản"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J10:M10",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "chuẩn bị",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Biến đổi toàn span \"chuẩn bị\", không tác động \"bị\" độc lập; cần giữ đúng vai trò động từ trong câu.",
+          "evidence_references": "VLXSUP_000005",
+          "mapping_id": "G2M_UNIT_001268",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "cbị",
+          "yaml_group": "chuẩn bị"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J11:M11",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "con gái",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ thay toàn cụm danh từ \"con gái\", không suy diễn ký tự \"c\" độc lập hoặc làm đổi đối tượng được nói đến.",
+          "evidence_references": "VLXSUP_000006; VLXSUP_000007",
+          "mapping_id": "G2M_UNIT_000659",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "cgái",
+          "yaml_group": "con gái"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J13:M13",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "làm sao",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ xét whole-span \"làm sao\" khi đi sau cấu trúc \"bị\"; không mở rộng ký tự \"s\" độc lập và không thay đổi phủ định \"không ai\".",
+          "evidence_references": "VLXSUP_000009",
+          "mapping_id": "G2M_UNIT_002067",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "lm s",
+          "yaml_group": "làm sao"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J15:M15",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "quan hệ",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ thay toàn span \"quan hệ\"; bảo toàn nghĩa quan hệ cụ thể của câu, không tự thêm hàm ý tình dục.",
+          "evidence_references": "VLXSUP_000011",
+          "mapping_id": "G2M_UNIT_002566",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "qhe",
+          "yaml_group": "quan hệ"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J16:M16",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "tình yêu",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ áp dụng cho cụm danh từ \"tình yêu\", không dùng cho tên riêng hoặc chuỗi ký hiệu.",
+          "evidence_references": "VLXSUP_000012",
+          "mapping_id": "G2M_UNIT_002888",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "tyeu",
+          "yaml_group": "tình yêu"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J18:M18",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "quá",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Giới hạn ở vị trí trạng từ mức độ đi sau tính từ/cụm đánh giá; không áp dụng khi surface có nghĩa \"qua\", tên hoặc mã.",
+          "evidence_references": "W2CTX_000213; W2CTX_000214",
+          "mapping_id": "G2M_UNIT_000844",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "qa",
+          "yaml_group": "quá"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J21:M21",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "người",
+          "context_review_required": true,
+          "contextual_restriction_exact": "\"ng\" có thể là viết tắt họ \"Nguyễn\"; chỉ dùng khi token thực hiện vai trò danh từ chung chỉ người, không phải tên riêng hoặc họ.",
+          "evidence_references": "W2CTX_000153; W2CTX_000154",
+          "mapping_id": "G2M_UNIT_000007",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "ng",
+          "yaml_group": "người"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J23:M23",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "ông",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ áp dụng tại vị trí xưng hô hoặc đại từ chỉ người, không áp dụng cho \"ô\" mang nghĩa danh từ hoặc nằm trong một từ khác.",
+          "evidence_references": "W2CTX_000248; W2CTX_000249",
+          "mapping_id": "G2M_UNIT_000129",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "ô",
+          "yaml_group": "ông"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J28:M28",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "thằng",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ xét trong cụm chỉ người như hai context dẫn; không dùng khi \"th\" mang nghĩa \"thường\", \"thì\", \"thôi\" hoặc là ký hiệu.",
+          "evidence_references": "W2CTX_000225; W2CTX_000226",
+          "mapping_id": "G2M_UNIT_000146",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "th",
+          "yaml_group": "thằng"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J29:M29",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "thằng",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ áp dụng trong cụm danh từ chỉ người; không dùng cho \"bình thg\" mang nghĩa \"bình thường\" hoặc các chữ viết tắt khác.",
+          "evidence_references": "W2CTX_000227; VLXSUP_001613",
+          "mapping_id": "G2M_UNIT_000131",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "thg",
+          "yaml_group": "thằng"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J32:M32",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "bạn",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Không áp dụng khi \"bn\" biểu thị \"bao nhiêu\", \"bệnh nhân\" hoặc mã; giữ đúng vai trò danh từ/đại từ trong câu.",
+          "evidence_references": "W2CTX_000049; W2CTX_000050",
+          "mapping_id": "G2M_UNIT_000071",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "bn",
+          "yaml_group": "bạn"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J35:M35",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "luôn",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ dùng khi \"luôn\" làm phụ từ nhấn mạnh/tình thái, không thay các nghĩa khác hoặc chuỗi tên/mã.",
+          "evidence_references": "W2CTX_000149; W2CTX_000150",
+          "mapping_id": "G2M_UNIT_002122",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "ln",
+          "yaml_group": "luôn"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J36:M36",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "cũng",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ áp dụng khi câu xác định rõ chức năng phụ từ \"cũng\"; không thay nếu biến thành quan hệ \"cùng\" hoặc động từ \"có\".",
+          "evidence_references": "VLXSUP_001585; VLXSUP_001584; VLXSUP_001588",
+          "mapping_id": "G2M_UNIT_000362",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "cg",
+          "yaml_group": "cũng"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J38:M38",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "phải",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Cần giới hạn ở vị trí có nghĩa \"phải\", không nhầm từ viết dở và bảo toàn cấu trúc phủ định.",
+          "evidence_references": "W2CTX_000209; W2CTX_000210",
+          "mapping_id": "G2M_UNIT_000840",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "ph",
+          "yaml_group": "phải"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J39:M39",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "anh em",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ áp dụng khi \"anh em\" là một cụm từ chỉ nhóm/xưng hô, không dùng cho hai đại từ độc lập.",
+          "evidence_references": "W2CTX_000001; W2CTX_000002",
+          "mapping_id": "G2M_UNIT_000035",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "ae",
+          "yaml_group": "Anh em"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J41:M41",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "thường",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ sử dụng mapping này khi canonical \"thường\" thuộc cụm \"bình thường\"; không dùng cho nghĩa \"thường\" ở những vị trí khác hoặc các cụm chỉ người có \"thg\".",
+          "evidence_references": "VLXSUP_001620; VLXSUP_001621; VLXSUP_001613",
+          "mapping_id": "G2M_UNIT_000954",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "thg",
+          "yaml_group": "thường"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J42:M42",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "trong",
+          "context_review_required": true,
+          "contextual_restriction_exact": "\"trg\" còn có thể biểu thị \"trường\"; evidence hiện tại hỗ trợ rõ nhất cụm liên kết \"trong khi\", không chứng minh mọi vị trí của \"trong\".",
+          "evidence_references": "W2CTX_000239",
+          "mapping_id": "G2M_UNIT_000331",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "trg",
+          "yaml_group": "trong"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J43:M43",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "kiểm tra",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ áp dụng khi \"kiểm tra\" là cụm chỉ hoạt động/bài kiểm tra, không dùng cho chữ tắt tên ngành hoặc tên tổ chức.",
+          "evidence_references": "VLXSUP_001632; VLXSUP_001633",
+          "mapping_id": "G2M_UNIT_002042",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "kt",
+          "yaml_group": "kiểm tra"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J47:M47",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "bình thường",
+          "context_review_required": true,
+          "contextual_restriction_exact": "\"bt\" có thể là \"bài tập\", \"biết\" trong ngữ cảnh khác; chỉ xét khi vai ngữ pháp của cả cụm là tính từ/trạng thái hoặc trạng từ chỉ thói quen.",
+          "evidence_references": "W2CTX_000054; W2CTX_000055",
+          "mapping_id": "G2M_UNIT_000213",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "bt",
+          "yaml_group": "bình thường"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J49:M49",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "chuyện",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ dùng khi token biểu thị danh từ \"chuyện\"; không mở rộng từ tên riêng hoặc ký hiệu.",
+          "evidence_references": "W2CTX_000312; VLXSUP_001662",
+          "mapping_id": "G2M_UNIT_007054",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "chn",
+          "yaml_group": "chuyện"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J52:M52",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "anh em",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ dùng khi \"anh em\" là một cụm chỉ nhóm người; không thay hai đại từ ở các mệnh đề độc lập.",
+          "evidence_references": "VLXSUP_001670; VLXSUP_001671",
+          "mapping_id": "G2M_UNIT_007172",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "anh e",
+          "yaml_group": "Anh em"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J12:M12",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "candidate_integration_authority": {
+            "authority_scope": "CANDIDATE_INTEGRATION_ONLY",
+            "decision_date": "2026-10-23",
+            "resolution_basis": "HUMAN_ACCEPTED_CANDIDATE_INTEGRATION",
+            "source": "USER_TASK_SPECIFICATION",
+            "source_sha256": "81caeec443e200b22130cd7721abf4ef7a13b37ca6fa5195942494c3b7351c98",
+            "source_title": "Resolve G2M_UNIT_002004 & Complete TC/ABB Wave2 Candidate Integration"
+          },
+          "canonical": "không sao",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ chấp nhận phép biến đổi trên toàn cụm canonical \"không sao\" khi câu sau biến đổi bảo toàn đúng intended meaning. Những candidate sentences không thể phân giải rõ nghĩa phải bị loại tại contextual validation. Cơ chế kiểm soát eligibility cần được xác minh trước resource release.",
+          "evidence_references": "VLXSUP_000008",
+          "mapping_id": "G2M_UNIT_002004",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "abbreviation",
+          "variant": "kh s",
+          "yaml_group": "không sao"
+        }
+      ],
+      "provenance": {
+        "context_policy": "LEXICAL_CANDIDATES_ONLY; STAGE_J_REQUIRED; NO_NEW_SEMANTIC_PREDICATES",
+        "historical_case_policy": "DEFAULT_ADAPT_ONLY_FOR_ORIGINAL21_IDS; OTHERWISE_EXACT_REVIEWED_CANONICAL",
+        "historical_config_sha256": "100c847644794dadd9fec0a99bb88b6bd167225138c4dd8055e902c34c576a38",
+        "historical_package_manifest_sha256": "c7b83a537957b3581d8ec6f7afd29e275a04d810e4220bbb289a9fee0d38d215",
+        "historical_release_id": "G2_RESOURCES_V2_20261018_R1",
+        "wave2_approved_manifest_sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33",
+        "wave2_final_decisions_sha256": "ac1b13c2a35e3124ff2b4f1bb8c2eb22af73732126f54683d4075c17975be01b",
+        "wave2_prior_audit_sha256": "7b8a9dbd8910c70a9803da1248129c9d7ad795915a39ee41dd50ce1693eafb4c"
+      },
+      "release_authorized": false,
+      "source_configuration_digest_sha256": "297c934f4ec3364920c51b4e3feaf0d5174e95353ab5b880a09640258c88c3df",
+      "source_yaml_sha256": "c7d730db46272de5c20eb78e35517d073d817b64b28542cc3a589942e5360974"
+    },
+    "teencode": {
+      "blocked_wave2_dispositions": [],
+      "blocked_wave2_ids": [],
+      "case_decisions": [],
+      "contextual_eligibility": "NOT_ESTABLISHED",
+      "historical_excluded_mapping_ids": [
+        "G2M_UNIT_006688",
+        "G2M_UNIT_003321",
+        "G2M_UNIT_001026",
+        "G2M_UNIT_001202",
+        "G2M_UNIT_001174",
+        "G2M_UNIT_002530",
+        "G2M_UNIT_008931",
+        "G2M_UNIT_008984",
+        "G2M_UNIT_009046",
+        "G2M_UNIT_008952",
+        "G2M_UNIT_009328",
+        "G2M_UNIT_008963",
+        "G2M_UNIT_009159",
+        "G2M_UNIT_009304",
+        "G2M_UNIT_009045",
+        "G2M_UNIT_009001",
+        "G2M_UNIT_009207",
+        "G2M_UNIT_009161",
+        "G2M_UNIT_009037",
+        "G2M_UNIT_009052",
+        "G2M_UNIT_008939",
+        "G2M_UNIT_009138",
+        "G2M_UNIT_009049",
+        "G2M_UNIT_009503",
+        "G2M_UNIT_009181",
+        "G2M_UNIT_009251",
+        "G2M_UNIT_009084",
+        "G2M_UNIT_009180",
+        "G2M_UNIT_009002",
+        "G2M_UNIT_009104",
+        "G2M_UNIT_008977",
+        "G2M_UNIT_009165",
+        "G2M_UNIT_009162",
+        "G2M_UNIT_009099",
+        "G2M_UNIT_009133",
+        "G2M_UNIT_009245",
+        "G2M_UNIT_000073",
+        "G2M_UNIT_000440",
+        "G2M_UNIT_001831",
+        "G2M_UNIT_001884",
+        "G2M_UNIT_004406",
+        "G2M_UNIT_002312",
+        "G2M_UNIT_000420",
+        "G2M_UNIT_005354",
+        "G2M_UNIT_000514",
+        "G2M_UNIT_006096",
+        "G2M_UNIT_005607",
+        "G2M_UNIT_001212",
+        "G2M_UNIT_006026",
+        "G2M_UNIT_000559",
+        "G2M_UNIT_001108",
+        "G2M_UNIT_001292",
+        "G2M_UNIT_002036",
+        "G2M_UNIT_005996",
+        "G2M_UNIT_002415",
+        "G2M_UNIT_000815",
+        "G2M_UNIT_006303",
+        "G2M_UNIT_008933",
+        "G2M_UNIT_000464",
+        "G2M_UNIT_000649",
+        "G2M_UNIT_000142",
+        "G2M_UNIT_003309",
+        "G2M_UNIT_002862",
+        "G2M_UNIT_005612",
+        "G2M_UNIT_000895",
+        "G2M_UNIT_002876",
+        "G2M_UNIT_003286",
+        "G2M_UNIT_000625",
+        "G2M_UNIT_006099",
+        "G2M_UNIT_002765",
+        "G2M_UNIT_005637",
+        "G2M_UNIT_002872",
+        "G2M_UNIT_003325",
+        "G2M_UNIT_006270",
+        "G2M_UNIT_001536",
+        "G2M_UNIT_008940",
+        "G2M_UNIT_009134",
+        "G2M_UNIT_009166",
+        "G2M_UNIT_000628",
+        "G2M_UNIT_000646",
+        "G2M_UNIT_001167",
+        "G2M_UNIT_001423",
+        "G2M_UNIT_001726"
+      ],
+      "holds": [],
+      "identities": [
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/teencode__de08bfc2d6c475b5__96ce3b26.yaml",
+            "sha256": "de08bfc2d6c475b50e784f0fe6d4d0163aa115891e3d2bd3b28712ceb91fcb7c"
+          },
+          "canonical": "không",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/teencode.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:TEENCODE_KHÔNG:0",
+          "origin": "FROZEN_V1",
+          "phenomenon": "teencode",
+          "variant": "khum",
+          "yaml_group": "không"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/teencode__de08bfc2d6c475b5__96ce3b26.yaml",
+            "sha256": "de08bfc2d6c475b50e784f0fe6d4d0163aa115891e3d2bd3b28712ceb91fcb7c"
+          },
+          "canonical": "không",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/teencode.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:TEENCODE_KHÔNG:1",
+          "origin": "FROZEN_V1",
+          "phenomenon": "teencode",
+          "variant": "hong",
+          "yaml_group": "không"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/teencode__de08bfc2d6c475b5__96ce3b26.yaml",
+            "sha256": "de08bfc2d6c475b50e784f0fe6d4d0163aa115891e3d2bd3b28712ceb91fcb7c"
+          },
+          "canonical": "không",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/teencode.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:TEENCODE_KHÔNG:2",
+          "origin": "FROZEN_V1",
+          "phenomenon": "teencode",
+          "variant": "hok",
+          "yaml_group": "không"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/teencode__de08bfc2d6c475b5__96ce3b26.yaml",
+            "sha256": "de08bfc2d6c475b50e784f0fe6d4d0163aa115891e3d2bd3b28712ceb91fcb7c"
+          },
+          "canonical": "không",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/teencode.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:TEENCODE_KHÔNG:3",
+          "origin": "FROZEN_V1",
+          "phenomenon": "teencode",
+          "variant": "hem",
+          "yaml_group": "không"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/teencode__de08bfc2d6c475b5__96ce3b26.yaml",
+            "sha256": "de08bfc2d6c475b50e784f0fe6d4d0163aa115891e3d2bd3b28712ceb91fcb7c"
+          },
+          "canonical": "với",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/teencode.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:TEENCODE_VỚI:0",
+          "origin": "FROZEN_V1",
+          "phenomenon": "teencode",
+          "variant": "vs",
+          "yaml_group": "với"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/teencode__de08bfc2d6c475b5__96ce3b26.yaml",
+            "sha256": "de08bfc2d6c475b50e784f0fe6d4d0163aa115891e3d2bd3b28712ceb91fcb7c"
+          },
+          "canonical": "vợ",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/teencode.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:TEENCODE_VỢ:0",
+          "origin": "FROZEN_V1",
+          "phenomenon": "teencode",
+          "variant": "vk",
+          "yaml_group": "vợ"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "path": "release_package/evidence/teencode__de08bfc2d6c475b5__96ce3b26.yaml",
+            "sha256": "de08bfc2d6c475b50e784f0fe6d4d0163aa115891e3d2bd3b28712ceb91fcb7c"
+          },
+          "canonical": "yêu",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "configs/perturbations/teencode.yaml",
+          "historical_lexical_decision": "FROZEN_V1_CARRYOVER_NOT_NEW_WAVE1_APPROVAL",
+          "mapping_id": "FROZEN_V1:TEENCODE_YÊU:0",
+          "origin": "FROZEN_V1",
+          "phenomenon": "teencode",
+          "variant": "iu",
+          "yaml_group": "yêu"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A67",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "tôi",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A67",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000063",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "toy",
+          "yaml_group": "tôi"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A68",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "gì",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A68",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000022",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "j",
+          "yaml_group": "gì"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A69",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "rồi",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A69",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000041",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "gòi",
+          "yaml_group": "rồi"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A71",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "thôi",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A71",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000170",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "hoy",
+          "yaml_group": "thôi"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A72",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "thôi",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A72",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000133",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "thoai",
+          "yaml_group": "thôi"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A73",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "thôi",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A73",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000230",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "thoy",
+          "yaml_group": "thôi"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A74",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "vậy",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A74",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000011",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "z",
+          "yaml_group": "vậy"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A75",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "vậy",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A75",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000061",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "zậy",
+          "yaml_group": "vậy"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A76",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "nói",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A76",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000084",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "ns",
+          "yaml_group": "nói"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A77",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "cũng",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A77",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000106",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "cũm",
+          "yaml_group": "cũng"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A78",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "nữa",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A78",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000087",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "nx",
+          "yaml_group": "nữa"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A79",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "khóc",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A79",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000113",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "khók",
+          "yaml_group": "khóc"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A80",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "mình",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A80",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000068",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "mik",
+          "yaml_group": "mình"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A81",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "Mình",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A81",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_003308",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "Mk",
+          "yaml_group": "mình"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A82",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "vô",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A82",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000038",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "dô",
+          "yaml_group": "vô"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A83",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "vô",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A83",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000046",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "zô",
+          "yaml_group": "vô"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Consensus!A120",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "trời",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Consensus!A120",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000064",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "chời",
+          "yaml_group": "trời"
+        },
+        {
+          "authority_ref": {
+            "evidence_status": "ORIGINAL",
+            "locator": "Disagreements!A31",
+            "path": "release_package/evidence/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2__073690429dda7209__adb51879.xlsx",
+            "sha256": "073690429dda72093911e1a8ff910ff85903e72857cba5e717b2eb925286dda2"
+          },
+          "canonical": "rồi",
+          "case_authority": "ONLY_EXISTING_MAPPING_CASE_RECORDS",
+          "historical_authority_reference": "tmp/g2_resource_review_wave1_v3/reconciliation_verified/G2_WAVE1_JOINT_ADJUDICATION_COMPLETED_v2.xlsx#Disagreements!A31",
+          "historical_lexical_decision": "approved",
+          "mapping_id": "G2M_UNIT_000200",
+          "origin": "HUMAN_APPROVED_WAVE1",
+          "phenomenon": "teencode",
+          "variant": "òi",
+          "yaml_group": "rồi"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J59:M59",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "tôi",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Không nhầm với \"tụi\" mang nghĩa số nhiều hoặc cụm tên riêng.",
+          "evidence_references": "W2CTX_000240; W2CTX_000241",
+          "mapping_id": "G2M_UNIT_000171",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "teencode",
+          "variant": "tui",
+          "yaml_group": "tôi"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J60:M60",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "rồi",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ thay khi \"rồi\" là tiểu từ/phụ từ thời thể, không nhầm với danh từ \"ruồi\" hoặc chữ trong tên.",
+          "evidence_references": "W2CTX_000215; W2CTX_000216",
+          "mapping_id": "G2M_UNIT_000049",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "teencode",
+          "variant": "rùi",
+          "yaml_group": "rồi"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J61:M61",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "thôi",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Giới hạn ở cấu trúc như \"xíu thôi\", \"vậy thôi chứ\", \"thôi mà\"; không dùng cho \"hỏi\", \"hơi\", \"hôi\" hoặc các từ độc lập.",
+          "evidence_references": "VLXSUP_001952; VLXSUP_001955; VLXSUP_001960; VLXSUP_001968",
+          "mapping_id": "G2M_UNIT_000132",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "teencode",
+          "variant": "hoi",
+          "yaml_group": "thôi"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J62:M62",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "thôi",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Không nhầm với động từ \"thui\" hoặc nghĩa liên quan \"thúi\"; chỉ xét vị trí tiểu từ trong câu.",
+          "evidence_references": "W2CTX_000228; W2CTX_000229",
+          "mapping_id": "G2M_UNIT_000039",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "teencode",
+          "variant": "thui",
+          "yaml_group": "thôi"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J63:M63",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "vậy",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Không dùng khi \"dị\" mang nghĩa bất thường trong \"dị dạng\", \"dị hợm\" hoặc là thành phần của từ độc lập.",
+          "evidence_references": "W2CTX_000144; W2CTX_000145",
+          "mapping_id": "G2M_UNIT_000032",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "teencode",
+          "variant": "dị",
+          "yaml_group": "vậy"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J64:M64",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "vậy",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Chỉ áp dụng khi token giữ vai trò \"vậy\" trong cụm chỉ cách thức; không đổi thêm thành phần xung quanh.",
+          "evidence_references": "W2CTX_000244; W2CTX_000245",
+          "mapping_id": "G2M_UNIT_000053",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "teencode",
+          "variant": "zị",
+          "yaml_group": "vậy"
+        },
+        {
+          "authority_ref": {
+            "locator": "Review58!J65:M65",
+            "path": "G2_WAVE2_TC_ABB_58_APPROVED_CANDIDATE_MANIFEST.csv",
+            "sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33"
+          },
+          "canonical": "cũng",
+          "context_review_required": true,
+          "contextual_restriction_exact": "Không sử dụng nếu \"cx\" là tên, mã hoặc chữ viết tắt kỹ thuật; giữ nguyên phạm vi quan hệ \"cũng\" trong câu.",
+          "evidence_references": "W2CTX_000073; W2CTX_000074",
+          "mapping_id": "G2M_UNIT_000031",
+          "origin": "HUMAN_APPROVED_WAVE2",
+          "phenomenon": "teencode",
+          "variant": "cx",
+          "yaml_group": "cũng"
+        }
+      ],
+      "provenance": {
+        "context_policy": "LEXICAL_CANDIDATES_ONLY; STAGE_J_REQUIRED; NO_NEW_SEMANTIC_PREDICATES",
+        "historical_case_policy": "DEFAULT_ADAPT_ONLY_FOR_ORIGINAL21_IDS; OTHERWISE_EXACT_REVIEWED_CANONICAL",
+        "historical_config_sha256": "924bd6f03338fc558f20223736e2dc684d89282edb6ab8180f05cb03ff2e70f8",
+        "historical_package_manifest_sha256": "c7b83a537957b3581d8ec6f7afd29e275a04d810e4220bbb289a9fee0d38d215",
+        "historical_release_id": "G2_RESOURCES_V2_20261018_R1",
+        "wave2_approved_manifest_sha256": "1a1eca90769d5361de05eb91c9d6d7077631a548e6e7c208c7d3e60c636ddf33",
+        "wave2_final_decisions_sha256": "ac1b13c2a35e3124ff2b4f1bb8c2eb22af73732126f54683d4075c17975be01b",
+        "wave2_prior_audit_sha256": "7b8a9dbd8910c70a9803da1248129c9d7ad795915a39ee41dd50ce1693eafb4c"
+      },
+      "release_authorized": false,
+      "source_configuration_digest_sha256": "11f9e3b15f2ea1b76bf3f1a9246ea4465efe4c7047d6f387f396e27170559111",
+      "source_yaml_sha256": "d15f281d8407b92b727a634c995d61b8c0fa629c0b131e8b10d50372ce08b7db"
+    }
+  },
+  "schema_version": "g2-tc-abb-candidate-authority-v3"
+}

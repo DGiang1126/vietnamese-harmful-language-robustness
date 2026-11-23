@@ -1,0 +1,3 @@
+# Preserve the exact approved A2 YAML bytes under Windows Git checkouts.
+teencode.yaml -text
+abbreviation.yaml -text

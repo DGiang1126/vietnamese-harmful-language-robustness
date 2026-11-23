@@ -1,0 +1,9 @@
+# G2 candidate loader + scoped-test environment; no model/training packages.
+# Reference interpreter: CPython 3.12.4, Unicode database 15.0.0.
+# See docs/G2_CANDIDATE_GIT_REPRODUCIBILITY.md for scope and verification.
+numpy==2.0.1
+pandas==2.2.2
+PyYAML==6.0.2
+regex==2024.11.6
+pytest==8.3.2
+openpyxl==3.1.5

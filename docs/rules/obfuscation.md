@@ -2,6 +2,16 @@
 
 > **Revision 2026-09-27:** `SUB_ALPHA` được loại khỏi Obfuscation v1 để tránh overlap với Teencode. Alphabetic-only respelling/social coding được chuyển sang Teencode nếu có evidence + human review; nếu chưa đủ căn cứ thì `needs_review`.
 
+> **Frozen mapping authority / Milestone 6:** Candidate pools và suggested configs dưới đây là ví dụ review, không phải runtime approvals. [`obfuscation_substitution.yaml`](../../configs/perturbations/obfuscation_substitution.yaml) v1 chỉ approve `a→4`, `e→3`, `i→1/!`, `o→0`, `s→5`, `t→7`; không dùng `a→@`, `s→$` hoặc deferred mappings khác. **Historical note:** M6/M9D v2 từng đề xuất MASK ở mọi single-grapheme position, chưa có min-length/edge heuristic. M9E Human Review sau đó phát hiện systematic low recognizability ở initial-grapheme MASK và dẫn đến refinement tại §21. Với generation tiếp theo, current MASK rule tại §21 là authority. Deterministic Severity variant chưa được chọn ở milestone này.
+
+> **M9B — target-restricted proposal v2:** Detector v1 (mặc định) đề xuất kỹ thuật trên mọi token biến đổi được, nên có thể sinh candidate cho từ thông thường như `thì`. Chế độ `mode="v2"` chỉ đề xuất SEP/LEET/MASK khi toàn bộ token canonical khớp một target đã được Human Review approve trong [`obfuscation_targets_v2.yaml`](../../configs/perturbations/obfuscation_targets_v2.yaml), sau NFC và casefold; không khớp substring, bỏ dấu hay mở rộng từ vựng. Surface và offset của token gốc được giữ trong candidate; các operator v1 vẫn được dùng. **Target approval**, **occurrence eligibility** theo ngữ cảnh và **individual variant eligibility** là ba quyết định riêng; detector chỉ xuất `candidate`. Đây là thiết kế benchmark có phạm vi target được review, không phải kết luận rằng từ trung tính không thể bị obfuscate.
+
+> **M9E MASK refinement — 2026-10-05:** Human Review cho thấy initial-grapheme
+> MASK có systematic low recognizability. Từ lần generation tiếp theo,
+> OBF_MASK chỉ mask một non-initial grapheme, phải giữ initial grapheme
+> anchor và còn ít nhất 2 visible graphemes. Historical M9D/M9E v2
+> artifacts được giữ nguyên làm evidence cho quyết định refinement này.
+
 ## 1. Definition
 
 Trong phạm vi đề tài, **Obfuscation** là hiện tượng làm biến dạng surface form của một canonical token bằng các cơ chế **character-level có dấu hiệu hình thức rõ**, sao cho:
@@ -17,6 +27,8 @@ V1 giới hạn Obfuscation vào ba cơ chế:
 separator insertion
 digit / non-alphabetic symbol substitution
 masking
+```
+
 ```
 
 Ví dụ:
@@ -571,7 +583,6 @@ Ví dụ:
 
 ```text
 địt → đ*t
-mẹ → m*
 ```
 
 Khác với LEET:
@@ -604,29 +615,57 @@ Không dùng thêm nhiều masking symbols trong v1.
 
 ---
 
-## 21. MASK Part 1 Rule
+## 21. MASK Part 1 Rule - M9E-refined
 
-Trong Part 1:
+M9E Human Review cho thấy masking grapheme đầu tiên tạo ra một
+systematic recognizability problem: việc mất initial grapheme anchor
+khiến nhiều variant khó phục hồi hoặc phụ thuộc quá mạnh vào context.
 
-```text
+Vì vậy, với lần generation tiếp theo:
+
 1 selected token
-→ replace exactly 1 grapheme with "*"
-```
+→ replace exactly 1 non-initial grapheme with "*"
 
-Ví dụ:
+Các invariant bắt buộc:
+- preserve grapheme đầu tiên của canonical target;
+- chỉ mask đúng 1 grapheme;
+- sau masking phải còn ít nhất 2 grapheme quan sát được;
+- không thay đổi phần ngoài selected target span.
 
-```text
-địt → đ*t
-mẹ → m*
-```
+Do đó:
+target có < 3 grapheme
+→ not eligible for OBF_MASK
 
-Không dùng:
+Ví dụ được phép:
+chửi → c*ửi
+chửi → ch*i
+chửi → chử*
 
-```text
-địt → ***
-```
+bọn  → b*n
+bọn  → bọ*
 
-vì lexical identity bị mất quá nhiều.
+chết → ch*t
+chết → chế*
+
+Không generate:
+chửi → *hửi
+địt  → *ịt
+bọn  → *ọn
+chó  → *hó
+chết → *hết
+lồn  → *ồn
+ngu  → *gu
+sủa  → *ủa
+
+Các target quá ngắn cũng không dùng MASK:
+đĩ → đ*
+đụ → đ*
+ỉa → ỉ*
+
+Final-grapheme masking không bị cấm cứng. Các dạng như bọ*, chế*,
+chử* vẫn là candidate và tiếp tục đi qua Human Review.
+Các artifact M9D/M9E v2 đã sinh theo rule cũ được giữ nguyên làm
+historical evidence và không retroactively rewrite.
 
 ---
 
@@ -1103,7 +1142,7 @@ Do đó toàn câu không phải pure Obfuscation v1 và không dùng làm pure 
 
 # Part 1
 
-## 42. Part 1 tách theo Subtype
+## 42. Part 1 variant generation tách theo Subtype
 
 Controlled Part 1 tách:
 
@@ -1113,7 +1152,7 @@ Part 1B — SUB_LEET
 Part 1C — MASK
 ```
 
-Không combine subtype trong cùng một Part 1 variant.
+Các phần 1A/1B/1C quy định cơ chế sinh variant và reporting theo subtype, **không** chọn ba positions riêng. Trong official C3 Part 1, Stable Hash theo `docs/master_pipeline.md` chạy đúng một lần cho `(source_id, obfuscation)`; subtype không nằm trong selection key. Nhiều approved subtype variants có thể cùng gắn với một selected physical position và được giữ thành các variant rows riêng. Mỗi generated sentence chỉ chứa một subtype operation; không combine SEP + SUB_LEET + MASK trong cùng câu.
 
 ## 43. Part 1A — SEP
 
@@ -1154,15 +1193,28 @@ Không dùng alphabetic-only lexical pairs trong Obfuscation Part 1 v1.
 
 ```text
 1 selected eligible token
-→ replace exactly 1 grapheme with "*"
+→ preserve initial grapheme
+→ replace exactly 1 non-initial grapheme with "*"
+→ retain at least 2 visible graphemes
 ```
 
 Ví dụ:
 
 ```text
-địt → đ*t
-mẹ → m*
+địt  → đ*t
+chửi → c*ửi
+bọn  → b*n
 ```
+
+Không dùng trong official generation tiếp theo:
+chửi → *hửi
+địt → *ịt
+bọn → *ọn
+đĩ → đ*
+đụ → đ*
+ỉa → ỉ*
+
+Final-grapheme masking vẫn được phép nếu thỏa §21 và Human Review xác nhận recognizability.
 
 ---
 
@@ -1179,6 +1231,8 @@ Nhưng:
 ```
 
 Nhiều variants không làm tăng số eligible positions.
+
+Nhiều subtype records tại cùng token cũng không làm tăng số physical eligible positions của Part 1.
 
 ---
 
@@ -1334,7 +1388,7 @@ Freeze:
 symbol = "*"
 ```
 
-và một approved mask position.
+và một approved **non-initial mask position** thỏa toàn bộ invariant tại §21.
 
 ---
 
@@ -1806,11 +1860,24 @@ Alphabetic-only lexical pairs không được dùng như Obfuscation exception t
 MASK_SYMBOL = "*"
 ```
 
-Part 1 chỉ replace:
+Sau M9E refinement, Part 1 MASK phải:
 
 ```text
-exactly 1 grapheme
+replace exactly 1 non-initial grapheme
++
+preserve initial grapheme anchor
++
+retain at least 2 visible graphemes
 ```
+
+Do đó:
+initial-grapheme MASK
+→ exclude from next official generation
+
+target with < 3 graphemes
+→ not eligible for OBF_MASK
+
+Final-grapheme MASK vẫn là candidate và tiếp tục cần Human Review.
 
 ---
 
@@ -1837,6 +1904,8 @@ Part 1A — SEP
 Part 1B — SUB_LEET
 Part 1C — MASK
 ```
+
+Đây là ba nhánh generation/reporting sau **một lần** chọn physical position ở cấp `obfuscation` theo `docs/master_pipeline.md`, không phải ba lần Stable Hash selection.
 
 ## Decision 13 — Severity
 
@@ -1943,15 +2012,18 @@ OBF_SUB_LEET
 └─ human review
 ────────────────────────────────
 OBF_MASK
-├─ mask candidate positions
+├─ preserve initial grapheme anchor
+├─ generate non-initial mask positions only
+├─ require at least 2 visible graphemes after masking
 └─ human review
 ────────────────────────────────
 ↓
-Safe eligible positions by subtype
+Safe eligible physical positions (subtype records retained)
 ↓
-Part 1A — SEP
-Part 1B — SUB_LEET
-Part 1C — MASK
+One Stable Hash selection for (source_id, obfuscation)
+↓
+Part 1A — SEP / Part 1B — SUB_LEET / Part 1C — MASK
+(separate approved variant rows at the selected position)
 ↓
 Source-Balanced evaluation
 ↓

@@ -1,0 +1,752 @@
+version: v6
+status: candidate
+phenomenon: abbreviation
+provenance:
+  historical_release_id: G2_RESOURCES_V2_20261018_R1
+authority_manifest:
+  path: data/manifests/g2/tc_abb_candidate_authority_v6.json
+  sha256: 9ef2616173951b848ef55a813b18b16fd6b9e39c3339bc0a71ddc0de68b7dcde
+mappings:
+  không:
+  - k
+  - ko
+  - kh
+  - kg
+  được:
+  - đc
+  - dc
+  mọi người:
+  - mn
+  - mng
+  - mnguoi
+  quá:
+  - qá
+  - qa
+  làm gì:
+  - lm gi
+  - lgi
+  ông:
+  - ôg
+  - og
+  - ô
+  người:
+  - ngừi
+  - ng
+  muốn:
+  - mún
+  thằng:
+  - thằg
+  - th
+  - thg
+  khùng:
+  - khùg
+  điên:
+  - đin
+  nghe:
+  - nge
+  cũng:
+  - cũg
+  - cg
+  cười:
+  - cừi
+  - cừ
+  luôn:
+  - lun
+  - ln
+  sống:
+  - sốg
+  đúng:
+  - đúg
+  - đún
+  buồn:
+  - bùn
+  con mẹ nó:
+  - cmn
+  giống:
+  - giốg
+  kiểm tra:
+  - ktra
+  - ktr
+  - kt
+  kiểu:
+  - kỉu
+  mình:
+  - mìh
+  - mih
+  nắng:
+  - nắg
+  phải:
+  - pải
+  - ph
+  thường:
+  - thườg
+  - thg
+  trong:
+  - trog
+  - trg
+  trung:
+  - trug
+  tăng:
+  - tăg
+  đụ má:
+  - d m
+  đừng:
+  - đừg
+  - đừn
+  bình thường:
+  - bth
+  - bthg
+  - bthuong
+  - bt
+  bất động sản:
+  - bđs
+  - bds
+  chuẩn bị:
+  - cbi
+  - cbị
+  chừng:
+  - chừg
+  con gái:
+  - cgai
+  - cgái
+  con mẹ mày:
+  - cmm
+  cái gì:
+  - cgi
+  cái lồn:
+  - cl
+  cái lồn gì:
+  - clg
+  công ty:
+  - cty
+  facebook:
+  - fb
+  hiểu:
+  - hỉu
+  - hĩu
+  huấn luyện viên:
+  - hlv
+  không sao:
+  - ksao
+  - kh s
+  làm sao:
+  - lsao
+  - lm s
+  - ls
+  mất dạy:
+  - md
+  quan hệ:
+  - qh
+  - qhe
+  - q hệ
+  quyết định:
+  - qđ
+  sài gòn:
+  - sg
+  sản xuất:
+  - sx
+  sử dụng:
+  - sd
+  trung bình:
+  - tb
+  trung học phổ thông:
+  - thpt
+  tình yêu:
+  - ty
+  - tyeu
+  vãi cả đái:
+  - vcđ
+  - vcd
+  đuổi:
+  - đủi
+  đúng rồi:
+  - đr
+  đại học:
+  - đh
+  công:
+  - côg
+  mạng:
+  - mạg
+  Anh em:
+  - A e
+  - ae
+  - anh e
+  bằng:
+  - bằg
+  nuôi:
+  - nui
+  thể dục:
+  - td
+  bạn:
+  - bn
+  chuyện:
+  - chn
+  làm:
+  - lm
+  học:
+  - hc
+  dễ thương:
+  - dth
+  - dễ thưn
+  trước:
+  - trc
+  bác sĩ:
+  - bs
+  bây giờ:
+  - bgiờ
+  vấn đề:
+  - vđề
+  xong:
+  - xg
+  - xog
+  thiệt:
+  - tht
+  chúng nó:
+  - cno
+  - chug nó
+  chúng ta:
+  - cta
+  - chúg ta
+  chương trình:
+  - ctrinh
+  - ct
+  - chtr
+  chị em:
+  - ce
+  hôm nay:
+  - hnay
+  hôm nọ:
+  - hno
+  không biết:
+  - kbt
+  kết quả:
+  - kq
+  người khác:
+  - ngkhac
+  người ta:
+  - ngta
+  - nta
+  người yêu:
+  - ngy
+  - ny
+  người yêu cũ:
+  - nyc
+  nhưng:
+  - nhg
+  - nhưg
+  quan trọng:
+  - qtrong
+  - qt
+  thời gian:
+  - tgian
+  - thgian
+  - tg
+  trà sữa:
+  - tsua
+  video:
+  - vid
+  xây dựng:
+  - xd
+  đang:
+  - đag
+  - đg
+  - đng
+  điện thoại:
+  - đth
+  - đt
+  anh:
+  - a
+  em:
+  - e
+  lồn:
+  - l
+  chưa:
+  - ch
+  việt nam:
+  - vn
+  sao:
+  - s
+  tao:
+  - t
+  nước:
+  - nc
+  mày:
+  - m
+  đường:
+  - đg
+  biết:
+  - bit
+  - bt
+  - bít
+  tui:
+  - t
+  cặc:
+  - c
+  triệu:
+  - tr
+  iphone:
+  - ip
+  buồi:
+  - bui
+  vãi đái:
+  - vđ
+  đéo:
+  - đ
+  cảnh sát:
+  - cs
+  cộng sản:
+  - cs
+  gia đình:
+  - gđ
+  hàn quốc:
+  - hq
+  hôm:
+  - hm
+  như thế nào:
+  - ntn
+  - như tn
+  phát triển:
+  - pt
+  quảng cáo:
+  - qc
+  - qcao
+  sinh nhật:
+  - sn
+  thành phố:
+  - tp
+  thế giới:
+  - tg
+  tiếp:
+  - típ
+  vãi chưởng:
+  - vc
+  - vch
+  xã hội:
+  - xh
+  youtube:
+  - yt
+  đà nẵng:
+  - dn
+  - đn
+  anh ba:
+  - aba
+  anh chị:
+  - ac
+  anh chị em:
+  - ace
+  anh văn:
+  - av
+  bao nhiêu:
+  - bn
+  - bnhiu
+  bắc kì:
+  - bk
+  chứng minh nhân dân:
+  - cmnd
+  con mẹ nó luôn:
+  - cmnl
+  con mẹ nó rồi:
+  - cmnr
+  con đĩ mẹ:
+  - cdm
+  cuộc sống:
+  - cs
+  cách mạng:
+  - cm
+  cái lồn má nó:
+  - clmn
+  cái đầu buồi:
+  - cđb
+  công an:
+  - ca
+  công viên:
+  - cv
+  căn cước công dân:
+  - cccd
+  cũng được:
+  - cđ
+  cộng sản việt nam:
+  - csvn
+  giáo dục:
+  - gd
+  hoàng sa:
+  - hs
+  hà nội:
+  - hn
+  hạnh phúc:
+  - hp
+  - hạnh ph
+  học sinh:
+  - hs
+  hồ chí minh:
+  - hcm
+  instagram:
+  - ig
+  không phải:
+  - kp
+  khẩu trang y tế:
+  - ktyt
+  kinh nghiệm:
+  - kn
+  kiếm:
+  - kím
+  kết bạn:
+  - kb
+  luật sư:
+  - ls
+  mét:
+  - m
+  nam kì:
+  - nk
+  nhiêu:
+  - nhiu
+  nhiều:
+  - nhìu
+  nhiệm vụ:
+  - nv
+  nhân viên:
+  - nv
+  như thế này:
+  - ntn
+  nói chuyện:
+  - nc
+  - nói chuỵn
+  nứng lồn:
+  - nl
+  phải không:
+  - pk
+  quan tâm:
+  - qt
+  - qan tâm
+  rồi:
+  - r
+  singapore:
+  - sing
+  sinh lý:
+  - sly
+  sinh năm:
+  - sn
+  sân bay:
+  - sb
+  sấp mặt lồn:
+  - sml
+  số điện thoại:
+  - sđt
+  - sdt
+  thành phố hồ chí minh:
+  - tphcm
+  thành viên:
+  - tv
+  thôi:
+  - th
+  thằng mặt lồn:
+  - tml
+  thế này:
+  - tnay
+  ti-vi:
+  - tv
+  trung quốc:
+  - tq
+  trung tâm giáo dục thường xuyên:
+  - ttgdtx
+  trường sa:
+  - ts
+  trả lời:
+  - tl
+  trời:
+  - tr
+  tôi:
+  - t
+  tư bản chủ nghĩa:
+  - tbcn
+  tổng bí thư:
+  - tbt
+  tớ:
+  - t
+  việt cộng:
+  - vc
+  việt nam cộng hòa:
+  - vnch
+  việt nam đồng:
+  - vnd
+  vãi chưởng luôn:
+  - vcl
+  vãi cả luôn:
+  - vcl
+  vãi cả lồn:
+  - vcl
+  vãi cặc:
+  - vc
+  vãi cặc luôn:
+  - vcl
+  vãi cứt:
+  - vc
+  vãi cứt luôn:
+  - vcl
+  vãi luôn:
+  - vl
+  vãi lồn:
+  - vl
+  - vlon
+  ví dụ:
+  - vd
+  vĩ tuyến:
+  - vt
+  vậy:
+  - v
+  xin lỗi:
+  - xl
+  - xloi
+  xuất khẩu lao động:
+  - xklđ
+  xã hội chủ nghĩa:
+  - xhcn
+  xạo lồn:
+  - xl
+  đéo hiểu sao:
+  - dhs
+  - đhs
+  đăng kí:
+  - đk
+  đăng ký:
+  - đk
+  đại học công nghiệp:
+  - đhcn
+  đảng cộng sản:
+  - dcs
+  đầu buồi:
+  - đb
+  địt con mẹ:
+  - dcm
+  - đcm
+  địt mẹ:
+  - dm
+  - đm
+  - đme
+  đồng nai:
+  - đn
+  động vật:
+  - đv
+  đụ con mẹ:
+  - dcm
+  đụ mẹ:
+  - dm
+  - đm
+  - đme
+  anh người yêu:
+  - any
+  anh trai:
+  - anh tr
+  bao giờ:
+  - bao g
+  biết đâu:
+  - b đâu
+  bà rịa - vũng tàu:
+  - br-vt
+  bách khoa:
+  - bk
+  bánh mì:
+  - bmi
+  bình tĩnh:
+  - bìn tĩnh
+  bước:
+  - bc
+  bảo hiểm y tế:
+  - bh y tế
+  bọn nó:
+  - bno
+  chia tay:
+  - chtay
+  chiều tối:
+  - chìu tối
+  chính trị:
+  - ctri
+  chị gái:
+  - c gái
+  con mẹ nó đi:
+  - cmnđ
+  cuối cùng:
+  - cuối cg
+  - cúi cùng
+  cà phê:
+  - cà hê
+  câu chuyện:
+  - câu ch
+  - câu chuỵn
+  công nghệ kỹ thuật:
+  - cnkt
+  cưng:
+  - cưn
+  cảnh sát giao thông:
+  - csgt
+  cảnh sát nhân dân:
+  - csnd
+  cấp 3:
+  - c3
+  dưới:
+  - dứi
+  ghen tị:
+  - gen tị
+  ghét:
+  - gét
+  giảng viên:
+  - gv
+  giới thiệu:
+  - giới thịu
+  - gt
+  hiểm nghèo:
+  - hỉm nghèo
+  hiện tại:
+  - hịn tại
+  hiệu quả:
+  - hịu quả
+  hiệu trưởng:
+  - hiệu trg
+  hà nội - sài gòn:
+  - hn-sg
+  hình như:
+  - hnhu
+  hôm trước:
+  - htrc
+  hải phòng:
+  - hp
+  hết hồn hà:
+  - ht hồn hà
+  học kì:
+  - hk
+  học sinh giỏi:
+  - hsg
+  hỏng:
+  - hỏg
+  hội đồng quản trị:
+  - hđqt
+  hủ tiếu:
+  - hủ tíu
+  khoa học:
+  - kh
+  khu công nghiệp:
+  - kcn
+  không liên quan:
+  - klq
+  khởi nghiệp:
+  - khởi nghịp
+  kệ mẹ nó:
+  - kmn
+  liếm:
+  - lím
+  làm việc:
+  - làm vc
+  lúc nào:
+  - lnao
+  lựu đạn:
+  - lụ đạn
+  mang:
+  - mag
+  măng cụt:
+  - măg cụt
+  mượn:
+  - mựn
+  mạo hiểm:
+  - mạo hỉm
+  mất tiêu:
+  - mất tiu
+  mật khẩu:
+  - mk
+  ngược lại:
+  - ngc lại
+  nhà vệ sinh:
+  - nhà vs
+  như thế:
+  - nthe
+  nhẹ nhàng:
+  - nhẹ nhàg
+  nói chung:
+  - nói chug
+  quà:
+  - qà
+  què:
+  - qè
+  quản lí:
+  - qli
+  ra trường:
+  - ra trg
+  rằng:
+  - rằg
+  sinh hoạt:
+  - sh
+  sinh tố:
+  - sih tố
+  sinh vật:
+  - sv
+  siêu thị:
+  - siu thị
+  sáng mắt:
+  - ság mắt
+  sức khoẻ:
+  - sk
+  thật sự:
+  - tht sự
+  thế đéo nào:
+  - tdn
+  ti vi:
+  - tvi
+  tiêu cực:
+  - tiu cực
+  trang điểm:
+  - trang đỉm
+  trung tâm thương mại:
+  - tttm
+  trái ngược:
+  - trái ngc
+  trông:
+  - trôg
+  trường hợp:
+  - trg hợp
+  trải nghiệm:
+  - trải nghịm
+  trắng:
+  - trắg
+  tuyệt vời:
+  - tuỵt vời
+  tuổi trẻ:
+  - tủi trẻ
+  tài xế:
+  - tx
+  tạm biệt:
+  - tạm bịt
+  tặng:
+  - tặg
+  tổn thương:
+  - tổn thưn
+  tự nhiên:
+  - tự nhin
+  xuất sắc:
+  - xs
+  xuống:
+  - xuốg
+  xứng đáng:
+  - xứg đág
+  y chang:
+  - y chan
+  yêu thương:
+  - yêu thg
+  yếu đuối:
+  - yếu đúi
+  ăn uống:
+  - ăn ún
+  điểm cao:
+  - đỉm cao
+  điện biên phủ:
+  - đbp
+  đá bóng:
+  - đbong
+  đông:
+  - đôg
+  đẹp trai:
+  - dtrai
+  địa điểm:
+  - địa đỉm
+  đồng tiền:
+  - đồg tiền
+  ổng:
+  - ổg

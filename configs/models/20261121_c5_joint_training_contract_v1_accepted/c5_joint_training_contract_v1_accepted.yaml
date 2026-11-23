@@ -1,0 +1,453 @@
+schema_version: c5-joint-training-contract-v1-draft
+as_of_date: '2026-11-21'
+scope: design_and_evidence_QA_only
+gate: C5_JOINT_TRAINING_CONTRACT_DESIGN_QA_PASS
+owner_acceptance: C5_TRAINING_CONTRACT_OWNER_ACCEPTANCE_PENDING
+execution_authorized: false
+authority:
+  c1_run_id: C1_OPTUNA_V2_20261115_234902_a582dece
+  transfer_bundle: C1_V2_OFFICIAL_BASELINE_FOR_TIN
+  transfer_manifest_sha256: f2b79015c47de1e812b93e39192a42c5ac4ec237381389bcf53eda11ef16e4e8
+  notebook_filename: C1_FULL_OPTUNA_4_TRIALS_MYDRIVE_FINAL.ipynb
+  notebook_sha256: 72c4cf31bcc847d873394c65436370556716b188a3fe8a0c4404507702c7f94e
+  writefile_cells_match_executed_script: true
+  executed_script_sha256: 8f67b02526681c9b3e7d901d2aa597b361887812f99004e255de43d760c6e8e0
+  evidence_sha256:
+    models/environment/RUNTIME_ENVIRONMENT.json: 5592b052adb8f88e2482d4ad270ce068b975e618242002133cc9937077c7c560
+    models/datasets/DATASET_MANIFEST.json: f82fe2efcb3e2f12a91a4e924c3fa2d1309ce61f934eae35ea140e4c3008f8b3
+    models/protocol/LABEL_PREPROCESSING_CONTRACT.json: 161465b6873442a91ed387becfa8a1949b892a1cc73c2844e9601effae196fac
+    models/PhoBERT/TrainingArguments.json: cab72768207b4747915d850d492477c0da008278ec3a19a0548112525eadbffb
+    models/PhoBERT/TRAIN_TIME_TOKENIZER_PROVENANCE.json: 4d63a87d782a194a56a782d6c8c228a76e39b05e67f5e45b7beb93db1fb00954
+    models/PhoBERT/PRETRAINED_SOURCE_MANIFEST.json: 517fa5cb4f691841dd9da3ed63c8241462dfb5c46104cac422b9736ca82bc9d5
+    models/PhoBERT/CHECKPOINT_SELECTION.json: b78d286bcc7d5d19793f9520bff4fec9303fdfb395558e87fbad61b338a0e7f0
+    models/PhoBERT/TRAINING_COMPLETE.json: 3331db6bcb711866ce36d7d6b8fd0d9cb62351d5d78015728755be86eec1f127
+    models/PhoBERT/selected_checkpoint_trainer_state.json: 78eeecfb39af09e767a85e1939fb903a18c3922c21b6727e34da97dc6daef542
+    models/PhoBERT/MODEL_MANIFEST.json: 60a1a43c8f17eb06faab3295d9267c05fc9c9ffbcd7bf5fc1c1654c74a91f9c8
+    evidence/independent_test_audit/sources/PhoBERT/trainer_state.json: f375a2006566f97b21e9293f41db76f4e675b4837f47791b331b90c631756a2f
+    evidence/independent_test_audit/referenced_metadata/sources__PhoBERT__optuna__BEST_TRIAL.json: 64f620b45089b9374b23de5119ed68eadeca0cf6a9f673ea219022f27e3d142a
+    models/ViSoBERT/TrainingArguments.json: 5d60a1548d8adaf6e9721351a038f0c75883df95e68fadea7880d56ea524234a
+    models/ViSoBERT/TRAIN_TIME_TOKENIZER_PROVENANCE.json: 310a4d3c431869016caafbd5889b5f4ae34377768de095377f3a3db46a137c01
+    models/ViSoBERT/PRETRAINED_SOURCE_MANIFEST.json: 9dbdaf1b9f799c8a41f4538b5a81f9f9ca9f049342678d9c79af86b6945c028d
+    models/ViSoBERT/CHECKPOINT_SELECTION.json: 9363adbbf5257bfe6d66fa347735b28c7207a97e5eba000891b245780cccb264
+    models/ViSoBERT/TRAINING_COMPLETE.json: a55a50fc06f7f72f6b315c8de7287ef41e01f43ace1b73108a766564136be2a8
+    models/ViSoBERT/selected_checkpoint_trainer_state.json: f550f5849708acc24d7f1e8504144a97e37d03ab2dd590e12270732ffb8b01dc
+    models/ViSoBERT/MODEL_MANIFEST.json: 3de9bf4c3bf20ea885733e3a0b9b41b5794279076a6cc2befd63b4b1080e88c1
+    evidence/independent_test_audit/sources/ViSoBERT/trainer_state.json: 8773e92ffb974585ffc067d7d4f963dfed661544cab7da74f218642a8ea9fe06
+    evidence/independent_test_audit/referenced_metadata/sources__ViSoBERT__optuna__BEST_TRIAL.json: df3576db218c41f82588fdde90b88bd6fd6eace0297d39737e62de8bfa2b0a3f
+    models/XLM_R/TrainingArguments.json: fddea922ddd68341d8f578a681b8000baa793b7f5507e75115fbb1417d7d6fd4
+    models/XLM_R/TRAIN_TIME_TOKENIZER_PROVENANCE.json: d4fede6dd3204f7c1e786baf9c3642dfda20b37aed9e4f66ee88665e55f0bfde
+    models/XLM_R/PRETRAINED_SOURCE_MANIFEST.json: 679a4bf60a4c8bbbbede7a373d0472b3cffd8fd51910c99092ae926dccea5dcb
+    models/XLM_R/CHECKPOINT_SELECTION.json: 12197a4682337962b82597a4c73bd492a8f787ffc2d03a4b58abcc5a7f7c4069
+    models/XLM_R/TRAINING_COMPLETE.json: 3d66116e03a73997c3fbba257438ce709b38c78368a438e9cb0ecc5fd59c75b5
+    models/XLM_R/selected_checkpoint_trainer_state.json: 21eb2cab53da144feac85a63425191477fb95569eceaee53948a6885a2fb787f
+    models/XLM_R/MODEL_MANIFEST.json: ca19c2b1596f5ac1d2c7f1e59b5bd8f7edd0fd7a3f14ce18bc2a065cb8ea12dd
+    evidence/independent_test_audit/sources/XLM_R/trainer_state.json: 57a8424de4f751047db279cb639d81a06dae9282716d09d61005f53a56cc6b39
+    evidence/independent_test_audit/referenced_metadata/sources__XLM_R__optuna__BEST_TRIAL.json: bc72a64cc3380efb37a779bf7ab92b2fcb16a3d02c78f6ef7b87cce50c28d24a
+  task_request_sha256: 38b342a6eac62b017758f52b7303dcbb687689931d8eed4ced247b36013fd19d
+datasets:
+  vihsd_repo: uitnlp/vihsd
+  revision: 88e81b36ca376867640dad9df295e0f7d499ab80
+  original_train:
+    rows: 24048
+    fingerprint: 5823164bf31d19b4
+    label_counts:
+      '0': 19886
+      '1': 1606
+      '2': 2556
+    c1_csv_sha256: 3ca5c4cf4bbbb0f689e566e050a7e5e3d07862eb5cf0d491dcfa242490d4f253
+    ordered_c1_record_sha256: dc28a5b619544f0d5f114e0093662ad0ce47e31a27ad00ee21416e5cb1b13b5b
+    raw_c1_jsonl_sha256: 3cc455bfae8bb0ed66e55a2336ca670c0d19aec8a724a0d401476307f8648b17
+    source_projection_path: data/raw/train.csv
+    source_projection_sha256: f6a2e991d5824d172ffd6084c14fa9c3e8ef2bc4978e72a07b1970588031a6a3
+    identity_verdict: PASS_RECONSTRUCTED_BYTE_IDENTICAL_C1_CSV
+  original_dev:
+    rows: 2672
+    fingerprint: 99734871bd3c71f3
+    label_counts:
+      '0': 2190
+      '1': 212
+      '2': 270
+    c1_csv_sha256: 1b4b194af42db81b9792dff412100d42e552712d50e7533b4277cdf51379f0ef
+    ordered_c1_record_sha256: d68f42027dc0ef6267286e0a45a78453ed3c77825a5f33f5fa3a8188ddfe5b55
+    raw_c1_jsonl_sha256: 2cd79676729b2c6706e17f24029d79e02eeabacb7c1a03a2eb8589e630d89c47
+    source_projection_path: data/raw/dev.csv
+    source_projection_sha256: 91e4ab66a712e52f89d3f6d6d8ae2c6a5ef088837ebd86e3659e4c5ee1e2157f
+    identity_verdict: PASS_RECONSTRUCTED_BYTE_IDENTICAL_C1_CSV
+  frozen_augmentation:
+    C5_A:
+      release_id: 20261121_c5a_official_augmented_train_v2_frozen
+      verification: PASS
+      rows: 6012
+      source_ids: 3010
+      files:
+        csv:
+          path: data/releases/c5a_balanced/20261121_c5a_official_augmented_train_v2_frozen/c5a_balanced_augmented_train_v2.csv
+          sha256: 8b62143a0bfc460f4aea4f88616a3c1f772c86b1e9a79b9089b2d059aacac421
+        jsonl:
+          path: data/releases/c5a_balanced/20261121_c5a_official_augmented_train_v2_frozen/c5a_balanced_augmented_train_v2.jsonl
+          sha256: 96312f52367a4b0f1c33c4877122d380e0c995ca994f8e48b101115628af3807
+        schema:
+          path: data/releases/c5a_balanced/20261121_c5a_official_augmented_train_v2_frozen/c5a_augmented_train_v2_schema.json
+          sha256: 382571e93edc4d37b87797ca53a9d9f744ab99caee1e54ead005e5295c5cfca6
+        manifest:
+          path: data/releases/c5a_balanced/20261121_c5a_official_augmented_train_v2_frozen/frozen_release_manifest.json
+          sha256: 5d4320b7176aa0040ace6b6fe9946357631def20868021c53cf3e4d6eb30ee1c
+        sha_inventory:
+          path: data/releases/c5a_balanced/20261121_c5a_official_augmented_train_v2_frozen/SHA256SUMS.txt
+          sha256: 001f27b55873f2531f135c0821bd8aa04f966dee9ded3bdc62b11da4adcd3dbe
+      marginals:
+      - missing_diacritics: 859
+        elongation: 859
+        keyboard_error: 859
+        spacing_manipulation: 858
+        abbreviation: 859
+        obfuscation: 859
+        teencode: 859
+      - '0': 4972
+        '2': 639
+        '1': 401
+      - '1': 3607
+        '2': 1804
+        '3': 601
+    C5_B:
+      release_id: 20261121_c5b_official_augmented_train_s0_v1_frozen
+      verification: PASS
+      rows: 6012
+      source_ids: 3010
+      files:
+        csv:
+          path: data/releases/c5b_targeted/20261121_c5b_official_augmented_train_s0_v1_frozen/c5b_targeted_augmented_train_s0_v1.csv
+          sha256: 2ab5c62978debf4a852205fd06b3ed1e4eb976dfc6d9324e0a87a322792f67b5
+        jsonl:
+          path: data/releases/c5b_targeted/20261121_c5b_official_augmented_train_s0_v1_frozen/c5b_targeted_augmented_train_s0_v1.jsonl
+          sha256: d837ab1ac674e749b702a93f101b1c390534de769f14443ef13ddf0817c54255
+        schema:
+          path: data/releases/c5b_targeted/20261121_c5b_official_augmented_train_s0_v1_frozen/c5b_augmented_train_s0_v1_schema.json
+          sha256: eec11ce2ab4442474473e355a9a70b6c007fee0bcbc5a6e0444c05ed4112d563
+        manifest:
+          path: data/releases/c5b_targeted/20261121_c5b_official_augmented_train_s0_v1_frozen/frozen_release_manifest.json
+          sha256: e1b3fbc7a81bd53917102f3dd349ff85f4bfa746abce7d9d19eb246b8cd2d431
+        sha_inventory:
+          path: data/releases/c5b_targeted/20261121_c5b_official_augmented_train_s0_v1_frozen/SHA256SUMS.txt
+          sha256: b8aa1f02554b05518b948fa4255633510d80754f7cd7ccf9aadf504044ad64d4
+      marginals:
+      - missing_diacritics: 601
+        elongation: 601
+        keyboard_error: 1143
+        teencode: 962
+        spacing_manipulation: 601
+        abbreviation: 601
+        obfuscation: 1503
+      - '0': 4972
+        '2': 639
+        '1': 401
+      - '1': 3607
+        '2': 1804
+        '3': 601
+  future_combined_rows_per_strategy: 30060
+  combined_label_counts:
+    0: 24858
+    1: 2007
+    2: 3195
+  future_row_order_proposal: Original C1 source row order first; augmentation indexed by original row index then frozen
+    allocation_ordinal within source
+  proposed_augmented_source_slot_hash: 82a3eae727a43caf81292d0031bc8fee9789a68ebb2d4bd95c5a50298a402542
+  source_slot_hash_encoding: UTF-8 compact JSON ordered array [original_train_row_index,source_id,zero_based_within_source_slot]
+  preserve_original_duplicates: true
+  labels:
+    0: CLEAN
+    1: OFFENSIVE
+    2: HATE
+  original_text_column: free_text
+  original_label_column: label_id
+  augmentation_text_column: perturbed_text
+  augmentation_label_column: gold_label_id
+  augmentation_source_id_column: source_id
+  augmentation_recipe_id_column: recipe_id
+  augmentation_row_id_column: augmented_row_id
+  augmentation_variant_label_status: ASSUMED_LABEL_PRESERVATION
+  augmentation_semantic_validation: UNVERIFIED
+runs:
+- strategy: C5_A
+  model: phobert
+- strategy: C5_A
+  model: visobert
+- strategy: C5_A
+  model: xlm_roberta
+- strategy: C5_B
+  model: phobert
+- strategy: C5_B
+  model: visobert
+- strategy: C5_B
+  model: xlm_roberta
+models:
+  phobert:
+    c1_evidence_model_folder: PhoBERT
+    pretrained_repo: vinai/phobert-base-v2
+    pretrained_revision: 86cd7fd4c148980922ac11a2cf5e257f2ba639e1
+    pretrained_assets:
+      config.json: 26d21a304fdea8fada88e7c6b7c7fef15c902c690bfb0fa47f60bdb61c68307a
+      pytorch_model.bin: 7ba09eb4c244a5b3a49ad76d52d129ac085b61f5c6287de7f99508b02be589f9
+    tokenizer:
+      class: PhobertTokenizer
+      algorithm: BPE
+      revision: 86cd7fd4c148980922ac11a2cf5e257f2ba639e1
+      use_fast: false
+      asset_sha256:
+        added_tokens.json: 956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326
+        bpe.codes: 9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8
+        special_tokens_map.json: d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7
+        tokenizer_config.json: 1ab8f3d8190e83c58f68a33888cb62e8e535e99c33383f4c4e0e8531abb08051
+        vocab.txt: dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777
+      fixture_sha256: 7762b0be6bda90ce3facf630e5f9789d3dbab9005f5cc9619beec4cb8d1d1862
+      fixture_hash_encoding: UTF-8 sorted-key compact JSON
+    training:
+      learning_rate: 1.2853916978930139e-05
+      effective_batch_size: 32
+      num_train_epochs: 8
+      gradient_accumulation_steps: 4
+      optimizer_steps_per_epoch_planned: 940
+      optimizer_steps_planned: 7520
+      row_exposures_planned: 240480
+    c1:
+      selected_optuna_trial_zero_based: 2
+      completed_steps: 6016
+      best_epoch: 8.0
+      best_step: 6016
+      best_original_dev_macro_f1: 0.7070231729055259
+  visobert:
+    c1_evidence_model_folder: ViSoBERT
+    pretrained_repo: uitnlp/visobert
+    pretrained_revision: 196a62afad9cbe4f52a54aabad828b13f0eec59a
+    pretrained_assets:
+      config.json: 99f4bc7d491384004a7b9798a7c37a3f8c8c33e566cbb70dd7241acd1211a4fe
+      pytorch_model.bin: 8ef3c6d188b41f4d39c2eb443e4019927ed861cfa2307557479ccee674dddd6d
+    tokenizer:
+      class: XLMRobertaTokenizer
+      algorithm: BPE
+      revision: 196a62afad9cbe4f52a54aabad828b13f0eec59a
+      use_fast: false
+      asset_sha256:
+        sentencepiece.bpe.model: 02aaf05cda4db99e86b7c76eba6258867ce4d043da0fed19c87a7d46c8b53a65
+        special_tokens_map.json: 06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f
+        tokenizer_config.json: a01b61bae21770afdb367d1987659cde76d8dd618e66e532df830b9ab84e0a64
+      fixture_sha256: 43652979581299d0357b2b58671a2983b3c6e13401c7d4eaf0f468e068acb3aa
+      fixture_hash_encoding: UTF-8 sorted-key compact JSON
+    training:
+      learning_rate: 1.827226177606625e-05
+      effective_batch_size: 16
+      num_train_epochs: 4
+      gradient_accumulation_steps: 2
+      optimizer_steps_per_epoch_planned: 1879
+      optimizer_steps_planned: 7516
+      row_exposures_planned: 120240
+    c1:
+      selected_optuna_trial_zero_based: 1
+      completed_steps: 6012
+      best_epoch: 3.0
+      best_step: 4509
+      best_original_dev_macro_f1: 0.713903886273601
+  xlm_roberta:
+    c1_evidence_model_folder: XLM_R
+    pretrained_repo: xlm-roberta-base
+    pretrained_revision: e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+    pretrained_assets:
+      config.json: d66ed8cd4f2a93b358c245e50736fa389ed4f35c0bae7aad0b32abb20c62b579
+      model.safetensors: 6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb
+    tokenizer:
+      class: XLMRobertaTokenizer
+      algorithm: UNIGRAM
+      revision: e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+      use_fast: false
+      asset_sha256:
+        sentencepiece.bpe.model: cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865
+        special_tokens_map.json: 06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f
+        tokenizer_config.json: dc6b662072e90765bd286ce5df7bf4f53241ade9b292e42781093ef75f199625
+      fixture_sha256: 8f3430b353262d9617163d550a4db63b4d9fbac2eaae9d62d19705bfcc87d690
+      fixture_hash_encoding: UTF-8 sorted-key compact JSON
+    training:
+      learning_rate: 1.827226177606625e-05
+      effective_batch_size: 16
+      num_train_epochs: 4
+      gradient_accumulation_steps: 2
+      optimizer_steps_per_epoch_planned: 1879
+      optimizer_steps_planned: 7516
+      row_exposures_planned: 120240
+    c1:
+      selected_optuna_trial_zero_based: 1
+      completed_steps: 6012
+      best_epoch: 4.0
+      best_step: 6012
+      best_original_dev_macro_f1: 0.6748958977824072
+paired_training:
+  initialization: same pinned pretrained assets and seeded fresh three-label head in each run
+  preprocess:
+    normalization: false
+    word_segmentation: false
+    original_null_policy: fillna empty then str
+    tokenizer_backend: slow
+    max_length: 128
+    truncation: true
+    truncation_side: right
+    padding_side: right
+    tokenizer_padding: false
+    collator: DataCollatorWithPadding
+    fit_data: strategy Combined TRAIN only
+  training_arguments:
+    per_device_train_batch_size: 8
+    per_device_eval_batch_size: 16
+    seed: 42
+    data_seed: 42
+    optim: adamw_torch
+    optim_args: null
+    lr_scheduler_type: linear
+    lr_scheduler_kwargs: {}
+    weight_decay: 0.01
+    adam_beta1: 0.9
+    adam_beta2: 0.999
+    adam_epsilon: 1.0e-08
+    warmup_steps: 200
+    warmup_ratio: 0.0
+    max_grad_norm: 1.0
+    fp16: true
+    bf16: false
+    tf32: false
+    half_precision_backend: auto
+    fp16_full_eval: false
+    bf16_full_eval: false
+    eval_strategy: epoch
+    save_strategy: epoch
+    save_total_limit: null
+    save_only_model: false
+    save_safetensors: true
+    load_best_model_at_end: true
+    metric_for_best_model: macro_f1
+    greater_is_better: true
+    max_steps: -1
+    dataloader_num_workers: 0
+    dataloader_drop_last: false
+    full_determinism: false
+    gradient_checkpointing: false
+    logging_steps: 20
+    report_to: []
+    ignore_data_skip: false
+    group_by_length: false
+    label_smoothing_factor: 0.0
+    accelerator_config:
+      split_batches: false
+      dispatch_batches: null
+      even_batches: true
+      use_seedable_sampler: true
+      non_blocking: false
+      gradient_accumulation_kwargs: null
+    average_tokens_across_devices: false
+    auto_find_batch_size: false
+    eval_on_start: false
+  objective: standard unweighted sequence-classification loss with inherited 3-class labels
+  checkpoint_selection:
+    selection_split: Original DEV
+    rows: 2672
+    metric: eval_macro_f1
+    labels:
+    - 0
+    - 1
+    - 2
+    argmax_axis: -1
+    zero_division: 0
+    tie_policy: first maximum epoch
+    final_reload_and_dev_recheck: true
+    early_stopping: false
+  optuna: false
+  test_use_for_training_or_selection: false
+  test_evaluation_authorized: false
+  model_defaults_from_pinned_pretrained_config: true
+  budget_smoke_check_required: true
+  pair_require_matching:
+  - contract_sha256
+  - model_profile_sha256
+  - notebook_sha256
+  - code_sha256
+  - environment_lock_sha256
+  - original_dev_sha256
+  model_profile_hash_encoding: UTF-8 compact JSON with sorted keys
+  model_profile_hash_inputs:
+  - paired_training.training_arguments
+  - paired_training.preprocess
+  - paired_training.checkpoint_selection
+  - models.<MODEL>
+runtime:
+  platform: Google Colab
+  required_gpu: NVIDIA L4
+  gpu_count: 1
+  training_precision: FP16
+  high_ram: optional
+  silent_fallback: false
+  historical_c1_runtime_reference:
+    python: 3.13.16
+    torch: 2.14.1+cu130
+    transformers: 4.53.3
+    datasets: 3.6.0
+    cuda: '13.0'
+    cudnn: 92800
+    gpu: NVIDIA L4
+    tf32: false
+    cudnn_deterministic: true
+    cudnn_benchmark: false
+    deterministic_algorithms: false
+  compatibility_candidate_versions:
+    torch: 2.14.1+cu130
+    transformers: 4.53.3
+    accelerate: 1.8.1
+    datasets: 3.6.0
+    tokenizers: 0.21.2
+    sentencepiece: 0.2.1
+    numpy: 2.2.6
+    pandas: 2.2.3
+    scikit-learn: 1.6.1
+    safetensors: 0.6.2
+  c1_historical_requirements_lock_sha256: 8e18488e54e6b80160d923c2c3c23a316fd63e4229b568aaf83e7d3133f57083
+  accepted_c5_environment_lock_sha256: null
+  accepted_c5_notebook_sha256: null
+  accepted_c5_training_code_sha256: null
+  preflight: PENDING_SEPARATE_SMOKE_QA
+mirrored_drive:
+  root_relative: MyDrive/KLTN_C5
+  top_level:
+  - notebooks
+  - configs
+  - datasets
+  - runs
+  - reports
+  run_relative: runs/<STRATEGY>/<MODEL>/run_<run_id>/
+  account_locator: relative structure only
+  matches_on_resume:
+  - run_id
+  - strategy
+  - model
+  - contract_sha256
+  - training_config_sha256
+  - notebook_sha256
+  - code_sha256
+  - dataset_sha256
+  - original_dev_sha256
+  - environment_lock_sha256
+  - pretrained_revision
+  - seed
+  - data_seed
+  checkpoint_cadence: epoch
+  recovery_completion_marker: CHECKPOINT_COMPLETE.json
+  run_completion_marker: TRAINING_COMPLETE.json
+  publish_marker_last: true
+  required_run_artifacts:
+  - checkpoints/
+  - best_model/
+  - training_history.jsonl
+  - dev_evaluation.json
+  - provenance.json
+  - training_config.json
+  - dataset_manifest.json
+  - runtime_environment.json
+  - checkpoint_selection.json
+  - qa_report.json
+  - SHA256SUMS.txt
+  - TRAINING_COMPLETE.json

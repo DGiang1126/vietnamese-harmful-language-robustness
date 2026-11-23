@@ -1,0 +1,240 @@
+version: v4
+status: candidate
+phenomenon: abbreviation
+provenance:
+  historical_release_id: G2_RESOURCES_V2_20261018_R1
+authority_manifest:
+  path: data/manifests/g2/tc_abb_candidate_authority_v4.json
+  sha256: e636df1eb05ceba4707e8add8530944cc3099de9beb53414a7294d0256c75aa7
+mappings:
+  không:
+  - k
+  - ko
+  - kh
+  được:
+  - đc
+  - dc
+  mọi người:
+  - mn
+  - mng
+  - mnguoi
+  quá:
+  - qá
+  - qa
+  làm gì:
+  - lm gi
+  - lgi
+  ông:
+  - ôg
+  - og
+  - ô
+  người:
+  - ngừi
+  - ng
+  muốn:
+  - mún
+  thằng:
+  - thằg
+  - th
+  - thg
+  khùng:
+  - khùg
+  điên:
+  - đin
+  nghe:
+  - nge
+  cũng:
+  - cũg
+  - cg
+  cười:
+  - cừi
+  - cừ
+  luôn:
+  - lun
+  - ln
+  sống:
+  - sốg
+  đúng:
+  - đúg
+  - đún
+  buồn:
+  - bùn
+  con mẹ nó:
+  - cmn
+  giống:
+  - giốg
+  kiểm tra:
+  - ktra
+  - ktr
+  - kt
+  kiểu:
+  - kỉu
+  mình:
+  - mìh
+  - mih
+  nắng:
+  - nắg
+  phải:
+  - pải
+  - ph
+  thường:
+  - thườg
+  - thg
+  trong:
+  - trog
+  - trg
+  trung:
+  - trug
+  tăng:
+  - tăg
+  đụ má:
+  - d m
+  đừng:
+  - đừg
+  - đừn
+  bình thường:
+  - bth
+  - bthg
+  - bthuong
+  - bt
+  bất động sản:
+  - bđs
+  - bds
+  chuẩn bị:
+  - cbi
+  - cbị
+  chừng:
+  - chừg
+  con gái:
+  - cgai
+  - cgái
+  con mẹ mày:
+  - cmm
+  cái gì:
+  - cgi
+  cái lồn:
+  - cl
+  cái lồn gì:
+  - clg
+  công ty:
+  - cty
+  facebook:
+  - fb
+  hiểu:
+  - hỉu
+  huấn luyện viên:
+  - hlv
+  không sao:
+  - ksao
+  - kh s
+  làm sao:
+  - lsao
+  - lm s
+  mất dạy:
+  - md
+  quan hệ:
+  - qh
+  - qhe
+  quyết định:
+  - qđ
+  sài gòn:
+  - sg
+  sản xuất:
+  - sx
+  sử dụng:
+  - sd
+  trung bình:
+  - tb
+  trung học phổ thông:
+  - thpt
+  tình yêu:
+  - ty
+  - tyeu
+  vãi cả đái:
+  - vcđ
+  đuổi:
+  - đủi
+  đúng rồi:
+  - đr
+  đại học:
+  - đh
+  công:
+  - côg
+  mạng:
+  - mạg
+  Anh em:
+  - A e
+  - ae
+  - anh e
+  bằng:
+  - bằg
+  nuôi:
+  - nui
+  thể dục:
+  - td
+  bạn:
+  - bn
+  chuyện:
+  - chn
+  làm:
+  - lm
+  học:
+  - hc
+  dễ thương:
+  - dth
+  trước:
+  - trc
+  bác sĩ:
+  - bs
+  bây giờ:
+  - bgiờ
+  vấn đề:
+  - vđề
+  xong:
+  - xg
+  - xog
+  thiệt:
+  - tht
+  chúng nó:
+  - cno
+  chúng ta:
+  - cta
+  chương trình:
+  - ctrinh
+  chị em:
+  - ce
+  hôm nay:
+  - hnay
+  hôm nọ:
+  - hno
+  không biết:
+  - kbt
+  kết quả:
+  - kq
+  người khác:
+  - ngkhac
+  người ta:
+  - ngta
+  - nta
+  người yêu:
+  - ngy
+  người yêu cũ:
+  - nyc
+  nhưng:
+  - nhg
+  - nhưg
+  quan trọng:
+  - qtrong
+  thời gian:
+  - tgian
+  - thgian
+  trà sữa:
+  - tsua
+  video:
+  - vid
+  xây dựng:
+  - xd
+  đang:
+  - đag
+  điện thoại:
+  - đth

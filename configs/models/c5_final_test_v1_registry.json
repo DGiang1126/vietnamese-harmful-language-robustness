@@ -1,0 +1,43 @@
+{
+  "schema": "c5-final-test-v1",
+  "c1": {
+    "run_id": "C1_OPTUNA_V2_20261115_234902_a582dece",
+    "local_transfer_root": "C:/Users/pc/Downloads/C1_V2_OFFICIAL_BASELINE_FOR_TIN",
+    "transfer_manifest_sha256": "f2b79015c47de1e812b93e39192a42c5ac4ec237381389bcf53eda11ef16e4e8"
+  },
+  "c3": {
+    "local_frozen_transfer": "C:/Users/pc/Downloads/C3_COLAB_EXACT_TRANSFER_BUNDLES_20261117_V1/C3_FROZEN_INPUTS_COLAB_EXACT_77_FILES.zip",
+    "frozen_transfer_sha256": "3b9ef1c01355940746705afc841195ebfa44a3010093277eff1f052c6fe807a8",
+    "part1_drive": "https://drive.google.com/drive/folders/1IZBAF1y9TshBfX0YGD31CF27NpSwzHeA",
+    "part2_drive": "https://drive.google.com/drive/folders/1SnU01-3tppC2kXm3C9lcC1zbab5xm6H0",
+    "full_completion_manifest_sha256": "95532be0f36b46aab3fd7ee41fca5fec087a39594dca9839b4dd800f86211e87"
+  },
+  "c5_a": {
+    "drive_root": "https://drive.google.com/drive/folders/1kp3ZPBBAyfxL6MZmK1QESjjfkwPUGyZl",
+    "run_id": "v3-giang-c5a-full-01",
+    "distribution": "configs/c5_rc2_publication_hotfix_v1_distribution.json",
+    "sequence": "reports/full_rc2_sequences/C5_A/full/v3-giang-c5a-full-01/attempt-721a56ebf14a441bacf008f95d454c83/summary_03.json",
+    "sequence_sha256": "eb5840ade36210ee5682c4d0e241f128c4dc1664bc6afe01eb71cad057c6f802",
+    "models": {
+      "PhoBERT": {
+        "run_dir": "rescued_rc2_publications/C5_A/phobert/run_v3-giang-c5a-full-01",
+        "publication_drive": "https://drive.google.com/drive/folders/1EVykq6bq_uK3zK9RCDk4nkhY3QwPVDUT",
+        "receipt_sha256": "20ad2f4e67d4b7f229121812f03d758a7063115b984157c982758e1d192e172c",
+        "best_weight_sha256": "27b88234c942b4c7d2c71004a3a9331da2c6a4bf65a6340b25270471970b2b2c"
+      },
+      "ViSoBERT": {
+        "run_dir": "runs_full_rc2/C5_A/visobert/run_v3-giang-c5a-full-01",
+        "publication_drive": "https://drive.google.com/drive/folders/1zLWZMWqNOPZNNBva9NMHox3QHSXUD8yW",
+        "receipt_sha256": "30a499d98d8831dc1bf65d167b7424002deb0a8519504c289c1701ebba7739e9",
+        "best_weight_sha256": "13309e52969482ae2b8b85505d9bf451655c55cc772225dfa70b271246183991"
+      },
+      "XLM-R": {
+        "run_dir": "runs_full_rc2/C5_A/xlm_roberta/run_v3-giang-c5a-full-01",
+        "publication_drive": "https://drive.google.com/drive/folders/1SU9C6oTEbl2focSrpwwuojIyPnQPyEKw",
+        "receipt_sha256": "32ab89610a8944b235c908fcaf8e3359bcb75a487f0ef0da447a352368e47927",
+        "best_weight_sha256": "45490dd6157fd6151723631d3f47e83b5fdc6daa1958a1869714199ef7282446"
+      }
+    }
+  },
+  "c5_b": null
+}

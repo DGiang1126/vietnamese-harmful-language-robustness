@@ -1,0 +1,8 @@
+source_id,phenomenon,label,position_id,start_char,end_char,canonical_text,matched_surface,variant,generated_variant_sentence,subtype,final_decision
+synthetic_alpha,keyboard_error,1,alpha_keyboard_0,0,3,đẹp và vui,đẹp,đẹpp,đẹpp và vui,KEY_DUP,approved
+synthetic_alpha,keyboard_error,1,alpha_keyboard_0,0,3,đẹp và vui,đẹp,ddepj,ddepj và vui,KEY_IME,approved
+synthetic_alpha,keyboard_error,1,alpha_keyboard_1,7,10,đẹp và vui,vui,vuii,đẹp và vuii,KEY_DUP,approved
+synthetic_alpha,teencode,1,alpha_teencode_0,7,10,đẹp và vui,vui,zui,đẹp và zui,,approved
+synthetic_beta,obfuscation,0,beta_obfuscation_0,0,4,luma,luma,l.u.m.a,l.u.m.a,OBF_SEP,approved
+synthetic_beta,obfuscation,0,beta_obfuscation_0,0,4,luma,luma,lum4,lum4,OBF_SUB_LEET,approved
+synthetic_beta,obfuscation,0,beta_obfuscation_0,0,4,luma,luma,l*ma,l*ma,OBF_MASK,approved

@@ -1,0 +1,59 @@
+{
+  "Stage_C_bound": false,
+  "Stage_C_input_contract": "PENDING",
+  "authorization": {
+    "authorizer": "Giang",
+    "scope": "Only separate opt-in T001/T002 occurrence-level remediation; no Stage C, release or Human approval",
+    "task": {
+      "path": "C:\\Users\\pc\\Downloads\\CODEX_G2_OBF_PM004_V7_UNICODE_BOUNDARY_REMEDIATION_20261025.md",
+      "sha256": "67a536603cdcd9517392b79a79bcb6216d04f96dce72adee03e77525e1be96b2"
+    }
+  },
+  "boundary_policy": {
+    "Unicode_removal": false,
+    "closed_format_interruption_hold_set": [
+      "U+200C",
+      "U+200D"
+    ],
+    "longest_span_no_fallback": true,
+    "source_block": "VISIBLE_BLOCKED_UNSAFE_COORDINATES_ONLY_WHEN_UNPROVABLE",
+    "unknown_raw_endpoints": null,
+    "unsafe_diagnostic_shadows_not_positive_matches": true,
+    "version": "PM004_UNICODE_LOCAL_GUARDS_V7_20261025"
+  },
+  "complete_historical_certification": "PIN_BLOCKED",
+  "contextual_validation": "PENDING_STAGE_J",
+  "default_runtime_authorized": false,
+  "dependencies_sha256": {
+    "configs/perturbations/obfuscation_targets_v6_candidate.yaml": "3f9808c040e10937f6dc96581c1272e7501d480a01962af98a0fb698c49f3f29",
+    "data/manifests/g2/obf_pm001_whole_span_authority_v6.json": "c14c7b866ca22f9832106fa2b18c7db4ce549a37a019e7f1f3c826f294c04475",
+    "docs/rules/obf_pm004_unicode_boundary_v7_candidate.md": "130d3f5197821828e32cc5b937db582ae18a640cf4506c89816909a78ee81d04",
+    "scripts/run_obf_unicode_boundary_candidate.py": "4328190b84a6aa09227b769ea8f535e7968f09e9ec74e45231eb6d9aaf0c2de3",
+    "src/eligibility/obf_unicode_boundary_policy.py": "579f6c4dd012c28e9ee8a919e2db3d89e1ffce7b039310b785c3ae3c6bd852c2",
+    "src/eligibility/obf_whole_span_candidate.py": "71748ef2ecce8d4d362429a25fa8d5b60f880a41695f89508d97b72dcf199350",
+    "src/eligibility/obf_whole_span_policy.py": "bbcdee605f993c84b2f1ab9008ef9b23740329671f2f6b85031d81d85195032e"
+  },
+  "human_contextual_approved": false,
+  "inherited_payload_sha256": "ff367f247fd2dbb3d2fdededfbdfe58201fe8e00775a07bbd86183a8f2e78fad",
+  "locked_oracle": {
+    "case_count": 112,
+    "path": "C:\\Users\\pc\\Downloads\\task_25_10\\G2_OBF_PM004_SCOPED_BOUNDARY_CERT_20261025_v1\\evidence\\challenge_oracle.json",
+    "sha256": "4162c0a6d42323bdd743df195c48f07bce27e46937f84ea82be402a2fecc9a9f"
+  },
+  "official_benchmark_eligible": false,
+  "predecessor": {
+    "authority_path": "data/manifests/g2/obf_pm001_whole_span_authority_v6.json",
+    "authority_seal": "5147f0323087a666579ed90f5bd37b27ef4863aab8cf60f61eb9e9ef93eb1f21",
+    "authority_sha256": "c14c7b866ca22f9832106fa2b18c7db4ce549a37a019e7f1f3c826f294c04475",
+    "resource_sha256": "3f9808c040e10937f6dc96581c1272e7501d480a01962af98a0fb698c49f3f29"
+  },
+  "release_authorized": false,
+  "representation": {
+    "yaml_path": "configs/perturbations/obfuscation_targets_v7_candidate.yaml",
+    "yaml_sha256": "2455553b1fca8ad9d6761bb7ff8ac41c4f874bc7f6fd132e28bbde660f991c99"
+  },
+  "resource_id": "G2_OBF_PM004_UNICODE_BOUNDARY_V7_CANDIDATE_20261025",
+  "schema": "g2-obf-pm004-unicode-boundary-authority-v7",
+  "status": "candidate",
+  "version": "v7"
+}

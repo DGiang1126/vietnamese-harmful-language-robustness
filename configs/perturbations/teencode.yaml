@@ -1,0 +1,57 @@
+version: v4
+status: candidate
+phenomenon: teencode
+provenance:
+  historical_release_id: G2_RESOURCES_V2_20261018_R1
+authority_manifest:
+  path: data/manifests/g2/tc_abb_candidate_authority_v4.json
+  sha256: e636df1eb05ceba4707e8add8530944cc3099de9beb53414a7294d0256c75aa7
+mappings:
+  không:
+  - khum
+  - hong
+  - hok
+  - hem
+  yêu:
+  - iu
+  vợ:
+  - vk
+  với:
+  - vs
+  tôi:
+  - toy
+  - tui
+  gì:
+  - j
+  rồi:
+  - gòi
+  - òi
+  - rùi
+  thôi:
+  - hoy
+  - thoai
+  - thoy
+  - hoi
+  - thui
+  vậy:
+  - z
+  - zậy
+  - dị
+  - zị
+  nói:
+  - ns
+  cũng:
+  - cũm
+  - cx
+  nữa:
+  - nx
+  khóc:
+  - khók
+  mình:
+  - mik
+  - Mk
+  vô:
+  - dô
+  - zô
+  trời:
+  - chời

@@ -1,0 +1,201 @@
+﻿source_id,raw_text,label,final_canonical,review_status
+test_000018,Đc đấy abe,0,Được đấy anh be,HUMAN_APPROVED
+test_000032,Doi truong cao bang,0,Đội trưởng Cao Bằng,HUMAN_APPROVED
+test_000051,Nguyễn thị tươi thắm đó bạn,0,Nguyễn Thị Tươi Thắm đó bạn,HUMAN_APPROVED
+test_000062,Tết đi sắm đồ tết,0,Tết đi sắm đồ tết,HUMAN_APPROVED
+test_000081,"RIết thằng ad chửi nhảm quá, cp1 gì thì chửi bệnh viện. Lôi cả cái đất nước vào làm gì :))",2,"Riết thằng ad chửi nhảm quá, cp1 gì thì chửi bệnh viện. Lôi cả cái đất nước vào làm gì :))",HUMAN_APPROVED
+test_000094,bán hàng rẻ ko thơm lâu thì nói không thơm lâu . nói hàng fake . mắc j quảng bá làm như tốt lắm .,0,Bán hàng rẻ không thơm lâu thì nói không thơm lâu. Nói hàng fake. Mắc gì quảng bá làm như tốt lắm.,HUMAN_APPROVED
+test_000097,"Replay thấy mắc mệt, vote đổi ông edit",0,"Replay thấy mắc mệt, vote đổi ông edit",HUMAN_APPROVED
+test_000180,Anh Thi rồi đi uống cfe mình ên bao quán luôn :)) Chứ làm gì có ai dám lại gần.,0,Anh Thi rồi đi uống cà phê mình ên bao quán luôn :)) Chứ làm gì có ai dám lại gần.,HUMAN_APPROVED
+test_000218,Việt nam ơi cố lên,0,Việt nam ơi cố lên,HUMAN_APPROVED
+test_000231,K có nghìn nào giúp dân thì nín đi!,2,Không có nghìn nào giúp dân thì nín đi!,HUMAN_APPROVED
+test_000240,Muốn đẻ đứa như Tùng Sói vậy á 😆❤❤,0,Muốn đẻ đứa như Tùng Sói vậy á 😆❤❤,HUMAN_APPROVED
+test_000248,Thiên Anh,0,Thiên Anh,HUMAN_APPROVED
+test_000264,Báo và chí,0,Báo và chí,HUMAN_APPROVED
+test_000335,B52 😄,0,B52 😄,HUMAN_APPROVED
+test_000469,Tiền nhiều để làm gì,0,Tiền nhiều để làm gì,HUMAN_APPROVED
+test_000470,Câu sinh nghề tử nghiệp đúng là vậy,0,Câu sinh nghề tử nghiệp đúng là vậy,HUMAN_APPROVED
+test_000497,Anh yêu em Thắm ơiii,0,Anh yêu em Thắm ơi,HUMAN_APPROVED
+test_000504,Ca sĩ cây atm,0,Ca sĩ cây ATM,HUMAN_APPROVED
+test_000536,Để được ngồi đợi sự trợ giúp từ Phan Anh thì cũng nhờ có sự trợ giúp của bn cbcs đang vật lộn với nước lũ đưa ng dân vào đât liền đó bạn. Stt của chị này là lên án những người chỉ nhìn thấy sự hào nhoáng mà báo chí tung hô PA k thấy được sự khổ cực của CBCS. Chứ k phải lên án PA nha bạn,0,Để được ngồi đợi sự trợ giúp từ Phan Anh thì cũng nhờ có sự trợ giúp của bạn cán bộ chiến sĩ đang vật lộn với nước lũ đưa người dân vào đất liền đó bạn. Status của chị này là lên án những người chỉ nhìn thấy sự hào nhoáng mà báo chí tung hô PA không thấy được sự khổ cực của Cán Bộ Chiến Sĩ. Chứ không phải lên án PA nha bạn,HUMAN_APPROVED
+test_000539,Làm ghế ngồi stream đc nha đi vệ sinh tại chỗ,0,"Làm ghế ngồi stream được nha, đi vệ sinh tại chỗ",HUMAN_APPROVED
+test_000612,đm ông điêu ít thôiii :))),2,địt mẹ ông điêu ít thôi :))),HUMAN_APPROVED
+test_000682,Nhà em có hộ nghèo có được ưu tiên không ạ 😞,0,Nhà em có hộ nghèo có được ưu tiên không ạ 😞,HUMAN_APPROVED
+test_000713,Tối nay có sờ trim không anh Độ,0,Tối nay có sờ trim không anh Độ,HUMAN_APPROVED
+test_000834,Phải dồi,0,Phải rồi,HUMAN_APPROVED
+test_000995,"Lê Lê đọc tus k gì, đọc cmt cười ĩa :))) v là k đc đâu nha",0,"Lê Lê đọc tus không gì, đọc cmt cười ĩa :))) vậy là không được đâu nha",HUMAN_APPROVED
+test_001048,"Vẫn cần có án tử hình để mang tính răn đe, đặc biệt với án hình sự. Xã hội Vn chưa văn minh đến mức xoá án tử. Nếu chỉ mức tối đa chung thân, sau vài lần giảm án thì hơn chục năm sau đã ung dung tự do ngồi hưởng số tài sản khổng lồ còn giữ lại được.",0,"Vẫn cần có án tử hình để mang tính răn đe, đặc biệt với án hình sự. Xã hội Việt nam chưa văn minh đến mức xoá án tử. Nếu chỉ mức tối đa chung thân, sau vài lần giảm án thì hơn chục năm sau đã ung dung tự do ngồi hưởng số tài sản khổng lồ còn giữ lại được.",HUMAN_APPROVED
+test_001194,Biểu hiện của đẹp trai+ nhiều tiền🤣🤣,0,Biểu hiện của đẹp trai cộng nhiều tiền 🤣🤣,HUMAN_APPROVED
+test_001198,Chi ba va ok,0,Chị ba và ok,HUMAN_APPROVED
+test_001264,Hoi nao chi chi em em ngot nhu duong phen bay gio chui nhu the ai ma tin ba noi vay,0,Hồi nào chị chị em em ngọt như đường phèn bây giờ chửi như thế ai mà tin bà nội vậy,HUMAN_APPROVED
+test_001331,Trầm cảm mất rồi quá mệt mỏi t/c gia đình,0,Trầm cảm mất rồi quá mệt mỏi tình cảm gia đình,HUMAN_APPROVED
+test_001386,Sao bọn Việt Tân ko phản đối nhỉ? Chó cụp đui chăng!?,2,Sao bọn Việt Tân không phản đối nhỉ? Chó cụp đuôi chăng!?,HUMAN_APPROVED
+test_001412,"Xử lý là chuyển công tác lên tỉnh,tp :v",0,"Xử lý là chuyển công tác lên tỉnh, thành phố :v",HUMAN_APPROVED
+test_001453,"Sáng đánh răng bị chảy máu chân răng, để lâu ko chữa sẽ dẫn đến tình trạg viêm tụt lợi làm lỏng chân răg khiến răg bị xô lệch lộn xộn và rụg răg sớm. Đau nhức răg do bị sâu răng . Anh chị e nào đag bị tình trạg trên inbox mình trị dứt điểm nha",0,"Sáng đánh răng bị chảy máu chân răng, để lâu không chữa sẽ dẫn đến tình trạng viêm tụt lợi làm lỏng chân răng khiến răng bị xô lệch lộn xộn và rụng răng sớm. Đau nhức răng do bị sâu răng. Anh chị em nào đang bị tình trạng trên inbox mình trị dứt điểm nha",HUMAN_APPROVED
+test_001478,Nho Lâm lây nhanh kinh khủng thiệt c oi,0,Nho Lâm lây nhanh kinh khủng thiệt cậu ơi,HUMAN_APPROVED
+test_001486,Ngọc Lành Phạm Xuân Mai Phương Thảo Phạm Tường Vi Ngọc Bé Phước Hậu Trần Quốc Duy phải chi...mình cũng được vậy he cả nhà😆,0,Ngọc Lành Phạm Xuân Mai Phương Thảo Phạm Tường Vi Ngọc Bé Phước Hậu Trần Quốc Duy phải chi... mình cũng được vậy ha cả nhà 😆,HUMAN_APPROVED
+test_001499,nghe rất khoa học nhưng thực ra là rất tự nhiên :)),0,nghe rất khoa học nhưng thực ra là rất tự nhiên :)),HUMAN_APPROVED
+test_001508,Ghê vãi,1,Ghê vãi,HUMAN_APPROVED
+test_001567,k gì vui hơn cà khịa :((,0,không gì vui hơn cà khịa :((,HUMAN_APPROVED
+test_001583,2009,0,2009,HUMAN_APPROVED
+test_001609,Phong Đan ôi xem MV thấy lúc ổng mở cái hủ ra kh vậy bạn êi!!!,0,Phong Đan ôi xem MV thấy lúc ổng mở cái hũ ra không vậy bạn ơi!!!,HUMAN_APPROVED
+test_001651,Ae chậm thoii🤪,0,Ae chậm thôi 🤪,HUMAN_APPROVED
+test_001700,Thầy tôi:((,0,Thầy tôi :((,HUMAN_APPROVED
+test_001722,Thái Phan Chuẩn cmnr😂,0,Thái Phan Chuẩn con mẹ nó rồi 😂,HUMAN_APPROVED
+test_001783,Tu Pham,0,Tu Pham,HUMAN_APPROVED
+test_001836,"Trần Dần ăn tục, nói khoét hắn đóan được vận mệnh, tương lai thì nay hắn giàu to rồi, chứ đâu phải xách cần đi câu cơm, có lẻ hắn bị ( bệnh tâm thần).",2,"Trần Dần ăn tục, nói khoét hắn đoán được vận mệnh, tương lai thì nay hắn giàu to rồi, chứ đâu phải xách cần đi câu cơm, có lẽ hắn bị (bệnh tâm thần).",HUMAN_APPROVED
+test_001883,Lâu lâu được một pha là cứ đem ra khoe hoài :),0,Lâu lâu được một pha là cứ đem ra khoe hoài :),HUMAN_APPROVED
+test_001972,Đm! Đen méo chơi nữa,0,Đụ má! Đen méo chơi nữa,HUMAN_APPROVED
+test_001974,nhân vật lgbt best nhất cộng đồng mạng đến hiện tại,0,nhân vật lgbt best nhất cộng đồng mạng đến hiện tại,HUMAN_APPROVED
+test_002211,Tặng cho ae sub 10 hộp khô gà vs da heo chiên đi chứ 🙄,0,Tặng cho anh em sub 10 hộp khô gà với da heo chiên đi chứ 🙄,HUMAN_APPROVED
+test_002224,Bài này hay và đúng 👍,0,Bài này hay và đúng 👍,HUMAN_APPROVED
+test_002289,Nó mỗi thế thôi 1 lũ lao vào chửi nó ko ra con người. Vl thật bọn trẻ,2,Nó mỗi thế thôi 1 lũ lao vào chửi nó không ra con người. Vãi lồn thật bọn trẻ,HUMAN_APPROVED
+test_002292,Deo lam em oi em dep lam,0,Dẻo lắm em ơi em đẹp lắm,HUMAN_APPROVED
+test_002388,Nước ngoài,0,Nước ngoài,HUMAN_APPROVED
+test_002459,khok,0,khóc,HUMAN_APPROVED
+test_002522,Thắm thum thủm,0,Thắm thum thủm,HUMAN_APPROVED
+test_002560,Chơi lớn trong ngày :v,0,Chơi lớn trong ngày :v,HUMAN_APPROVED
+test_002570,Tất nhiên vẫn là câu cửa miệng.... ----> phản động,0,Tất nhiên vẫn là câu cửa miệng.... ----> phản động,HUMAN_APPROVED
+test_002590,Tiếc ziên = tất nhiên 😥,0,Tiếc ziên = tất nhiên 😥,HUMAN_APPROVED
+test_002651,Đảng viên CS Trần Dần...,0,Đảng viên Cộng Sảng Trần Dần...,HUMAN_APPROVED
+test_002663,Xuất sắc ❤️❤️,0,Xuất sắc ❤️❤️,HUMAN_APPROVED
+test_002699,"Sao ít qá coi k đã j trơn, chị nói chị quay 1tieng lận mà cắt nhiều z, tập đặc biệt thời lượng cũng phải đặc biệt hơn chứ, buồn",0,"Sao ít quá coi không đã gì trơn, chị nói chị quay 1 tiếng lận mà cắt nhiều vầy, tập đặc biệt thời lượng cũng phải đặc biệt hơn chứ, buồn",HUMAN_APPROVED
+test_002813,Đóm ơi lên là lênnnn,0,Đóm ơi lên là lên,HUMAN_APPROVED
+test_002841,Trend mới🤣,0,Trend mới 🤣,HUMAN_APPROVED
+test_002848,"Các ông có làm công ăn lương k?hay hàng tháng cứ đều đặn có thêm nguồn thu nhập khác từ việc nhận hối lộ ,quà biếu?",1,"Các ông có làm công ăn lương không? hay hàng tháng cứ đều đặn có thêm nguồn thu nhập khác từ việc nhận hối lộ, quà biếu?",HUMAN_APPROVED
+test_002863,Vẫn là câu nói quen thuột má chj chết cái má chj để lại cho chj 100 cây vàng cái h chj giàu luôn,0,Vẫn là câu nói quen thuộc má chị chết cái má chị để lại cho chị 100 cây vàng cái giờ chị giàu luôn,HUMAN_APPROVED
+test_002866,Bùi Thanh Thư luôn cho nóng😂,0,Bùi Thanh Thư luôn cho nóng 😂,HUMAN_APPROVED
+test_002880,"Có cái nhóm nho nhỏ chuyên trị những bộ phim thầm kín mười 8 cộng, scandal, phốt phủng, Nhật, Âu Mỹ các kiểu cho mấy anh em nào cùng khẩu vị đây:",0,"Có cái nhóm nho nhỏ chuyên trị những bộ phim thầm kín mười tám cộng, scandal, phốt phủng, Nhật, Âu Mỹ các kiểu cho mấy anh em nào cùng khẩu vị đây:",HUMAN_APPROVED
+test_002893,Ha ha ha,0,Ha ha ha,HUMAN_APPROVED
+test_002916,co lam. gi giau vay co day con lam voi con lam hoai ma ko du an,0,cô làm. gì giàu vậy cô dạy con làm với con làm hoài mà không đủ ăn,HUMAN_APPROVED
+test_002917,Làm vậy sau này quay lại nhật muốn xài dt phải trả hết nợ mới dc xài,0,Làm vậy sau này quay lại nhật muốn xài điện thoại phải trả hết nợ mới được xài,HUMAN_APPROVED
+test_002942,Này ảnh thật à ô,0,Này ảnh thật à ông,HUMAN_APPROVED
+test_002943,đc anhh ưiii,0,được anh ơi,HUMAN_APPROVED
+test_002944,Nguyễn Trần Bình An thế cơ à -Chip said,0,Nguyễn Trần Bình An thế cơ à - Chip said,HUMAN_APPROVED
+test_002953,Chết với chị,0,Chết với chị,HUMAN_APPROVED
+test_002978,DLV: đây chỉ là con sâu làm rầu nồi canh thôi :v,2,DLV: đây chỉ là con sâu làm rầu nồi canh thôi :v,HUMAN_APPROVED
+test_003044,:)))),0,:)))),HUMAN_APPROVED
+test_003090,Phụ nữ VN kiên cường bất khuất!,0,Phụ nữ Việt Nam kiên cường bất khuất!,HUMAN_APPROVED
+test_003097,e chồng của Hà Tăng Chung Gia Phú Trang Huỳnh,0,em chồng của Hà Tăng Chung Gia Phú Trang Huỳnh,HUMAN_APPROVED
+test_003154,Nguyễn Tuấn Tú🤣🤣,0,Nguyễn Tuấn Tú 🤣🤣,HUMAN_APPROVED
+test_003204,Mắt ông này già trước tướng,0,Mắt ông này già trước tướng,HUMAN_APPROVED
+test_003280,Hí hí 2020 chúc a siêng live hơn nha,0,Hí hí 2020 chúc anh siêng live hơn nha,HUMAN_APPROVED
+test_003308,6p sống chậm thui,0,6p sống chậm thôi,HUMAN_APPROVED
+test_003378,Ủa lôi chị t dô chi =))),0,Ủa lôi chị tao vô chi =))),HUMAN_APPROVED
+test_003379,"Với tài năng của thủ tướng cộng với trí tuệ của ông Kiên, minh tin rằng năm sau kinh tế VN sẽ hóa rồng lộn xuống thiên đường XHCN",2,"Với tài năng của thủ tướng cộng với trí tuệ của ông Kiên, mình tin rằng năm sau kinh tế Việt Nam sẽ hóa rồng hóa hổ xuống thiên đường Xã Hội Chủ Nghĩa",HUMAN_APPROVED
+test_003415,Quảng cáo khá hay.🤓,0,Quảng cáo khá hay. 🤓,HUMAN_APPROVED
+test_003488,Thế cho mình hỏi bạn đã nổ lực như thế nào vậy. Chia sẻ 1 ít đi hay chỉ là.....,0,Thế cho mình hỏi bạn đã nỗ lực như thế nào vậy. Chia sẻ 1 ít đi hay chỉ là.....,HUMAN_APPROVED
+test_003542,Cây ATM lúc này....,0,Cây ATM lúc này....,HUMAN_APPROVED
+test_003551,Nhũng bài hay của nó bị ngta lấy r =]]] giờ biết sao đây,0,Những bài hay của nó bị người ta lấy rồi =]]] giờ biết sao đây,HUMAN_APPROVED
+test_003574,đúng vl,0,đúng vãi luôn,HUMAN_APPROVED
+test_003575,Người ta nói dân là sức mạnh của nước! Dần giàu nước mới mạnh!! Đảng là đảng của dân do dân và vì dân! Nhưng ở đây đưa đảng lên trên dân tộc??,0,Người ta nói dân là sức mạnh của nước! Dân giàu nước mới mạnh!! Đảng là đảng của dân do dân và vì dân! Nhưng ở đây đưa đảng lên trên dân tộc??,HUMAN_APPROVED
+test_003576,Nguyễn Hoàng Lực phục cái máu lồn,2,Nguyễn Hoàng Lực phục cái máu lồn,HUMAN_APPROVED
+test_003594,Inoue Kido photoshop,0,Inoue Kido photoshop,HUMAN_APPROVED
+test_003612,"1 cây xăng có đầy đủ ban, bệ từ cửa hàng trưởng, cửa hàng phó, kế toán, nhân viên, lao công, bảo vệ nên lúc nào họ cũng than lỗ. Lạ 1 cái nữa là đa số cây xăng Petrolimex, nhân viên ở đó thường nói tiếng Nghệ An, Hà Tĩnh",0,"1 cây xăng có đầy đủ ban, bệ từ cửa hàng trưởng, cửa hàng phó, kế toán, nhân viên, lao công, bảo vệ nên lúc nào họ cũng than lỗ. Lạ 1 cái nữa là đa số cây xăng Petrolimex, nhân viên ở đó thường nói tiếng Nghệ An, Hà Tĩnh",HUMAN_APPROVED
+test_003625,Hôn gió kiểu mixigaming:)),0,Hôn gió kiểu mixigaming :)),HUMAN_APPROVED
+test_003626,Thường thôi Lê Kỳ Duyên,0,Thường thôi Lê Kỳ Duyên,HUMAN_APPROVED
+test_003629,Có công trình thì mới có tiền vào..,0,Có công trình thì mới có tiền vào..,HUMAN_APPROVED
+test_003692,Choán thực sự :(( chia lên chia xuống kb bao nhiêu lần . Toang thực sự ....,0,Choáng thực sự :(( chia lên chia xuống không biết bao nhiêu lần . Toang thực sự ....,HUMAN_APPROVED
+test_003699,"Biết bao nhiêu vụ đi bắt người bị quay xong bảo bắt bớ dân lành ? Thì đm bây giờ CA nó chờ đủ hết mọi thủ tục cần thiết nó mới dám bắt chứ không thì đm ""cư dân mạng"" chửi sml ra à ?",1,"Biết bao nhiêu vụ đi bắt người bị quay xong bảo bắt bớ dân lành ? Thì địt mẹ bây giờ công an nó chờ đủ hết mọi thủ tục cần thiết nó mới dám bắt chứ không thì địt mẹ ""cư dân mạng"" chửi sấp mặt lồn ra à ?",HUMAN_APPROVED
+test_003787,Bui Thuy Trang trend rồi kìa,0,Bui Thuy Trang trend rồi kìa,HUMAN_APPROVED
+test_003818,nói chồng mua mới đc,0,nói chồng mua mới được,HUMAN_APPROVED
+test_003850,Chửi đi rồi khóc,0,Chửi đi rồi khóc,HUMAN_APPROVED
+test_003892,Chim sẻ đi nắng - Hạnh Đàn -Tân Lập - Đan phượng .,0,Chim sẻ đi nắng - Hạnh Đàn - Tân Lập - Đan phượng .,HUMAN_APPROVED
+test_003923,Má nhìn xanh xanh cứ tưởng a tôi tự cày view cho mình trên XnXx,0,Má nhìn xanh xanh cứ tưởng anh tôi tự cày view cho mình trên XnXx,HUMAN_APPROVED
+test_003937,Ngọc Ánh đừng đi ra ngoài nữa,0,Ngọc Ánh đừng đi ra ngoài nữa,HUMAN_APPROVED
+test_003941,Ns ra làm gì để rồi lại bị vùi dập,0,Nói ra làm gì để rồi lại bị vùi dập,HUMAN_APPROVED
+test_003950,Lan Trinh,0,Lan Trinh,HUMAN_APPROVED
+test_003983,"t thấy thằng Mai Anh Tuấn nói chuẩn rồi đó, thằng dưới thấy sao ?",0,"tao thấy thằng Mai Anh Tuấn nói chuẩn rồi đó, thằng dưới thấy sao ?",HUMAN_APPROVED
+test_004032,Thế thì toang😩,0,Thế thì toang 😩,HUMAN_APPROVED
+test_004086,Vũ Hà cho khoẻ :)),0,Vũ Hà cho khỏe :)),HUMAN_APPROVED
+test_004122,Abe nóng quá,0,Anh be nóng quá,HUMAN_APPROVED
+test_004140,"Phạm Văn Đồng Ngta về nước thì có gì sai hả bạn trong khi họ cũng có ý thức và thực hiện tự cách ly, VN còn đón công dân từ các nước đang bùng dịch về mà bạn nch kiểu hơi ích kỉ đấy :)) Nước mình vốn nhân ái nên b đừng suy nghĩ như vậy nha",0,"Phạm Văn Đồng Người ta về nước thì có gì sai hả bạn trong khi họ cũng có ý thức và thực hiện tự cách ly, Việt Nam còn đón công dân từ các nước đang bùng dịch về mà bạn nói chuyện kiểu hơi ích kỷ đấy :)) Nước mình vốn nhân ái nên bạn đừng suy nghĩ như vậy nha",HUMAN_APPROVED
+test_004169,1 cái cớ để rút ruột ăn bẩn thui,0,1 cái cớ để rút ruột ăn bẩn thôi,HUMAN_APPROVED
+test_004193,Chúng m cứ mong nhà tiên tri bị bệnh ak.giờ nhà tiên tri bị bệnh thì thánh chữa.mong ngài sống để đem tiếng cười cho mấy bạn trẻ vn.,0,Chúng mày cứ mong nhà tiên tri bị bệnh à. giờ nhà tiên tri bị bệnh thì thánh chữa. mong ngài sống để đem tiếng cười cho mấy bạn trẻ việt nam.,HUMAN_APPROVED
+test_004206,QuynhAnh DT thấy mà tứccccc,0,QuynhAnh DT thấy mà tức,HUMAN_APPROVED
+test_004218,Thâu tớm cả cáo 😂,0,Thâu tóm cả cáo 😂,HUMAN_APPROVED
+test_004222,Toi gia roi co li xi cho it do song qua ngay   so dtcua toi 0903976511,0,Tôi già rồi có lì xì cho ít đỡ sống qua ngày số điện thoại của tôi 0903976511.,HUMAN_APPROVED
+test_004230,Chờ em đi kiếm cái nick yahho cái thầy ơi,0,Chờ em đi kiếm cái nick yahoo cái thầy ơi.,HUMAN_APPROVED
+test_004252,Noi Tum lai hai thang đều ngu,2,Nói tóm lại hai thằng đều ngu.,HUMAN_APPROVED
+test_004310,Con nay dien nang qua,2,Con này điên nặng quá,HUMAN_APPROVED
+test_004463,Như Quỳnh Bận rộn quá các cạu của tui 🤧🤧 Hẹn các cạu ra Tết hỉ :)))),0,Như Quỳnh Bận rộn quá các cậu của tui 🤧🤧 Hẹn các cậu ra Tết nhỉ :)))),HUMAN_APPROVED
+test_004501,Vẫn còn nhiều người ý thức kém hơn cả điểm English của toi=))),2,Vẫn còn nhiều người ý thức kém hơn cả điểm English của tôi =))),HUMAN_APPROVED
+test_004509,bút là để viết thế còn phần trên bút để làm gì nhỉ :))),0,bút là để viết thế còn phần trên bút để làm gì nhỉ :))),HUMAN_APPROVED
+test_004527,Tháng 7-8 củ mà ăn bát mì siêu to khổng lồ với cua hoàng đế và tôm alaska :( khổ thân anh mình quá,0,Tháng 7-8 củ mà ăn bát mì siêu to khổng lồ với cua hoàng đế và tôm alaska :( khổ thân anh mình quá,HUMAN_APPROVED
+test_004575,Cháu nghĩ chú nên nhuộm thêm màu xanh lá cây nữa thì hợp lí đấy ạ,0,Cháu nghĩ chú nên nhuộm thêm màu xanh lá cây nữa thì hợp lí đấy ạ,HUMAN_APPROVED
+test_004595,"Chỉ có mấy con chó phản động ba que mới thích thú đọc những tin kiểu này để xuyên tạc chống phá! Nhưng cái bạn yên tâm là lũ chúng nó chỉ là 1 trong hàng triệu người dân vn thôi, ko làm ăn đk gì đâu! :))) chỉ nên mạng sủa sáng, sủa tối, sủa trưa, để",2,"Chỉ có mấy con chó phản động ba que mới thích thú đọc những tin kiểu này để xuyên tạc chống phá! Nhưng các bạn yên tâm là lũ chúng nó chỉ là một trong hàng triệu người dân Việt Nam thôi, không làm ăn được gì đâu! :))) chỉ lên mạng sủa sáng, sủa tối, sủa trưa, để",HUMAN_APPROVED
+test_004635,Dạ  thưa  cô  Con  sài   mạng  Vinapoen,0,Dạ thưa cô Con sài mạng Vinapoen,HUMAN_APPROVED
+test_004654,Quỳnhh Hoa Bị ngu à T vẫn mang quốc tịch VN và vẫn nói ngôn ngữ VN chữa trị ở đây VN chưa cấm m lên tiếng làm g ? Ai chê VN nghèo nàn suy bụng ta ra bụng người à? Lo chuyện bao đồng,2,Quỳnhh Hoa Bị ngu à Tao vẫn mang quốc tịch Việt Nam và vẫn nói ngôn ngữ Việt Nam chữa trị ở đây Việt Nam chưa cấm mày lên tiếng làm gì ? Ai chê Việt Nam nghèo nàn suy bụng ta ra bụng người à? Lo chuyện bao đồng,HUMAN_APPROVED
+test_004669,Hiện nụ cười mới cần mời những diễn viên hài xuất sắc xin kính mời,0,Hiện nụ cười mới cần mời những diễn viên hài xuất sắc xin kính mời,HUMAN_APPROVED
+test_004675,Nguyễn Minh Triết tao cười ỉa đi trước trend cả chục năm,0,Nguyễn Minh Triết tao cười ỉa đi trước trend cả chục năm,HUMAN_APPROVED
+test_004681,Con nay tamthan nangkhung batron,2,Con này tâm thần nặng khùng ba trợn,HUMAN_APPROVED
+test_004687,Phi Hùng uhm rồi ko bik tiếp xúc ai rồi lây ai nữa ko,0,Phi Hùng ừ rồi không biết tiếp xúc ai rồi lây ai nữa không,HUMAN_APPROVED
+test_004690,Em ở đâu vậy em ghé chị chơi,0,Em ở đâu vậy em ghé chị chơi,HUMAN_APPROVED
+test_004762,0.01% mà bạn êi,0,0.01% mà bạn ơi,HUMAN_APPROVED
+test_004769,Mịa mất tiền mua mạng hôm qua thì lag vl hôm nay mượt đc 1 chút thì đọc đc tin này chắc tháng sau t cắt mẹ nó mạng đi,1,Mẹ mất tiền mua mạng hôm qua thì lag vãi lồn hôm nay mượt được 1 chút thì đọc được tin này chắc tháng sau tôi cắt mẹ nó mạng đi,HUMAN_APPROVED
+test_004773,Có chửi chỉ dể xã tress chứ ai nghe đâu.,0,Có chửi chỉ để xả stress chứ ai nghe đâu.,HUMAN_APPROVED
+test_004816,dnn thay ba nhieu hok tro` tot vc :L)),0,dnn thay ba nhieu hok tro` tot vc :L)),HUMAN_APPROVED
+test_004862,Khi bạn vừa ngủ dậy chưa kịp kéo quần thì phải đi event 😇,0,Khi bạn vừa ngủ dậy chưa kịp kéo quần thì phải đi event 😇,HUMAN_APPROVED
+test_004942,Nguyễn Thịnh quá đáng,0,Nguyễn Thịnh quá đáng,HUMAN_APPROVED
+test_004953,"TÌM RA ĐƯỢC THỦ PHẠM TRỰC TIẾP HAY GIÁN TIẾP GIẾT NGƯỜI THÌ ĐÃ BỐN NGƯỜI THEO XÁC CHẾT CỦA NGƯỜI CHẾT XUỐNG ÂM PHỦ RỒI ...TRƯỜNG TỒN THẬT ,LUẬT QUẢ BÁO ĐƯỢC THẤY RÕ ...HAY NHẤT ,HIỆU QUẢ NHỨT ,THÀNH CÔNG NHẤT LÀ THAY ĐỔI CHẾ ĐỘ CSVN VÀ TRUNG CỘNG THÌ H",2,"TÌM RA ĐƯỢC THỦ PHẠM TRỰC TIẾP HAY GIÁN TIẾP GIẾT NGƯỜI THÌ ĐÃ BỐN NGƯỜI THEO XÁC CHẾT CỦA NGƯỜI CHẾT XUỐNG ÂM PHỦ RỒI ...TRƯỜNG TỒN THẬT ,LUẬT QUẢ BÁO ĐƯỢC THẤY RÕ ...HAY NHẤT ,HIỆU QUẢ NHẤT ,THÀNH CÔNG NHẤT LÀ THAY ĐỔI CHẾ ĐỘ CỘNG SẢN VIỆT NAM VÀ TRUNG CỘNG THÌ H",HUMAN_APPROVED
+test_004971,idol của lòng emmmmmm,0,idol của lòng em,HUMAN_APPROVED
+test_004980,Page này của việt tân à ? Toàn đấy nz đến lật đổ xhcn là sao ?,0,Page này của việt tân à ? Toàn đấy nz đến lật đổ xhcn là sao ?,HUMAN_APPROVED
+test_004998,Tài Chiến rồi đó,0,Tài Chiến rồi đó,HUMAN_APPROVED
+test_005045,um à mà thôi,0,um à mà thôi,HUMAN_APPROVED
+test_005076,Anh lặng im em cũng lặng im cuối cùng thì chúng ta chia tay 🙂,0,Anh lặng im em cũng lặng im cuối cùng thì chúng ta chia tay 🙂,HUMAN_APPROVED
+test_005109,Chứ dân thường có gì để ng khác đút lót ????,0,Chứ dân thường có gì để người khác đút lót ????,HUMAN_APPROVED
+test_005114,Ly Ly chụp phô cho thiên hạ trầm trồ nè 🤗,0,Ly Ly chụp phô cho thiên hạ trầm trồ nè 🤗,HUMAN_APPROVED
+test_005141,Quê mình cái này kiêu tên ngộ lắm 🤣🤣🤣,0,Quê mình cái này kiêu tên ngộ lắm 🤣🤣🤣,HUMAN_APPROVED
+test_005179,Xã hội thối nát,2,Xã hội thối nát,HUMAN_APPROVED
+test_005193,Dung Dương phải nghe a tiệp nói ing lích cơ mới buồn cười 🤣,0,Dung Dương phải nghe anh tiệp nói English cơ mới buồn cười 🤣,HUMAN_APPROVED
+test_005240,Lượng cứ thích nghỉ học là lấy chồng🙂 suy nghĩ cũng cao sang gớm,0,Lượng cứ thích nghỉ học là lấy chồng 🙂 suy nghĩ cũng cao sang gớm,HUMAN_APPROVED
+test_005311,"Chúng nó bỏ chạy thế còn hơn nó quay lại đàn áp. Trên sách vở lý thuyết thì chúng nó nghĩ chúng nó đang làm việc cao cả và kẻ trước mặt là bọn phản động , nhưng thực tế phũ phàng là trước mặt chúng nó toàn là bà con nông dân thử hỏi làm gì còn nhuệ khí mà đàn áp.",2,"Chúng nó bỏ chạy thế còn hơn nó quay lại đàn áp. Trên sách vở lý thuyết thì chúng nó nghĩ chúng nó đang làm việc cao cả và kẻ trước mặt là bọn phản động, nhưng thực tế phũ phàng là trước mặt chúng nó toàn là bà con nông dân thử hỏi làm gì còn nhuệ khí mà đàn áp.",HUMAN_APPROVED
+test_005344,Tục vl 🙂,1,Tục vãi lồn 🙂,HUMAN_APPROVED
+test_005348,muon tan 1 phat vao mat,1,muốn tát một phát vào mặt,HUMAN_APPROVED
+test_005384,nghe tếu mà :)),0,nghe tếu mà :)),HUMAN_APPROVED
+test_005400,???,0,???,HUMAN_APPROVED
+test_005408,Hát như cái đb v,1,Hát như cái đầu buồi vậy,HUMAN_APPROVED
+test_005412,Có chàng trai viết lên face,0,Có chàng trai viết lên face,HUMAN_APPROVED
+test_005435,Tuần sau lại được nghỉ rồi 🤭,0,Tuần sau lại được nghỉ rồi 🤭,HUMAN_APPROVED
+test_005489,Vì thầy xạo lol nè,2,Vì thầy xạo lồn nè,HUMAN_APPROVED
+test_005507,Tặng con thì cô tích cực cmt dành fan cứng chứ tặng cốc thì cô biết cô k may mắn rồi,0,Tặng con thì cô tích cực cmt giành fan cứng chứ tặng cốc thì cô biết cô không may mắn rồi,HUMAN_APPROVED
+test_005515,"Giúp bạn vượt khó , tấm gương sáng mà",0,"Giúp bạn vượt khó, tấm gương sáng mà",HUMAN_APPROVED
+test_005517,e mới mua 4 lọ rồi,0,em mới mua 4 lọ rồi,HUMAN_APPROVED
+test_005563,Chị dùng kem gì mà da mặt chị dẹp quá.,0,Chị dùng kem gì mà da mặt chị đẹp quá.,HUMAN_APPROVED
+test_005583,"Chị Khánh Chi ngày càng đẹp sang chảnh, cô Minh Hiếu thì trẻ đẹp đằm thắm, tính cách dễ thương, MC dễ thương. Kkk thích tập này ghê.",0,"Chị Khánh Chi ngày càng đẹp sang chảnh, cô Minh Hiếu thì trẻ đẹp đằm thắm, tính cách dễ thương, MC dễ thương. Kkk thích tập này ghê.",HUMAN_APPROVED
+test_005606,Nhạc hay nè,0,Nhạc hay nè,HUMAN_APPROVED
+test_005690,Bố em đẹp trai đúng hong mn,0,Bố em đẹp trai đúng không mọi người,HUMAN_APPROVED
+test_005717,thối quá rồi,0,thối quá rồi,HUMAN_APPROVED
+test_005739,._. Má cho NGÀN LIKEE,0,._. Má cho NGÀN LIKE,HUMAN_APPROVED
+test_005747,"chia ra thôi, bán miền bắc cho tq cho dễ =)))",0,"chia ra thôi, bán miền bắc cho trung quốc cho dễ =)))",HUMAN_APPROVED
+test_005767,Điệp khúc buồn của a áo xám 😂,0,Điệp khúc buồn của anh áo xám 😂,HUMAN_APPROVED
+test_005768,Con đĩ này bóng lộ nè,2,Con đĩ này bóng lộ nè,HUMAN_APPROVED
+test_005828,Đau để trưởng thành :(((,0,Đau để trưởng thành :(((,HUMAN_APPROVED
+test_005914,"Em trao cho anh con bạck thủ, chúc anh thi tốt vào bờ :))",0,"em trao cho anh con bạch thủ, chúc anh thi tốt vào bờ :))",HUMAN_APPROVED
+test_005925,Phong cách thả rông😂,0,Phong cách thả rông 😂,HUMAN_APPROVED
+test_005938,Chậm thoiiii,0,Chậm thôi,HUMAN_APPROVED
+test_005953,Giống chó này mua ở đâu thế e,0,Giống chó này mua ở đâu thế em,HUMAN_APPROVED
+test_006007,Chuyện gì xảy ra thế ???,0,Chuyện gì xảy ra thế ???,HUMAN_APPROVED
+test_006011,Thịnh Nguyễn Nguyễn Thùy Bích Thùy Việt Lê Con Heo Lười Ngọc Ánh mốt của 2020 hê... Cánh hoa nhoaaaa. 😅😅😅😅😅,0,Thịnh Nguyễn Nguyễn Thùy Bích Thùy Việt Lê Con Heo Lười Ngọc Ánh mốt của 2020 hề... Cánh hoa nha. 😅😅😅😅😅,HUMAN_APPROVED
+test_006013,Bố con điên,2,Bố con điên,HUMAN_APPROVED
+test_006068,From Cà Mau with love (P9),0,From Cà Mau with love (P9),HUMAN_APPROVED
+test_006081,Nguyễn Dương tránh xa,0,Nguyễn Dương tránh xa,HUMAN_APPROVED
+test_006085,Nhiều c phải nghĩ l bạn ơi,0,Nhiều cái phải nghĩ l bạn ơi,HUMAN_APPROVED
+test_006106,Biển nhiều múi qua nên mặn cá chết thồi =.=,0,Biển nhiều muối quá nên mặn cá chết thôi =.=,HUMAN_APPROVED
+test_006119,Mieng c qui nay chac co doi k,0,Mieng c qui nay chac co doi k,HUMAN_APPROVED
+test_006166,Tổ quốc ghi công,0,Tổ quốc ghi công,HUMAN_APPROVED
+test_006188,chi oi cap chung dai e no bu co cai thao lam cho nho duoc ko chi,0,chi oi cap chung dai e no bu co cai thao lam cho nho duoc ko chi,HUMAN_APPROVED
+test_006196,-_- rủi thiết bị giám sát hay DTDD nó quay lại cảnh CSGT ăn bánh mì rồi nó giá vờ kiểm tra lấy xóa thì sao ?,0,-_- rủi thiết bị giám sát hay Điện Thoại Di Động nó quay lại cảnh Cảnh Sát Giao Thông ăn bánh mì rồi nó giả vờ kiểm tra lấy xóa thì sao ?,HUMAN_APPROVED
+test_006254,Abe combo chết mạ em r,0,Anh be combo chết mẹ em rồi,HUMAN_APPROVED
+test_006405,Đc a ơi,0,Được anh ơi,HUMAN_APPROVED
+test_006458,con nao vay ???????????,0,con nào vậy ???????????,HUMAN_APPROVED
+test_006473,Động cơ phản lực luôn nè em ơi. Mời em láiiii:)))),0,Động cơ phản lực luôn nè em ơi. Mời em lái :)))),HUMAN_APPROVED
+test_006487,Cao Đức Huy :)),0,Cao Đức Huy :)),HUMAN_APPROVED
+test_006494,Nguyễn Tài vụ này em làm không đó?,0,Nguyễn Tài vụ này em làm không đó?,HUMAN_APPROVED
+test_006496,Nắng nóng mà ôm ông già vã quá anh em ạ :v,0,Nắng nóng mà ôm ông già vã quá anh em ạ :v,HUMAN_APPROVED
+test_006512,Toan đựng bọn ngu phá hại lên làm quan nên dân nuôn đời vất vả nếu ko nhôt bơt cái bọn ngu ấy lai,2,Toàn dựng bọn ngu phá hại lên làm quan nên dân muôn đời vất vả nếu không nhốt bớt cái bọn ngu ấy lại,HUMAN_APPROVED
+test_006559,FROM PHÚ YÊN WITH LOVE❤❤,0,FROM PHÚ YÊN WITH LOVE❤❤,HUMAN_APPROVED
+test_006560,Quen lối sống hùa bầy đàng. Mỗi người Viet chúng ta trước khi làm việc gì hãy dùng cái đầu để suy nghĩ.,2,Quen lối sống hùa bầy đàn. Mỗi người Việt chúng ta trước khi làm việc gì hãy dùng cái đầu để suy nghĩ.,HUMAN_APPROVED
+test_006661,Khẩu nghiệp quá. Con cháu nghe xấu hổ chết.,1,Khẩu nghiệp quá. Con cháu nghe xấu hổ chết.,HUMAN_APPROVED
+test_006666,Chưa đủ tiền tao mua chức nên tao ngồi gom cho đủ :v,0,Chưa đủ tiền tao mua chức nên tao ngồi gom cho đủ :v,HUMAN_APPROVED
+test_006676,Nghe cũng được. Nhưng vẫn cày views,0,Nghe cũng được. Nhưng vẫn cày views,HUMAN_APPROVED

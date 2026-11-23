@@ -1,0 +1,1718 @@
+{
+  "status": "C3_PART2_FROZEN_READER_QA_PASS",
+  "started_utc": "2026-11-16T04:58:07.782972+00:00",
+  "finished_utc": "2026-11-16T04:58:15.866074+00:00",
+  "python": "3.12.4",
+  "root": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT",
+  "packages": 8,
+  "conditions": {
+    "ABBREVIATION_K123_v1": {
+      "records": 1800,
+      "quartets": 450,
+      "sources_per_label": {
+        "CLEAN": 150,
+        "OFFENSIVE": 150,
+        "HATE": 150
+      },
+      "records_per_k": {
+        "0": 450,
+        "1": 450,
+        "2": 450,
+        "3": 450
+      },
+      "label_severity_cells": [
+        {
+          "label": "CLEAN",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 3,
+          "records": 150
+        }
+      ],
+      "E_min": 3,
+      "E_max": 23,
+      "duplicate_text_groups": 0,
+      "duplicate_records": 0
+    },
+    "EL_GENERAL_PLUS3_v1": {
+      "records": 1800,
+      "quartets": 450,
+      "sources_per_label": {
+        "CLEAN": 150,
+        "OFFENSIVE": 150,
+        "HATE": 150
+      },
+      "records_per_k": {
+        "0": 450,
+        "1": 450,
+        "2": 450,
+        "3": 450
+      },
+      "label_severity_cells": [
+        {
+          "label": "CLEAN",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 3,
+          "records": 150
+        }
+      ],
+      "E_min": 3,
+      "E_max": 148,
+      "duplicate_text_groups": 4,
+      "duplicate_records": 8
+    },
+    "KEYBOARD_IME_K123_v1": {
+      "records": 1800,
+      "quartets": 450,
+      "sources_per_label": {
+        "CLEAN": 150,
+        "OFFENSIVE": 150,
+        "HATE": 150
+      },
+      "records_per_k": {
+        "0": 450,
+        "1": 450,
+        "2": 450,
+        "3": 450
+      },
+      "label_severity_cells": [
+        {
+          "label": "CLEAN",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 3,
+          "records": 150
+        }
+      ],
+      "E_min": 3,
+      "E_max": 84,
+      "duplicate_text_groups": 4,
+      "duplicate_records": 8
+    },
+    "MERGE_ANY_SPACE_v1": {
+      "records": 1800,
+      "quartets": 450,
+      "sources_per_label": {
+        "CLEAN": 150,
+        "OFFENSIVE": 150,
+        "HATE": 150
+      },
+      "records_per_k": {
+        "0": 450,
+        "1": 450,
+        "2": 450,
+        "3": 450
+      },
+      "label_severity_cells": [
+        {
+          "label": "CLEAN",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 3,
+          "records": 150
+        }
+      ],
+      "E_min": 3,
+      "E_max": 94,
+      "duplicate_text_groups": 1,
+      "duplicate_records": 2
+    },
+    "MISSING_DIACRITICS_K123_v1": {
+      "records": 1800,
+      "quartets": 450,
+      "sources_per_label": {
+        "CLEAN": 150,
+        "OFFENSIVE": 150,
+        "HATE": 150
+      },
+      "records_per_k": {
+        "0": 450,
+        "1": 450,
+        "2": 450,
+        "3": 450
+      },
+      "label_severity_cells": [
+        {
+          "label": "CLEAN",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 3,
+          "records": 150
+        }
+      ],
+      "E_min": 3,
+      "E_max": 150,
+      "duplicate_text_groups": 2,
+      "duplicate_records": 4
+    },
+    "OBF_FF_GF_LEET": {
+      "records": 1800,
+      "quartets": 450,
+      "sources_per_label": {
+        "CLEAN": 150,
+        "OFFENSIVE": 150,
+        "HATE": 150
+      },
+      "records_per_k": {
+        "0": 450,
+        "1": 450,
+        "2": 450,
+        "3": 450
+      },
+      "label_severity_cells": [
+        {
+          "label": "CLEAN",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 3,
+          "records": 150
+        }
+      ],
+      "E_min": 3,
+      "E_max": 66,
+      "duplicate_text_groups": 1,
+      "duplicate_records": 2
+    },
+    "OBF_FF_GF_MASK": {
+      "records": 1800,
+      "quartets": 450,
+      "sources_per_label": {
+        "CLEAN": 150,
+        "OFFENSIVE": 150,
+        "HATE": 150
+      },
+      "records_per_k": {
+        "0": 450,
+        "1": 450,
+        "2": 450,
+        "3": 450
+      },
+      "label_severity_cells": [
+        {
+          "label": "CLEAN",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 3,
+          "records": 150
+        }
+      ],
+      "E_min": 3,
+      "E_max": 69,
+      "duplicate_text_groups": 0,
+      "duplicate_records": 0
+    },
+    "OBF_FF_GF_SEP": {
+      "records": 1800,
+      "quartets": 450,
+      "sources_per_label": {
+        "CLEAN": 150,
+        "OFFENSIVE": 150,
+        "HATE": 150
+      },
+      "records_per_k": {
+        "0": 450,
+        "1": 450,
+        "2": 450,
+        "3": 450
+      },
+      "label_severity_cells": [
+        {
+          "label": "CLEAN",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 3,
+          "records": 150
+        }
+      ],
+      "E_min": 3,
+      "E_max": 66,
+      "duplicate_text_groups": 0,
+      "duplicate_records": 0
+    },
+    "SPACING_SPLIT_K123_v1": {
+      "records": 1800,
+      "quartets": 450,
+      "sources_per_label": {
+        "CLEAN": 150,
+        "OFFENSIVE": 150,
+        "HATE": 150
+      },
+      "records_per_k": {
+        "0": 450,
+        "1": 450,
+        "2": 450,
+        "3": 450
+      },
+      "label_severity_cells": [
+        {
+          "label": "CLEAN",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 3,
+          "records": 150
+        }
+      ],
+      "E_min": 3,
+      "E_max": 67,
+      "duplicate_text_groups": 1,
+      "duplicate_records": 2
+    },
+    "TEENCODE_K123_v1": {
+      "records": 1800,
+      "quartets": 450,
+      "sources_per_label": {
+        "CLEAN": 150,
+        "OFFENSIVE": 150,
+        "HATE": 150
+      },
+      "records_per_k": {
+        "0": 450,
+        "1": 450,
+        "2": 450,
+        "3": 450
+      },
+      "label_severity_cells": [
+        {
+          "label": "CLEAN",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "CLEAN",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "HATE",
+          "k": 3,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 0,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 1,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 2,
+          "records": 150
+        },
+        {
+          "label": "OFFENSIVE",
+          "k": 3,
+          "records": 150
+        }
+      ],
+      "E_min": 3,
+      "E_max": 54,
+      "duplicate_text_groups": 0,
+      "duplicate_records": 0
+    }
+  },
+  "record_count": 18000,
+  "quartet_count": 4500,
+  "distinct_source_ids": 1796,
+  "verified_input_files": 69,
+  "package_local_files": 50,
+  "upstream_evidence_files": 19,
+  "inputs_before_after": [
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_ABB_K123_OFFICIAL_SOURCE_FREEZE_20261115_V1\\ABB_K123_FROZEN_ALTERNATIVE_BINDINGS.csv",
+      "before_sha256": "f3e45ed8ac332f4f9374f6668c37626b5d29a6cbedb6cdf42c0e513ae045caea",
+      "after_sha256": "f3e45ed8ac332f4f9374f6668c37626b5d29a6cbedb6cdf42c0e513ae045caea",
+      "before_bytes": 7874147,
+      "after_bytes": 7874147,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_ABB_K123_OFFICIAL_SOURCE_FREEZE_20261115_V1\\ABB_K123_FROZEN_POSITION_BINDINGS.csv",
+      "before_sha256": "2a820e0606a6ba8169f68f75ad431d6f30d4bb27507ac1270c02d49423ee66b4",
+      "after_sha256": "2a820e0606a6ba8169f68f75ad431d6f30d4bb27507ac1270c02d49423ee66b4",
+      "before_bytes": 1857023,
+      "after_bytes": 1857023,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_ABB_K123_OFFICIAL_SOURCE_FREEZE_20261115_V1\\ABB_K123_OFFICIAL_SOURCE_COHORT.csv",
+      "before_sha256": "8c8dd6dd1e0a4fc3b49184dd141a0a1993f13a5b6896b1c250b083d74f29a6af",
+      "after_sha256": "8c8dd6dd1e0a4fc3b49184dd141a0a1993f13a5b6896b1c250b083d74f29a6af",
+      "before_bytes": 1318452,
+      "after_bytes": 1318452,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_ABB_K123_OFFICIAL_SOURCE_FREEZE_20261115_V1\\ABB_K123_SOURCE_FREEZE_MANIFEST.json",
+      "before_sha256": "6afa7682b11577caaa435b774cb91bc5e11dec9d58e0bc70f27edca5dcb89619",
+      "after_sha256": "6afa7682b11577caaa435b774cb91bc5e11dec9d58e0bc70f27edca5dcb89619",
+      "before_bytes": 46005,
+      "after_bytes": 46005,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_ABB_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1\\PART2_ABB_K123_NEXT_INFERENCE_HANDOFF.md",
+      "before_sha256": "75f14a9fe2f66dcf1ffb62986a4d9c4beb6de15057eb0eddad997ecfa16f8b06",
+      "after_sha256": "75f14a9fe2f66dcf1ffb62986a4d9c4beb6de15057eb0eddad997ecfa16f8b06",
+      "before_bytes": 2235,
+      "after_bytes": 2235,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "75f14a9fe2f66dcf1ffb62986a4d9c4beb6de15057eb0eddad997ecfa16f8b06",
+      "initial_snapshot_bytes": 2235,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_ABB_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1\\PART2_ABB_K123_OFFICIAL_DATASET_FREEZE_MANIFEST.json",
+      "before_sha256": "4ff11be41c7bd684e1e7a60a8a9536d8742fb19f366bb4bca36e2d7f97c53b89",
+      "after_sha256": "4ff11be41c7bd684e1e7a60a8a9536d8742fb19f366bb4bca36e2d7f97c53b89",
+      "before_bytes": 19303,
+      "after_bytes": 19303,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "4ff11be41c7bd684e1e7a60a8a9536d8742fb19f366bb4bca36e2d7f97c53b89",
+      "initial_snapshot_bytes": 19303,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_ABB_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1\\PART2_ABB_K123_OFFICIAL_DATASET_FREEZE_QA.json",
+      "before_sha256": "e1ddbb3567f2869542ea31dd505425cc0838df2dd4b40edd9266ce976c3bfc32",
+      "after_sha256": "e1ddbb3567f2869542ea31dd505425cc0838df2dd4b40edd9266ce976c3bfc32",
+      "before_bytes": 6245,
+      "after_bytes": 6245,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "e1ddbb3567f2869542ea31dd505425cc0838df2dd4b40edd9266ce976c3bfc32",
+      "initial_snapshot_bytes": 6245,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_ABB_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1\\PART2_ABB_K123_OFFICIAL_DATASET_FREEZE_REPORT.md",
+      "before_sha256": "74db698a6cbdd204a7820f6db8a3610af98bf7ee8a1633b329325771283ba33f",
+      "after_sha256": "74db698a6cbdd204a7820f6db8a3610af98bf7ee8a1633b329325771283ba33f",
+      "before_bytes": 2826,
+      "after_bytes": 2826,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "74db698a6cbdd204a7820f6db8a3610af98bf7ee8a1633b329325771283ba33f",
+      "initial_snapshot_bytes": 2826,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_ABB_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1\\PART2_ABB_K123_SEVERITY_DATASET.csv",
+      "before_sha256": "b711fabfe39953263a351d6d8d0e6f460873bac0c541b94f3cee2daa2f1aaca6",
+      "after_sha256": "b711fabfe39953263a351d6d8d0e6f460873bac0c541b94f3cee2daa2f1aaca6",
+      "before_bytes": 19103665,
+      "after_bytes": 19103665,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "b711fabfe39953263a351d6d8d0e6f460873bac0c541b94f3cee2daa2f1aaca6",
+      "initial_snapshot_bytes": 19103665,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_EL_PLUS3_OFFICIAL_SOURCE_FREEZE_20261114_V1\\PART2_EL_PLUS3_OFFICIAL_MAIN_SOURCES.csv",
+      "before_sha256": "e8cdc40f9aeabf2bed1e2521f06380c7fcd0d238285e46d3d015f27c0c5c9e17",
+      "after_sha256": "e8cdc40f9aeabf2bed1e2521f06380c7fcd0d238285e46d3d015f27c0c5c9e17",
+      "before_bytes": 1770797,
+      "after_bytes": 1770797,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_EL_PLUS3_OFFICIAL_SOURCE_FREEZE_20261114_V1\\PART2_EL_PLUS3_OFFICIAL_SOURCE_FREEZE_MANIFEST.json",
+      "before_sha256": "b8d2b587ec92cf4bcad80f4b9c1acd39ce7e7e2ac9cab60b1760d9426002d52a",
+      "after_sha256": "b8d2b587ec92cf4bcad80f4b9c1acd39ce7e7e2ac9cab60b1760d9426002d52a",
+      "before_bytes": 29290,
+      "after_bytes": 29290,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_EL_PLUS3_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_EL_PLUS3_NEXT_INFERENCE_HANDOFF.md",
+      "before_sha256": "8e4250fc69a7b91d67299650b48e93beb6d01b2dead53b8f1a96a2b334fd3fc9",
+      "after_sha256": "8e4250fc69a7b91d67299650b48e93beb6d01b2dead53b8f1a96a2b334fd3fc9",
+      "before_bytes": 2557,
+      "after_bytes": 2557,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "8e4250fc69a7b91d67299650b48e93beb6d01b2dead53b8f1a96a2b334fd3fc9",
+      "initial_snapshot_bytes": 2557,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_EL_PLUS3_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_EL_PLUS3_OFFICIAL_DATASET_FREEZE_MANIFEST.json",
+      "before_sha256": "891da2006418c25b2eaca40c67d7da482cd6ab435cb1f68ab77660a57312cf65",
+      "after_sha256": "891da2006418c25b2eaca40c67d7da482cd6ab435cb1f68ab77660a57312cf65",
+      "before_bytes": 40147,
+      "after_bytes": 40147,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "891da2006418c25b2eaca40c67d7da482cd6ab435cb1f68ab77660a57312cf65",
+      "initial_snapshot_bytes": 40147,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_EL_PLUS3_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_EL_PLUS3_OFFICIAL_DATASET_FREEZE_QA.json",
+      "before_sha256": "b12d3d6d753cedc4942a839f5041ceb2a567bcb8aa620f5600897f289036438e",
+      "after_sha256": "b12d3d6d753cedc4942a839f5041ceb2a567bcb8aa620f5600897f289036438e",
+      "before_bytes": 74590,
+      "after_bytes": 74590,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "b12d3d6d753cedc4942a839f5041ceb2a567bcb8aa620f5600897f289036438e",
+      "initial_snapshot_bytes": 74590,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_EL_PLUS3_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_EL_PLUS3_OFFICIAL_DATASET_FREEZE_REPORT.md",
+      "before_sha256": "a0f2d498ba0f2ef3c8a59bae19dc435b3da6f21bf6d805d11b3d4ad27faab9d8",
+      "after_sha256": "a0f2d498ba0f2ef3c8a59bae19dc435b3da6f21bf6d805d11b3d4ad27faab9d8",
+      "before_bytes": 3896,
+      "after_bytes": 3896,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "a0f2d498ba0f2ef3c8a59bae19dc435b3da6f21bf6d805d11b3d4ad27faab9d8",
+      "initial_snapshot_bytes": 3896,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_EL_PLUS3_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_EL_PLUS3_OFFICIAL_DATASET_SCHEMA.md",
+      "before_sha256": "16afcb3a422285fb5048750beade29adf4881fd05905939cac6dc81ee527eb82",
+      "after_sha256": "16afcb3a422285fb5048750beade29adf4881fd05905939cac6dc81ee527eb82",
+      "before_bytes": 6188,
+      "after_bytes": 6188,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "16afcb3a422285fb5048750beade29adf4881fd05905939cac6dc81ee527eb82",
+      "initial_snapshot_bytes": 6188,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_EL_PLUS3_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_EL_PLUS3_SEVERITY_DATASET.csv",
+      "before_sha256": "273591737189f36825965a9261979132b90436261131ea958a0b37aa8b4e76d0",
+      "after_sha256": "273591737189f36825965a9261979132b90436261131ea958a0b37aa8b4e76d0",
+      "before_bytes": 11942338,
+      "after_bytes": 11942338,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "273591737189f36825965a9261979132b90436261131ea958a0b37aa8b4e76d0",
+      "initial_snapshot_bytes": 11942338,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_KEYBOARD_IME_K123_OFFICIAL_SOURCE_FREEZE_20261114_V1\\PART2_KEY_IME_K123_OFFICIAL_MAIN_SOURCES.csv",
+      "before_sha256": "dd45c049257db84bae7e455a99d0de55d516174e6b5f92ceb9f6f1a290f6b47a",
+      "after_sha256": "dd45c049257db84bae7e455a99d0de55d516174e6b5f92ceb9f6f1a290f6b47a",
+      "before_bytes": 3469076,
+      "after_bytes": 3469076,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_KEYBOARD_IME_K123_OFFICIAL_SOURCE_FREEZE_20261114_V1\\PART2_KEY_IME_K123_OFFICIAL_SOURCE_FREEZE_MANIFEST.json",
+      "before_sha256": "108cdd7db58cc0d81bf2c7b5e9aa31f0a182d7acb0107d0f09492970cb6f8ea9",
+      "after_sha256": "108cdd7db58cc0d81bf2c7b5e9aa31f0a182d7acb0107d0f09492970cb6f8ea9",
+      "before_bytes": 49107,
+      "after_bytes": 49107,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_KEYBOARD_IME_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_KEY_IME_K123_COLLISION_AND_UNICODE_DIAGNOSTICS.json",
+      "before_sha256": "a9dbd76afaa8cc339bc196a57e7346c3cb35b2a0bd63e75493f113f45d73ee6c",
+      "after_sha256": "a9dbd76afaa8cc339bc196a57e7346c3cb35b2a0bd63e75493f113f45d73ee6c",
+      "before_bytes": 21570,
+      "after_bytes": 21570,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "a9dbd76afaa8cc339bc196a57e7346c3cb35b2a0bd63e75493f113f45d73ee6c",
+      "initial_snapshot_bytes": 21570,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_KEYBOARD_IME_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_KEY_IME_K123_NEXT_INFERENCE_HANDOFF.md",
+      "before_sha256": "5a112ddc6d1ffec3da8f5b0cdcc492e3b5502f59eccdcd4cf3d3817a4d4bbefd",
+      "after_sha256": "5a112ddc6d1ffec3da8f5b0cdcc492e3b5502f59eccdcd4cf3d3817a4d4bbefd",
+      "before_bytes": 11021,
+      "after_bytes": 11021,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "5a112ddc6d1ffec3da8f5b0cdcc492e3b5502f59eccdcd4cf3d3817a4d4bbefd",
+      "initial_snapshot_bytes": 11021,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_KEYBOARD_IME_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_KEY_IME_K123_OFFICIAL_DATASET_FREEZE_MANIFEST.json",
+      "before_sha256": "9eff853a69ca00370b937ae956272afe8b939331a20bf6fd886c8833b6ef7d73",
+      "after_sha256": "9eff853a69ca00370b937ae956272afe8b939331a20bf6fd886c8833b6ef7d73",
+      "before_bytes": 93586,
+      "after_bytes": 93586,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "9eff853a69ca00370b937ae956272afe8b939331a20bf6fd886c8833b6ef7d73",
+      "initial_snapshot_bytes": 93586,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_KEYBOARD_IME_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_KEY_IME_K123_OFFICIAL_DATASET_FREEZE_QA.json",
+      "before_sha256": "578b02b34261bb5821589464b47b26185abc0e119e60c97ed8165ed6f5f587e4",
+      "after_sha256": "578b02b34261bb5821589464b47b26185abc0e119e60c97ed8165ed6f5f587e4",
+      "before_bytes": 38790,
+      "after_bytes": 38790,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "578b02b34261bb5821589464b47b26185abc0e119e60c97ed8165ed6f5f587e4",
+      "initial_snapshot_bytes": 38790,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_KEYBOARD_IME_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_KEY_IME_K123_OFFICIAL_DATASET_FREEZE_REPORT.md",
+      "before_sha256": "95a7333a6a7145589e67ab8b003c6f6e9469a10a7de43ad91119f8b6caf86cd1",
+      "after_sha256": "95a7333a6a7145589e67ab8b003c6f6e9469a10a7de43ad91119f8b6caf86cd1",
+      "before_bytes": 7197,
+      "after_bytes": 7197,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "95a7333a6a7145589e67ab8b003c6f6e9469a10a7de43ad91119f8b6caf86cd1",
+      "initial_snapshot_bytes": 7197,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_KEYBOARD_IME_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_KEY_IME_K123_OFFICIAL_DATASET_SCHEMA.md",
+      "before_sha256": "7189ecc92ebe865492829ead3e35148c8e3e9e9a0f6f41cd028f6fa285f6689c",
+      "after_sha256": "7189ecc92ebe865492829ead3e35148c8e3e9e9a0f6f41cd028f6fa285f6689c",
+      "before_bytes": 7673,
+      "after_bytes": 7673,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "7189ecc92ebe865492829ead3e35148c8e3e9e9a0f6f41cd028f6fa285f6689c",
+      "initial_snapshot_bytes": 7673,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_KEYBOARD_IME_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_KEY_IME_K123_SEVERITY_DATASET.csv",
+      "before_sha256": "6fb28c3d0cdf26540578a243a418fad043d903b17eecd4f9a88292d2c7056de9",
+      "after_sha256": "6fb28c3d0cdf26540578a243a418fad043d903b17eecd4f9a88292d2c7056de9",
+      "before_bytes": 13455803,
+      "after_bytes": 13455803,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "6fb28c3d0cdf26540578a243a418fad043d903b17eecd4f9a88292d2c7056de9",
+      "initial_snapshot_bytes": 13455803,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MERGE_ANY_SPACE_OFFICIAL_SOURCE_FREEZE_20261114_V1\\PART2_MERGE_ANY_SPACE_OFFICIAL_MAIN_SOURCES.csv",
+      "before_sha256": "8fcd1a4f38caecf47cdf5c7a33ce18de95a20e40578a75650d0bb8f68d48c7d6",
+      "after_sha256": "8fcd1a4f38caecf47cdf5c7a33ce18de95a20e40578a75650d0bb8f68d48c7d6",
+      "before_bytes": 1945715,
+      "after_bytes": 1945715,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MERGE_ANY_SPACE_OFFICIAL_SOURCE_FREEZE_20261114_V1\\PART2_MERGE_ANY_SPACE_OFFICIAL_SOURCE_FREEZE_MANIFEST.json",
+      "before_sha256": "d72ebda8dd0b379c135659285a8f1781bdc1a52c10fb11985c7bf3453f682e0c",
+      "after_sha256": "d72ebda8dd0b379c135659285a8f1781bdc1a52c10fb11985c7bf3453f682e0c",
+      "before_bytes": 37061,
+      "after_bytes": 37061,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MERGE_ANY_SPACE_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MERGE_ANY_SPACE_NEXT_INFERENCE_HANDOFF.md",
+      "before_sha256": "e3c8b673a8f2f2f2db9ff0facaed403e4f2063c7308da2767546ba4e1882a7c6",
+      "after_sha256": "e3c8b673a8f2f2f2db9ff0facaed403e4f2063c7308da2767546ba4e1882a7c6",
+      "before_bytes": 2948,
+      "after_bytes": 2948,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "e3c8b673a8f2f2f2db9ff0facaed403e4f2063c7308da2767546ba4e1882a7c6",
+      "initial_snapshot_bytes": 2948,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MERGE_ANY_SPACE_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MERGE_ANY_SPACE_OFFICIAL_DATASET_FREEZE_MANIFEST.json",
+      "before_sha256": "f2f7ef8a523742e29be4df8112a4e2501d303a518c32264d5d90bcff75474a09",
+      "after_sha256": "f2f7ef8a523742e29be4df8112a4e2501d303a518c32264d5d90bcff75474a09",
+      "before_bytes": 52633,
+      "after_bytes": 52633,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "f2f7ef8a523742e29be4df8112a4e2501d303a518c32264d5d90bcff75474a09",
+      "initial_snapshot_bytes": 52633,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MERGE_ANY_SPACE_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MERGE_ANY_SPACE_OFFICIAL_DATASET_FREEZE_QA.json",
+      "before_sha256": "6dbaa5b770310c90338e3d3734a88d7f06c03edb6f96208a9e9db3df8f0ac5a7",
+      "after_sha256": "6dbaa5b770310c90338e3d3734a88d7f06c03edb6f96208a9e9db3df8f0ac5a7",
+      "before_bytes": 49929,
+      "after_bytes": 49929,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "6dbaa5b770310c90338e3d3734a88d7f06c03edb6f96208a9e9db3df8f0ac5a7",
+      "initial_snapshot_bytes": 49929,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MERGE_ANY_SPACE_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MERGE_ANY_SPACE_OFFICIAL_DATASET_FREEZE_REPORT.md",
+      "before_sha256": "ae216fce1f8d8ae2685a55e88e65be2683562e63249dd5340cdef35e6c753464",
+      "after_sha256": "ae216fce1f8d8ae2685a55e88e65be2683562e63249dd5340cdef35e6c753464",
+      "before_bytes": 4069,
+      "after_bytes": 4069,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "ae216fce1f8d8ae2685a55e88e65be2683562e63249dd5340cdef35e6c753464",
+      "initial_snapshot_bytes": 4069,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MERGE_ANY_SPACE_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MERGE_ANY_SPACE_OFFICIAL_DATASET_SCHEMA.md",
+      "before_sha256": "e6e977ad27d00a04638e9a67d8b8f8c193a6e7494870a73e6c6a5359d6e589b1",
+      "after_sha256": "e6e977ad27d00a04638e9a67d8b8f8c193a6e7494870a73e6c6a5359d6e589b1",
+      "before_bytes": 6467,
+      "after_bytes": 6467,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "e6e977ad27d00a04638e9a67d8b8f8c193a6e7494870a73e6c6a5359d6e589b1",
+      "initial_snapshot_bytes": 6467,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MERGE_ANY_SPACE_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MERGE_ANY_SPACE_SEVERITY_DATASET.csv",
+      "before_sha256": "8309a1f0964dfa3e4495e50a870eb12146aa3a3501f2c231eac222c554ece21d",
+      "after_sha256": "8309a1f0964dfa3e4495e50a870eb12146aa3a3501f2c231eac222c554ece21d",
+      "before_bytes": 12377480,
+      "after_bytes": 12377480,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "8309a1f0964dfa3e4495e50a870eb12146aa3a3501f2c231eac222c554ece21d",
+      "initial_snapshot_bytes": 12377480,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MISSING_DIACRITICS_K123_OFFICIAL_SOURCE_FREEZE_20261114_V1\\PART2_MD_K123_OFFICIAL_MAIN_SOURCES.csv",
+      "before_sha256": "48bcbf5383a65aa5acd53cf99c92827d833cb15816d883df6147a87be7dd7448",
+      "after_sha256": "48bcbf5383a65aa5acd53cf99c92827d833cb15816d883df6147a87be7dd7448",
+      "before_bytes": 3328890,
+      "after_bytes": 3328890,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MISSING_DIACRITICS_K123_OFFICIAL_SOURCE_FREEZE_20261114_V1\\PART2_MD_K123_OFFICIAL_SOURCE_FREEZE_MANIFEST.json",
+      "before_sha256": "5e85983d4263158aca9ce0afc2fcc764313e293f5f7dc4535ac3241ab5146001",
+      "after_sha256": "5e85983d4263158aca9ce0afc2fcc764313e293f5f7dc4535ac3241ab5146001",
+      "before_bytes": 35810,
+      "after_bytes": 35810,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MISSING_DIACRITICS_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MD_K123_COLLISION_AND_UNICODE_DIAGNOSTICS.json",
+      "before_sha256": "ad22982e46b55c55708dadf0ce175c97323fd458333225b8ab520a46441d8cee",
+      "after_sha256": "ad22982e46b55c55708dadf0ce175c97323fd458333225b8ab520a46441d8cee",
+      "before_bytes": 13289,
+      "after_bytes": 13289,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "ad22982e46b55c55708dadf0ce175c97323fd458333225b8ab520a46441d8cee",
+      "initial_snapshot_bytes": 13289,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MISSING_DIACRITICS_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MD_K123_NEXT_INFERENCE_HANDOFF.md",
+      "before_sha256": "8b6f8088c1ad62da82a25be13b1d22681c651453a71a958fd4235d34988d7579",
+      "after_sha256": "8b6f8088c1ad62da82a25be13b1d22681c651453a71a958fd4235d34988d7579",
+      "before_bytes": 4209,
+      "after_bytes": 4209,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "8b6f8088c1ad62da82a25be13b1d22681c651453a71a958fd4235d34988d7579",
+      "initial_snapshot_bytes": 4209,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MISSING_DIACRITICS_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MD_K123_OFFICIAL_DATASET_FREEZE_MANIFEST.json",
+      "before_sha256": "b0f30ba2d39533278d75462fc8cbf81f20f4f770a02b2c08773d881b38a234f3",
+      "after_sha256": "b0f30ba2d39533278d75462fc8cbf81f20f4f770a02b2c08773d881b38a234f3",
+      "before_bytes": 100204,
+      "after_bytes": 100204,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "b0f30ba2d39533278d75462fc8cbf81f20f4f770a02b2c08773d881b38a234f3",
+      "initial_snapshot_bytes": 100204,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MISSING_DIACRITICS_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MD_K123_OFFICIAL_DATASET_FREEZE_QA.json",
+      "before_sha256": "3cb90aefebe92fc51e15b69e4ac1dc9fb5c7119b65c6799f9c37ceb1abf6b13e",
+      "after_sha256": "3cb90aefebe92fc51e15b69e4ac1dc9fb5c7119b65c6799f9c37ceb1abf6b13e",
+      "before_bytes": 91345,
+      "after_bytes": 91345,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "3cb90aefebe92fc51e15b69e4ac1dc9fb5c7119b65c6799f9c37ceb1abf6b13e",
+      "initial_snapshot_bytes": 91345,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MISSING_DIACRITICS_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MD_K123_OFFICIAL_DATASET_FREEZE_REPORT.md",
+      "before_sha256": "f4fab9b5d073ea9546a96add9f2d1bbc2d761f88a59a48fb9e815440fd6aed98",
+      "after_sha256": "f4fab9b5d073ea9546a96add9f2d1bbc2d761f88a59a48fb9e815440fd6aed98",
+      "before_bytes": 5955,
+      "after_bytes": 5955,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "f4fab9b5d073ea9546a96add9f2d1bbc2d761f88a59a48fb9e815440fd6aed98",
+      "initial_snapshot_bytes": 5955,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MISSING_DIACRITICS_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MD_K123_OFFICIAL_DATASET_SCHEMA.md",
+      "before_sha256": "b78ba3f73eb489c178663125c73bae2f0cca5eaf8940c6f7cd7c93955ead84b4",
+      "after_sha256": "b78ba3f73eb489c178663125c73bae2f0cca5eaf8940c6f7cd7c93955ead84b4",
+      "before_bytes": 6018,
+      "after_bytes": 6018,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "b78ba3f73eb489c178663125c73bae2f0cca5eaf8940c6f7cd7c93955ead84b4",
+      "initial_snapshot_bytes": 6018,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_MISSING_DIACRITICS_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_MD_K123_SEVERITY_DATASET.csv",
+      "before_sha256": "5bb718cd948511b22f22f0d18a522ac52be6b588e7945c009522c423e7417d51",
+      "after_sha256": "5bb718cd948511b22f22f0d18a522ac52be6b588e7945c009522c423e7417d51",
+      "before_bytes": 13807796,
+      "after_bytes": 13807796,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "5bb718cd948511b22f22f0d18a522ac52be6b588e7945c009522c423e7417d51",
+      "initial_snapshot_bytes": 13807796,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_OBF_OFFICIAL_SOURCE_FREEZE_20261114_V1\\PART2_OBF_OFFICIAL_MAIN_SOURCES.csv",
+      "before_sha256": "7361c2bdc024c63999ee68beee582b544aef76fe17b6f919692ca6c47d6e7a92",
+      "after_sha256": "7361c2bdc024c63999ee68beee582b544aef76fe17b6f919692ca6c47d6e7a92",
+      "before_bytes": 3783727,
+      "after_bytes": 3783727,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_OBF_OFFICIAL_SOURCE_FREEZE_20261114_V1\\PART2_OBF_OFFICIAL_SOURCE_FREEZE_MANIFEST.json",
+      "before_sha256": "e8dae3aa94e8509886c8639549b812f37b6e76c0dc2bd9c21b17f2a4058351e8",
+      "after_sha256": "e8dae3aa94e8509886c8639549b812f37b6e76c0dc2bd9c21b17f2a4058351e8",
+      "before_bytes": 29230,
+      "after_bytes": 29230,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_OBF_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_OBF_NEXT_INFERENCE_HANDOFF.md",
+      "before_sha256": "250935ef0ac360d0b76d373fa93deedc37206e0ec4282d5d2c45b85c536e1030",
+      "after_sha256": "250935ef0ac360d0b76d373fa93deedc37206e0ec4282d5d2c45b85c536e1030",
+      "before_bytes": 3897,
+      "after_bytes": 3897,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "250935ef0ac360d0b76d373fa93deedc37206e0ec4282d5d2c45b85c536e1030",
+      "initial_snapshot_bytes": 3897,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_OBF_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_OBF_OFFICIAL_DATASET_FREEZE_MANIFEST.json",
+      "before_sha256": "2b79459372c07228f4567c9be8edab12032cf7bcddc10079ee97b3639074a1a2",
+      "after_sha256": "2b79459372c07228f4567c9be8edab12032cf7bcddc10079ee97b3639074a1a2",
+      "before_bytes": 81366,
+      "after_bytes": 81366,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "2b79459372c07228f4567c9be8edab12032cf7bcddc10079ee97b3639074a1a2",
+      "initial_snapshot_bytes": 81366,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_OBF_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_OBF_OFFICIAL_DATASET_FREEZE_QA.json",
+      "before_sha256": "acbee30d861a5c1c396510acbdbc9f12e02bbbe089492f72af654d0b963ebc55",
+      "after_sha256": "acbee30d861a5c1c396510acbdbc9f12e02bbbe089492f72af654d0b963ebc55",
+      "before_bytes": 81693,
+      "after_bytes": 81693,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "acbee30d861a5c1c396510acbdbc9f12e02bbbe089492f72af654d0b963ebc55",
+      "initial_snapshot_bytes": 81693,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_OBF_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_OBF_OFFICIAL_DATASET_FREEZE_REPORT.md",
+      "before_sha256": "7d50390098d90a68dab0374bacbc32c086414ee2b2a6430ddee1b7eb1d299aa8",
+      "after_sha256": "7d50390098d90a68dab0374bacbc32c086414ee2b2a6430ddee1b7eb1d299aa8",
+      "before_bytes": 3911,
+      "after_bytes": 3911,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "7d50390098d90a68dab0374bacbc32c086414ee2b2a6430ddee1b7eb1d299aa8",
+      "initial_snapshot_bytes": 3911,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_OBF_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_OBF_OFFICIAL_DATASET_SCHEMA.md",
+      "before_sha256": "bf481abd905677a4b9759febd9956cb715ad5cae98b753460d9d1bc7769f6231",
+      "after_sha256": "bf481abd905677a4b9759febd9956cb715ad5cae98b753460d9d1bc7769f6231",
+      "before_bytes": 4521,
+      "after_bytes": 4521,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "bf481abd905677a4b9759febd9956cb715ad5cae98b753460d9d1bc7769f6231",
+      "initial_snapshot_bytes": 4521,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_OBF_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_OBF_SEVERITY_DATASET.csv",
+      "before_sha256": "6258f01079476df4e32ff85f5185aa2a5bfc3796286d98126d0d396347259004",
+      "after_sha256": "6258f01079476df4e32ff85f5185aa2a5bfc3796286d98126d0d396347259004",
+      "before_bytes": 12239425,
+      "after_bytes": 12239425,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "6258f01079476df4e32ff85f5185aa2a5bfc3796286d98126d0d396347259004",
+      "initial_snapshot_bytes": 12239425,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_SPACING_SPLIT_K123_OFFICIAL_SOURCE_FREEZE_20261114_V1\\PART2_SPLIT_K123_OFFICIAL_MAIN_SOURCES.csv",
+      "before_sha256": "1701052c0588880de29f2b3020291637e495f84cc47c07046b2ce9d915aafd5a",
+      "after_sha256": "1701052c0588880de29f2b3020291637e495f84cc47c07046b2ce9d915aafd5a",
+      "before_bytes": 2495124,
+      "after_bytes": 2495124,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_SPACING_SPLIT_K123_OFFICIAL_SOURCE_FREEZE_20261114_V1\\PART2_SPLIT_K123_OFFICIAL_SOURCE_FREEZE_MANIFEST.json",
+      "before_sha256": "295c70acfb61113666aec4a1a5c696a40889a0d935320948e48badb0bffbdff3",
+      "after_sha256": "295c70acfb61113666aec4a1a5c696a40889a0d935320948e48badb0bffbdff3",
+      "before_bytes": 44098,
+      "after_bytes": 44098,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_SPACING_SPLIT_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_SPLIT_K123_COLLISION_AND_UNICODE_DIAGNOSTICS.json",
+      "before_sha256": "fad974c7e1092c21fb1f14865bcbdd90029fc6672f1fbd9125d3ce114d949c40",
+      "after_sha256": "fad974c7e1092c21fb1f14865bcbdd90029fc6672f1fbd9125d3ce114d949c40",
+      "before_bytes": 9408,
+      "after_bytes": 9408,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "fad974c7e1092c21fb1f14865bcbdd90029fc6672f1fbd9125d3ce114d949c40",
+      "initial_snapshot_bytes": 9408,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_SPACING_SPLIT_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_SPLIT_K123_NEXT_INFERENCE_HANDOFF.md",
+      "before_sha256": "307379fe8dc9c9a4679d7c0cf526559462ee4e16ad2c1ac87fe134edeacfafdb",
+      "after_sha256": "307379fe8dc9c9a4679d7c0cf526559462ee4e16ad2c1ac87fe134edeacfafdb",
+      "before_bytes": 4401,
+      "after_bytes": 4401,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "307379fe8dc9c9a4679d7c0cf526559462ee4e16ad2c1ac87fe134edeacfafdb",
+      "initial_snapshot_bytes": 4401,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_SPACING_SPLIT_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_SPLIT_K123_OFFICIAL_DATASET_FREEZE_MANIFEST.json",
+      "before_sha256": "91709cee0647199e01e690055aa66bbd0417b73bb09d5e67676c886a77c09484",
+      "after_sha256": "91709cee0647199e01e690055aa66bbd0417b73bb09d5e67676c886a77c09484",
+      "before_bytes": 91082,
+      "after_bytes": 91082,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "91709cee0647199e01e690055aa66bbd0417b73bb09d5e67676c886a77c09484",
+      "initial_snapshot_bytes": 91082,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_SPACING_SPLIT_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_SPLIT_K123_OFFICIAL_DATASET_FREEZE_QA.json",
+      "before_sha256": "7ff2004b5692535c2ec4c69494ee393ccee35aac237b753204e38ba1d64532e4",
+      "after_sha256": "7ff2004b5692535c2ec4c69494ee393ccee35aac237b753204e38ba1d64532e4",
+      "before_bytes": 76214,
+      "after_bytes": 76214,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "7ff2004b5692535c2ec4c69494ee393ccee35aac237b753204e38ba1d64532e4",
+      "initial_snapshot_bytes": 76214,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_SPACING_SPLIT_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_SPLIT_K123_OFFICIAL_DATASET_FREEZE_REPORT.md",
+      "before_sha256": "b0eb39a10db93ccce518958856799e1da5b6dadc2eb46a26c1d77bb429c2491c",
+      "after_sha256": "b0eb39a10db93ccce518958856799e1da5b6dadc2eb46a26c1d77bb429c2491c",
+      "before_bytes": 4715,
+      "after_bytes": 4715,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "b0eb39a10db93ccce518958856799e1da5b6dadc2eb46a26c1d77bb429c2491c",
+      "initial_snapshot_bytes": 4715,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_SPACING_SPLIT_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_SPLIT_K123_OFFICIAL_DATASET_SCHEMA.md",
+      "before_sha256": "22caa542c117eca807020a0a0f2601a6d5242a6eac070dd050c34481a59355d6",
+      "after_sha256": "22caa542c117eca807020a0a0f2601a6d5242a6eac070dd050c34481a59355d6",
+      "before_bytes": 7011,
+      "after_bytes": 7011,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "22caa542c117eca807020a0a0f2601a6d5242a6eac070dd050c34481a59355d6",
+      "initial_snapshot_bytes": 7011,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_SPACING_SPLIT_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1\\PART2_SPLIT_K123_SEVERITY_DATASET.csv",
+      "before_sha256": "20bcd0dd962c54f2f45f9edf1cc9803259f6f41b33699234126a0c667dc714ff",
+      "after_sha256": "20bcd0dd962c54f2f45f9edf1cc9803259f6f41b33699234126a0c667dc714ff",
+      "before_bytes": 13729290,
+      "after_bytes": 13729290,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "20bcd0dd962c54f2f45f9edf1cc9803259f6f41b33699234126a0c667dc714ff",
+      "initial_snapshot_bytes": 13729290,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_TC_K123_OFFICIAL_SOURCE_FREEZE_20261115_V1\\PART2_TC_K123_MAIN_SOURCES.csv",
+      "before_sha256": "9e6c69f727ccf125939aff1e9bf3161afcd460be763253ef385427931ae52a26",
+      "after_sha256": "9e6c69f727ccf125939aff1e9bf3161afcd460be763253ef385427931ae52a26",
+      "before_bytes": 430995,
+      "after_bytes": 430995,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_TC_K123_OFFICIAL_SOURCE_FREEZE_20261115_V1\\PART2_TC_K123_SELECTED_POSITION_ALTERNATIVES.csv",
+      "before_sha256": "6ca235d5d9f20adf961ee53ecd9ebd4132ea28c3e1070188fa8568e461393cb7",
+      "after_sha256": "6ca235d5d9f20adf961ee53ecd9ebd4132ea28c3e1070188fa8568e461393cb7",
+      "before_bytes": 2514405,
+      "after_bytes": 2514405,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_TC_K123_OFFICIAL_SOURCE_FREEZE_20261115_V1\\PART2_TC_K123_SOURCE_FREEZE_MANIFEST.json",
+      "before_sha256": "52c33bbb9d032bdf3924dd6ff89cb809c59b6c2c20480f7f6f798eb3ebfc0abf",
+      "after_sha256": "52c33bbb9d032bdf3924dd6ff89cb809c59b6c2c20480f7f6f798eb3ebfc0abf",
+      "before_bytes": 43166,
+      "after_bytes": 43166,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing"
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_TC_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1\\PART2_TC_K123_COLLISION_LEDGER.csv",
+      "before_sha256": "860f0c5ce445cffbcced479b7c11955ab0e161918c415839aa80b2c990db0166",
+      "after_sha256": "860f0c5ce445cffbcced479b7c11955ab0e161918c415839aa80b2c990db0166",
+      "before_bytes": 125,
+      "after_bytes": 125,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "860f0c5ce445cffbcced479b7c11955ab0e161918c415839aa80b2c990db0166",
+      "initial_snapshot_bytes": 125,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_TC_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1\\PART2_TC_K123_INDEPENDENT_VERIFICATION.json",
+      "before_sha256": "9e89594e9d6bbd69c47bb1414abf49f33ee29fc04ec4c813cd804c31e8369411",
+      "after_sha256": "9e89594e9d6bbd69c47bb1414abf49f33ee29fc04ec4c813cd804c31e8369411",
+      "before_bytes": 4842,
+      "after_bytes": 4842,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "9e89594e9d6bbd69c47bb1414abf49f33ee29fc04ec4c813cd804c31e8369411",
+      "initial_snapshot_bytes": 4842,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_TC_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1\\PART2_TC_K123_NEXT_INFERENCE_HANDOFF.md",
+      "before_sha256": "b965bbd550c364d3d31f3ddd3ea95d696cf5cc354a2cc8de898ef223b283183c",
+      "after_sha256": "b965bbd550c364d3d31f3ddd3ea95d696cf5cc354a2cc8de898ef223b283183c",
+      "before_bytes": 1823,
+      "after_bytes": 1823,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "b965bbd550c364d3d31f3ddd3ea95d696cf5cc354a2cc8de898ef223b283183c",
+      "initial_snapshot_bytes": 1823,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_TC_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1\\PART2_TC_K123_OFFICIAL_DATASET_FREEZE_MANIFEST.json",
+      "before_sha256": "d4c30f2d1356d13efeca867b700b719e36c675386a4483d94e8804d1090ae8ca",
+      "after_sha256": "d4c30f2d1356d13efeca867b700b719e36c675386a4483d94e8804d1090ae8ca",
+      "before_bytes": 109525,
+      "after_bytes": 109525,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "d4c30f2d1356d13efeca867b700b719e36c675386a4483d94e8804d1090ae8ca",
+      "initial_snapshot_bytes": 109525,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_TC_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1\\PART2_TC_K123_OFFICIAL_FREEZE_QA.md",
+      "before_sha256": "1887f4143b4b56be4da6b8051f3ea49bf2eda9ce40e319f09e1b4bc143624158",
+      "after_sha256": "1887f4143b4b56be4da6b8051f3ea49bf2eda9ce40e319f09e1b4bc143624158",
+      "before_bytes": 2810,
+      "after_bytes": 2810,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "1887f4143b4b56be4da6b8051f3ea49bf2eda9ce40e319f09e1b4bc143624158",
+      "initial_snapshot_bytes": 2810,
+      "initial_snapshot_matches_after": true
+    },
+    {
+      "path": "C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT\\PART2_TC_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1\\PART2_TC_K123_SEVERITY_DATASET.csv",
+      "before_sha256": "ce9512357980c81ae6e46186ad6da689e38058cca2ad620f1c6c5155b35d592c",
+      "after_sha256": "ce9512357980c81ae6e46186ad6da689e38058cca2ad620f1c6c5155b35d592c",
+      "before_bytes": 8761151,
+      "after_bytes": 8761151,
+      "unchanged": true,
+      "before_hash_phase": "pinned read before parsing",
+      "initial_snapshot_sha256": "ce9512357980c81ae6e46186ad6da689e38058cca2ad620f1c6c5155b35d592c",
+      "initial_snapshot_bytes": 8761151,
+      "initial_snapshot_matches_after": true
+    }
+  ],
+  "model_libraries_imported": false,
+  "package_pins": [
+    {
+      "package_id": "PART2_ABB_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1",
+      "csv_sha256": "b711fabfe39953263a351d6d8d0e6f460873bac0c541b94f3cee2daa2f1aaca6",
+      "manifest_sha256": "4ff11be41c7bd684e1e7a60a8a9536d8742fb19f366bb4bca36e2d7f97c53b89",
+      "records": 1800
+    },
+    {
+      "package_id": "PART2_EL_PLUS3_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1",
+      "csv_sha256": "273591737189f36825965a9261979132b90436261131ea958a0b37aa8b4e76d0",
+      "manifest_sha256": "891da2006418c25b2eaca40c67d7da482cd6ab435cb1f68ab77660a57312cf65",
+      "records": 1800
+    },
+    {
+      "package_id": "PART2_KEYBOARD_IME_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1",
+      "csv_sha256": "6fb28c3d0cdf26540578a243a418fad043d903b17eecd4f9a88292d2c7056de9",
+      "manifest_sha256": "9eff853a69ca00370b937ae956272afe8b939331a20bf6fd886c8833b6ef7d73",
+      "records": 1800
+    },
+    {
+      "package_id": "PART2_MERGE_ANY_SPACE_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1",
+      "csv_sha256": "8309a1f0964dfa3e4495e50a870eb12146aa3a3501f2c231eac222c554ece21d",
+      "manifest_sha256": "f2f7ef8a523742e29be4df8112a4e2501d303a518c32264d5d90bcff75474a09",
+      "records": 1800
+    },
+    {
+      "package_id": "PART2_MISSING_DIACRITICS_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1",
+      "csv_sha256": "5bb718cd948511b22f22f0d18a522ac52be6b588e7945c009522c423e7417d51",
+      "manifest_sha256": "b0f30ba2d39533278d75462fc8cbf81f20f4f770a02b2c08773d881b38a234f3",
+      "records": 1800
+    },
+    {
+      "package_id": "PART2_OBF_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1",
+      "csv_sha256": "6258f01079476df4e32ff85f5185aa2a5bfc3796286d98126d0d396347259004",
+      "manifest_sha256": "2b79459372c07228f4567c9be8edab12032cf7bcddc10079ee97b3639074a1a2",
+      "records": 5400
+    },
+    {
+      "package_id": "PART2_SPACING_SPLIT_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261114_V1",
+      "csv_sha256": "20bcd0dd962c54f2f45f9edf1cc9803259f6f41b33699234126a0c667dc714ff",
+      "manifest_sha256": "91709cee0647199e01e690055aa66bbd0417b73bb09d5e67676c886a77c09484",
+      "records": 1800
+    },
+    {
+      "package_id": "PART2_TC_K123_OFFICIAL_TECHNICAL_DATASET_FREEZE_20261115_V1",
+      "csv_sha256": "ce9512357980c81ae6e46186ad6da689e38058cca2ad620f1c6c5155b35d592c",
+      "manifest_sha256": "d4c30f2d1356d13efeca867b700b719e36c675386a4483d94e8804d1090ae8ca",
+      "records": 1800
+    }
+  ],
+  "validation_command": "@'\nfrom collections import Counter, defaultdict\nfrom datetime import datetime, timezone\nimport hashlib,json,platform,sys\nfrom src.data.c3_part2_frozen import load_official,reverify_inputs,RELEASES\nroot=r'C:\\Users\\pc\\Downloads\\task_11_11\\DUAL_CANONICAL_STAGE_G\\OUTPUT'\nstarted=datetime.now(timezone.utc).isoformat()\nbenchmark=load_official(root)\nassert len(benchmark.packages)==8\nassert len(benchmark.by_condition)==10\nassert len(benchmark.samples)==18000\nassert benchmark.quartet_count==4500\nconditions={}\nfor condition,samples in benchmark.by_condition.items():\n baseline=[s for s in samples if s.k==0]\n labels=dict(Counter(s.original_gold_label for s in baseline))\n assert labels=={'CLEAN':150,'OFFENSIVE':150,'HATE':150}\n strata=Counter((s.original_gold_label,s.k) for s in samples)\n assert len(strata)==12 and set(strata.values())=={150}\n groups=defaultdict(list)\n for sample in samples: groups[sample.input_sha256].append(sample)\n collisions=[group for group in groups.values() if len(group)>1]\n conditions[condition]={\n  'records':len(samples),'quartets':len(baseline),'sources_per_label':labels,\n  'records_per_k':dict(Counter(s.k for s in samples)),\n  'label_severity_cells':[{'label':label,'k':k,'records':count} for (label,k),count in sorted(strata.items())],\n  'E_min':min(s.E for s in baseline),'E_max':max(s.E for s in baseline),\n  'duplicate_text_groups':len(collisions),'duplicate_records':sum(map(len,collisions))\n }\nbefore=benchmark.verified_files\nreverify_inputs(benchmark)\ninputs=[]\nfor item in before:\n actual=hashlib.sha256(item.path.read_bytes()).hexdigest()\n actual_size=item.path.stat().st_size\n assert actual==item.sha256 and actual_size==item.size\n inputs.append({'path':str(item.path),'before_sha256':item.sha256,'after_sha256':actual,\n                'before_bytes':item.size,'after_bytes':actual_size,'unchanged':True})\npackage_files=sum(item.path.parent.name in RELEASES for item in before)\nassert package_files==50 and len(inputs)==69\nassert not any(name in sys.modules for name in ('torch','transformers'))\nprint(json.dumps({\n 'status':'C3_PART2_FROZEN_READER_QA_PASS','started_utc':started,\n 'finished_utc':datetime.now(timezone.utc).isoformat(),'python':platform.python_version(),\n 'root':root,'packages':len(benchmark.packages),'conditions':conditions,\n 'record_count':len(benchmark.samples),'quartet_count':benchmark.quartet_count,\n 'distinct_source_ids':len({s.source_id for s in benchmark.samples}),\n 'verified_input_files':len(inputs),'package_local_files':package_files,\n 'upstream_evidence_files':len(inputs)-package_files,'inputs_before_after':inputs,\n 'model_libraries_imported':False,\n 'package_pins':[{'package_id':p.package_id,'csv_sha256':p.csv_sha256,\n                  'manifest_sha256':p.manifest_sha256,'records':p.record_count}\n                 for p in benchmark.packages]\n},ensure_ascii=False,indent=2))\n'@ | python -B -X utf8 -",
+  "pytest_runs": [
+    {
+      "command": "python -B -m pytest -q tests/test_c3_part2_frozen.py",
+      "stage": "initial fixture run",
+      "result": "2 failed, 51 passed in 3.14s",
+      "correction": "Corrected missing literal fields in the ABB synthetic fixture."
+    },
+    {
+      "command": "python -B -m pytest -q tests/test_c3_part2_frozen.py",
+      "stage": "corrected fixture suite",
+      "result": "53 passed in 3.03s"
+    },
+    {
+      "command": "python -B -m pytest -q tests/test_c3_part2_frozen.py",
+      "stage": "expanded field validation",
+      "result": "53 passed in 2.84s"
+    },
+    {
+      "command": "python -B -m pytest -q tests/test_c3_part2_frozen.py tests/test_c3_part1_v2_inference.py tests/test_c3_frozen_inference.py tests/test_c3_source_balanced_metrics.py",
+      "stage": "final suite",
+      "part2_tests": 63,
+      "existing_related_tests": 98,
+      "passed": 161,
+      "failed": 0,
+      "output": "........................................................................ [ 44%]\n........................................................................ [ 89%]\n.................                                                        [100%]\n161 passed in 4.16s"
+    }
+  ],
+  "code_state": {
+    "branch": "giang-c3-part2-engineering",
+    "head": "f13b54d291ea5628b6adea91aefac5c5f6a3f61d",
+    "status": "?? docs/c3_part2_schema_mapping.md\n?? src/data/c3_part2_frozen.py\n?? tests/test_c3_part2_frozen.py\n",
+    "tracked_diff": "",
+    "files": {
+      "src/data/c3_part2_frozen.py": {
+        "lines": 888,
+        "sha256": "f9822f4c50833648286ad53a2f52aae8cd825c5fc01faee5c72e1250083fdf0b"
+      },
+      "tests/test_c3_part2_frozen.py": {
+        "lines": 446,
+        "sha256": "3cc3d54cc7e34df9305fe807e0832341d56cf4d84a0c6e5e06c530c14950e03c"
+      }
+    }
+  },
+  "public_api": {
+    "load_official(root, *, evidence_root=None)": "Verify the fixed eight-package release. Return immutable Benchmark with packages, samples, by_condition, verified_files and quartet_count. evidence_root defaults to root and resolves pinned upstream paths relative to the historical OUTPUT layout. Invalid frozen inputs raise BenchmarkError.",
+    "reverify_inputs(benchmark)": "Recheck all consumed file sizes and SHA-256. Return the immutable VerifiedFile tuple or raise BenchmarkError.",
+    "sample_keys": "record_key=(package_id, record_id), quartet_key=(package_id, source_profile_id).",
+    "sample_order": "condition_id, gold_label_id, integer MAIN source_rank, source_id, k.",
+    "raw_metadata": "Read-only copy of every original string field. Exact input text, raw severity and package-specific ratios/diagnostics are preserved."
+  },
+  "decisions": [
+    "The fixed registry independently pins official CSV and manifest bytes.",
+    "Verify package-local artifacts, eight source manifests, eight MAIN ledgers and three TC/ABB position/literal ledgers.",
+    "Relocated official package folders can use evidence_root for pinned upstream evidence.",
+    "Fraction(k,E) is the exact severity authority. Floating-point operations reproduce frozen decimal spelling only.",
+    "Verify existing output against frozen original/literal splices without importing generation, inference or scoring."
+  ],
+  "methodology_deviations": [],
+  "remaining_blocked_issues": [],
+  "preexisting_untracked_files": [
+    "docs/c3_part2_schema_mapping.md"
+  ],
+  "new_task_files": [
+    "src/data/c3_part2_frozen.py",
+    "tests/test_c3_part2_frozen.py",
+    "results/c3/part2_frozen_reader_qa_20261116/validation_receipt.json"
+  ]
+}

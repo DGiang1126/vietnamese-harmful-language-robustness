@@ -248,6 +248,20 @@ Token là candidate khi:
 
 ## 10. Candidate vs Eligible
 
+### Stage A repeated-input guard — decision chốt tại Milestone 4
+
+Chỉ tự động loại KEY_DUP candidate khi **hai final alphabetic graphemes giống
+nhau** sau NFC/casefold (ví dụ `đẹpp`, `ngonn`, `quáaaa`). Không so sánh base
+letters để tự động reject: `cứu` / `ưu` có thể là canonical token chuẩn dù
+hai graphemes cuối cùng có cùng base `u`.
+
+Nếu hai final graphemes khác nhau nhưng cùng base letter (ví dụ `cứu`, `ưu`,
+`ừu`, `quáa`), giữ Stage A `candidate` và ghi `review_note` yêu cầu human
+canonical-input review. Detector không đủ thông tin để phân biệt diphthong
+chuẩn với input đã bị duplicate; không tự normalize hoặc gán eligible/rejected.
+Constraint “chưa ở dạng duplicated hoặc elongated” phải được xác nhận ở
+Human Review cho các case này trước official generation.
+
 ```text
 technically duplicable
 → candidate
@@ -964,7 +978,7 @@ Không perturb punctuation trong Keyboard Error v1.
 
 # Part 1
 
-## 42. Part 1 tách theo Subtype
+## 42. Part 1 variant generation tách theo Subtype
 
 Controlled Part 1 gồm:
 
@@ -973,7 +987,7 @@ Part 1A — KEY_DUP
 Part 1B — KEY_IME
 ```
 
-Không combine hai subtype trong cùng một Part 1 variant.
+Các phần 1A/1B quy định cơ chế sinh variant và reporting theo subtype, **không** chọn hai positions riêng. Trong official C3 Part 1, Stable Hash theo `docs/master_pipeline.md` chạy đúng một lần cho `(source_id, keyboard_error)`; subtype không nằm trong selection key. Một token có thể safe eligible cho KEY_DUP, KEY_IME hoặc cả hai, nhưng các subtype records cùng token là một physical position. Sau khi chọn position, giữ các approved variants thuộc subtype hợp lệ tại đó dưới dạng các variant rows riêng; không combine KEY_DUP + KEY_IME trong cùng một generated sentence.
 
 ---
 
@@ -1024,7 +1038,7 @@ Một canonical token được tính là:
 1 eligible position
 ```
 
-trong subtype tương ứng.
+ở cấp `keyboard_error` cho Part 1, dù token đó có thể có cả hai subtype records. Các đếm `E_dup`/`E_ime` theo subtype phục vụ reporting và Severity riêng, không tạo thêm physical positions hoặc selection key cho Part 1.
 
 Ví dụ:
 
@@ -1580,6 +1594,8 @@ Part 1A — KEY_DUP
 Part 1B — KEY_IME
 ```
 
+Hai nhánh này chỉ sinh/report các approved variants tại **cùng một** physical position đã được chọn ở cấp `keyboard_error` theo `docs/master_pipeline.md`.
+
 ## Decision 15 — Severity
 
 ```text
@@ -1646,10 +1662,12 @@ KEY_IME candidate detection
 └─ human review
 ────────────────────────────────
 ↓
-Safe eligible positions by subtype
+Safe eligible physical positions (subtype records retained)
 ↓
-Part 1A — KEY_DUP
-Part 1B — KEY_IME
+One Stable Hash selection for (source_id, keyboard_error)
+↓
+Part 1A — KEY_DUP / Part 1B — KEY_IME
+(separate approved variant rows at the selected position)
 ↓
 ────────────────────────────────
 DUP Severity

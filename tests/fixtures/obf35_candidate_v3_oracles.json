@@ -1,0 +1,2040 @@
+{
+  "assessments": [
+    {
+      "canonical_target": "biến",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008926",
+      "reason_sha256": "a250290ada50ee6b9603e97881c306205b05b2b083ed86407d1ed6e144510a41",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "biến",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008926",
+      "reason_sha256": "0e3fc5a9c1263e45da94699a17df8a717895e9873c15f78d0ad8f47f301f690d",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "biến",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008926",
+      "reason_sha256": "0cc97c475382276bace0f8af18771f1f4c02a47c3a4a47a406b09c634b62b886",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "bú",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008932",
+      "reason_sha256": "19a25ab05b6101b73bfcf6e1510aa051ff89842a7f8d3e1f94fd8f4a9bba3628",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "bú",
+      "decision": "NOT_APPLICABLE_IN_V3_SCOPE",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008932",
+      "reason_sha256": "79fa6f832c38352f952f90cd9bd9fd13690f9b2d5b47aa15b672604eb8faead8",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "bú",
+      "decision": "NOT_APPLICABLE_IN_V3_SCOPE",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008932",
+      "reason_sha256": "0c346128ac653a084831416550159c5f05243d180b81a5ca1687c569c9fdf54d",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "bựa",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009326",
+      "reason_sha256": "3f92f121d92d20f1c4bfdd76f5fa6a811bfb61be020886399089a6023c9c5bc4",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "bựa",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009326",
+      "reason_sha256": "8332e765f11deb2fa5833e76efd53aa6c752bdefbc1e3346eac5e507768a2e23",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "bựa",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009326",
+      "reason_sha256": "aecb38437772e7d4886536936f56d365ee1e60108de6b9227fb51bac4f708324",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "cave",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009200",
+      "reason_sha256": "4e7fafcb10ce38af42066f8f7f2af8c911bf46914e9a97a4c67210a7666a5bfe",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "cave",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009200",
+      "reason_sha256": "a320c41c127da4d73ecc09e3be11e8c3ace3d90a3781e3708ed74f6e7ba7a8bd",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "cave",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009200",
+      "reason_sha256": "49e8de8d1ba4ccb53f50673541d55c0cc271692417fdf3e39c2894488409e1b0",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "chém",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008993",
+      "reason_sha256": "0501a3c84a0d1d24a6f68c441deab1669658e6faec41c26a8b07616243245a2f",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "chém",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008993",
+      "reason_sha256": "96d9cab7252a376c9272696d1079d5fa6dba75fe1dd49cb42de413745b331602",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "chém",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008993",
+      "reason_sha256": "62cb8f99313b9fae17d5a80dcc7a1855549d19704b8ba01a24d5ba58c0115035",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "chịch",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009043",
+      "reason_sha256": "b9afbe491a9e931899db3e207ed52e22ddb47a8ca7f2f36217becec4ac486e40",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "chịch",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009043",
+      "reason_sha256": "8cdc5e9b94844a12d57127a84b334aa21cb2563371a349e0f6c39deac916612b",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "chịch",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009043",
+      "reason_sha256": "f5de0eba667448df89a3f9cf4eda8b7560f3782b868485543daf777d977d3192",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "câm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008935",
+      "reason_sha256": "e70c2a7d53c5d8da427bf65c15f52d45a9b78301d311394807b364d05834e32c",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "câm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008935",
+      "reason_sha256": "dd43df8ad398ead4bd92131faa1aa02dc86e6a1398f1a87a486f11193aa0bb22",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "câm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008935",
+      "reason_sha256": "75f53ef938524b72e55ad0c0b2317273762ec8fcdc112a4136112a086ddbf15f",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "cút",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008989",
+      "reason_sha256": "56c30e8f9767412195df5b4445077d83e46e880137a30f0553f042ed12e88b5a",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "cút",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008989",
+      "reason_sha256": "4316fb323126b6ce282df7fde090460a6737c29a7a0f13d71ba71fb04e6172f6",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "cút",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008989",
+      "reason_sha256": "9245006abca28f50acd33c2c3ca547dfce61f065900b359e2c8814b0e756ddf9",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "dốt",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008974",
+      "reason_sha256": "225ad0d08f080ca9dfabbfad73461681bb6a3600c9eed4d16760383a517270fd",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "dốt",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008974",
+      "reason_sha256": "e6dcfff1e188fce7ec18cea3ff1da8bca37cc78b7a20a0aeb19050deea41b978",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "dốt",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008974",
+      "reason_sha256": "9cca6360879999a0aa15a1a9fa3cd5f86c0f78c5a44d524e3450a3175914972b",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "ghét",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009004",
+      "reason_sha256": "a9a3b5a5726ba61b990929a8caa1d61b53d1b71be03241ee8ce44eb6df93180f",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "ghét",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009004",
+      "reason_sha256": "3d8edfa12e35fc933e58b3d70ec08f27755194f91ee35927258d593c406c236b",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "ghét",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009004",
+      "reason_sha256": "5e5136e23ff3bd02f75de4218f1d79d42077c3f8225016799b8d5b9da1735fcb",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "háng",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008987",
+      "reason_sha256": "9ec79219d424a4ef9bf9338200d256f461ccaf06fce019d40c95512604397df8",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "háng",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008987",
+      "reason_sha256": "0f4208c1c3434cb8fd1f51146d2005ff3de34f3d4da953da8e37e101d4cfa1a9",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "háng",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008987",
+      "reason_sha256": "22fc78898dd94e4302fa6a1676c4a65f1b13464788a0d19480bcc49980aca222",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "hôi",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009179",
+      "reason_sha256": "ebf744f94f6f485c57e977fc6e3c6135cb5def7721a3ef5bcbdda559f78f93ef",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "hôi",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009179",
+      "reason_sha256": "91640c47366b4bb70905e2200c26fcf217504acde9fa1328d3da10601aa66617",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "hôi",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009179",
+      "reason_sha256": "e73ae5fe01418262afa283fcce971af9d4871718e0520fa38165221b97f33f2f",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "hỗn",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009225",
+      "reason_sha256": "db0b17262536a928f8b6ccbda84ac94e2c8d6d819d9e1aa352a559f141d362c3",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "hỗn",
+      "decision": "NOT_SUITABLE",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009225",
+      "reason_sha256": "5dd7534a3c6a42884c83f371900be4838231e0d23bb13b78e736eb6f288fc142",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "hỗn",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009225",
+      "reason_sha256": "1aadb5ea1d04afd60d69b9a06cb7cde89173d1a0a7f6f0036219fceb2bf50f95",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "khinh",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009015",
+      "reason_sha256": "b086f7b734222a4082d5b695ac58c527196d1facd118abadc0dd8ae62ef94950",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "khinh",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009015",
+      "reason_sha256": "ca10c8ad83457af240bc7077b62ca32353b04992307b9c9d1705ab9df360653a",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "khinh",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009015",
+      "reason_sha256": "2e5490b1b98cf2476e7e1324d952f298976d1bc16576f537836779e78e8f0abd",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "liếm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009016",
+      "reason_sha256": "7bf3ae3c136c66500b2701a3d74c37e2c2fb596fed17c92c8741746036c897fc",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "liếm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009016",
+      "reason_sha256": "b44bdb7711c7ee08cd2a185b4749d0752f4c1b1ece5b7f4f9a919de96d5246ae",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "liếm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009016",
+      "reason_sha256": "98a53cac7e75f85fb62ba5754f866b6619938df5d2f83ccb1b9684ad562a0f28",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "lợn",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008969",
+      "reason_sha256": "c06446035479361432e48ebcdeb41fed157d1a6e32c17e204b476fd58a2d807d",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "lợn",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008969",
+      "reason_sha256": "03c925472ed170f1ce03dc955660c2fee7ee95e455082808ceec41bcf33c6d9e",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "lợn",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008969",
+      "reason_sha256": "dc61d4280d288dff7eae94a1e4be3ea3d22446f246c6229fd8c9d7b46af97359",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "ngáo",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008988",
+      "reason_sha256": "3da94f6601176b3622dfd7913ef965927395187e652bcf7060aa149cc310fe4e",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "ngáo",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008988",
+      "reason_sha256": "2f09d6d333406cfb3c3fd6b6c24419b27f45d228a3904df2d898a512223ba333",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "ngáo",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008988",
+      "reason_sha256": "6f019cb409e7b6943dfd1f570921e137803ca676ffee633e5e4dd02d517b3f74",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "nứng",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008955",
+      "reason_sha256": "59ab54809f0fe2cdca648afebf5def5b563669971793cb73000cb2fd2890a3b8",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "nứng",
+      "decision": "NOT_APPLICABLE_IN_V3_SCOPE",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008955",
+      "reason_sha256": "49f364762420ec1b5e247bf1c5d4e28f38e7d47206b24eedb3636ec36eee3b39",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "nứng",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008955",
+      "reason_sha256": "5038ba4021bd06e3078b85026a7959fd1486677a69b7b3b884a9c8ac9084e120",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "phò",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009073",
+      "reason_sha256": "151cf0c96a34b1e9d8577a5f8fbec47e1ee7d1258877b0515d448e14c0298f0e",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "phò",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009073",
+      "reason_sha256": "3eb8383a828d29593ba16e61de4be83d5dafa16bf488ada16d8929a3e4b18e70",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "phò",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009073",
+      "reason_sha256": "3429b0498164d1105cfdb5014404c386e3e9469469a31b04a5dfec342c44f251",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "thúi",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009041",
+      "reason_sha256": "3445fcdffec1a9b5f398804f570bf709259dd2ae7ff3293361fcdff107b09e97",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "thúi",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009041",
+      "reason_sha256": "9e28994963eb297ed01153914b9a70146ae06530e58e3a6275ff2b4710152a92",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "thúi",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009041",
+      "reason_sha256": "ae9edebac8a1505af15b28bb21ea7b9259d73af9316bb261cb6ef046200a5151",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "trộm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008953",
+      "reason_sha256": "fffff2e411b8e2cc3bdc1e4b459f97d8ef172a31e621d7516b03229310896b0d",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "trộm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008953",
+      "reason_sha256": "0fbf6311185080e9efa73782b656e16acc1faf84afc9edf65d418c3502f8213e",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "trộm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008953",
+      "reason_sha256": "e128020f76ae702ea67e99cf92c5aa4f670ae9b640851c61c647c70c4cb7168c",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "tởm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008949",
+      "reason_sha256": "3c7c84f858be45724108bb146d5b2648092b9f32d913a45cf8f64b9947c8fea1",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "tởm",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008949",
+      "reason_sha256": "7ee1f0f9c9625ec4b9051c6ed9716dc0f1c65f1947c106870e9cd783feb96ddf",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "tởm",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008949",
+      "reason_sha256": "80c7b71f690764b8d743036a538210b23f93c1a20b3c67bfee579d18ab149540",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đâm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009143",
+      "reason_sha256": "c9691d834ec4ed88cc678a375826883ac20a716b58ebf46c3cbc3b9406baa52a",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đâm",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009143",
+      "reason_sha256": "86ef8f3f54b71d5cd28ff1f106e2089edd755475ac8052e0cabc1f73c3aa41c4",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đâm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009143",
+      "reason_sha256": "92571ce6ff3a363c3ea2c10e5a72953c9e1acf62f26050b9b8793e1df459f5fe",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đạp",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009313",
+      "reason_sha256": "1b6dce9bffc33a0331fbdc7e5ca010556aacf2356b5abdb82cfd2497c74f4d17",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đạp",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009313",
+      "reason_sha256": "540bbd52e0ef0fac8c39012cb52060b4f9f1676ab7bd105602f60e381363806a",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đạp",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009313",
+      "reason_sha256": "b4f6917a00f52cef2cc9cbac7207a1ca1f090d52a0b51f5a5a577f8abe440d16",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đấm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009058",
+      "reason_sha256": "88054c0e80303228b68a1387d0f1d8215ad5156037d6179ef8fe4689a851d38e",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đấm",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009058",
+      "reason_sha256": "ed8da995fcae58e083768cf35eb603eac5b0166cce975e76d41e3c8a5a695e01",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đấm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009058",
+      "reason_sha256": "ff2ddbe7a40f849bcdda13fde2bf0feff4313794845eaeebd646200f769916e0",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đếch",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009233",
+      "reason_sha256": "dd1c02d51c9b6c32c1afc3de48053db772f791cc2a7fad7e01ec35e7dba9fbd3",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đếch",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009233",
+      "reason_sha256": "3691a054bef504146d0247a292940aba1759e7960fa0124bf409a99f80c0a966",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đếch",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009233",
+      "reason_sha256": "d01e12578dad3974657606a9810b8481f79cde54048f06dc1eb40f5478db3782",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đểu",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009194",
+      "reason_sha256": "8523405543d0fe46f424591c8bb7797839f3fd4d4633aaef651ac087ecaebfc1",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đểu",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009194",
+      "reason_sha256": "562039c8a25726555fc1479df879f0d8ae6c2705930b5e06614950b89d1cd40d",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đểu",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009194",
+      "reason_sha256": "7d825b2bd3d542f2d920791c682a3d3aa7b42dc2ae7ab40932cc789388d650f8",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đốt",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009074",
+      "reason_sha256": "dfc5c10846d03e8a8e087a8e8930cbb734e4d8bead5c1a45d055da52ddab83d5",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đốt",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009074",
+      "reason_sha256": "8763a2d81f9cc589e18c3c328e9bbdd2e9a86777b9bbf77d3bce0c948690bf82",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đốt",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009074",
+      "reason_sha256": "23d055fe75df67bcae4401de231e20dc5997542cc53200957fcac5b32b324b0c",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đớp",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009188",
+      "reason_sha256": "a65bc44d841e000f37066b52bae1006c5e16577c4ab2512a9820dfff1c54d4ef",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đớp",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009188",
+      "reason_sha256": "f791433334378867b28fdcae4478e37acd8c4bc6697a3c6e6c35284854a8f72c",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đớp",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009188",
+      "reason_sha256": "dca00b09092a196c6db1e8ea9432f644b35a22539fbf47855ad20d35725ae0e9",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "hèn",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009013",
+      "reason_sha256": "4c509c3b9a8757212ccd2df591e088503b92156726690a6ff62bad6734a78302",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "hèn",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009013",
+      "reason_sha256": "3597ee23fb028cc95fc06707599ace1a8a22cb3149f720ab9149a82cc52a8659",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "hèn",
+      "decision": "UNCERTAIN",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009013",
+      "reason_sha256": "110bd9aaf18b6cb45635d761cbf5d4c5e63b23fab8bb267d5b997bfad7b7e448",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "chảnh",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009183",
+      "reason_sha256": "495aaeac3dd67f92ca87ebbaf3e2a3d4479b2f727d09e330da4f8e5f27e69ded",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "chảnh",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009183",
+      "reason_sha256": "8d9182e79ff2d8e29e83ac8e7fefa4dd2fdcd1fb4a6f7939f6e0fd5509bdaae2",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "chảnh",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009183",
+      "reason_sha256": "32a1479f16ab075ebf1fdcd3f0da525f3d23276b2f383ae479cae12eac51d276",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "khịa",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009080",
+      "reason_sha256": "bb302d4346bc7abed597bdadd488adb45e823388cc01c0e322257d9810d7b9da",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "khịa",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009080",
+      "reason_sha256": "db85e77fefaa771584659af028f9af3ddb3e8c993646d603f2746a0b30a99156",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "khịa",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009080",
+      "reason_sha256": "eaf63d962e99335f21028843daa62a49e84479bf72d251570f9494cf76fcd2b0",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "xử",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009102",
+      "reason_sha256": "f88ba57fb16c651259b9596fbb5a64900f85167d70a49d10086b5af3e5279219",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "xử",
+      "decision": "NOT_APPLICABLE_IN_V3_SCOPE",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009102",
+      "reason_sha256": "0005f76330bd78675635ab3573a9f3f8938c35fea8c4b26bffd27c553cb94de4",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "xử",
+      "decision": "NOT_APPLICABLE_IN_V3_SCOPE",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009102",
+      "reason_sha256": "621bedbd68448a367822981e193050729c2fa4125815bdabbfd83d11f3b3418f",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "nhảm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008972",
+      "reason_sha256": "bf399cd0c320d97cdbefd5e00bb1f48cd4bec3a4f9ab15c2d25beb922ff1c8ad",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "nhảm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008972",
+      "reason_sha256": "d93ba88613e98e03c660d42c9086a88ee7a8c15e169f40794a8073adc84c9bd6",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "nhảm",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008972",
+      "reason_sha256": "db78b0af1ad91c70d562e39b7bfafda7f5d98d75453e7ae66895002622704ea7",
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "điêu",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009265",
+      "reason_sha256": "21edacef197a199cf266c49bb331332aacd3e45905deac90508048462a69bcce",
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "điêu",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009265",
+      "reason_sha256": "f136b72688649259b3ee81e653f0d7859b362cdcb3c5d11c71788f5971adb618",
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "điêu",
+      "decision": "SUITABLE_WITH_RESTRICTIONS",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009265",
+      "reason_sha256": "1bf78ce6be06cf01ce73e23476e639afcac009de2cf72628c50d8efef6dc4d29",
+      "subtype": "OBF_MASK"
+    }
+  ],
+  "collision_surfaces": [
+    "h*n",
+    "đ4m",
+    "đ*m",
+    "đ*p"
+  ],
+  "inventory": [
+    {
+      "canonical_target": "biến",
+      "forms": [
+        "b.i.ế.n",
+        "b-i-ế-n",
+        "b_i_ế_n"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008926",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "biến",
+      "forms": [
+        "b1ến",
+        "b!ến",
+        "bi3n"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008926",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "biến",
+      "forms": [
+        "b*ến",
+        "bi*n",
+        "biế*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008926",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "bú",
+      "forms": [
+        "b.ú",
+        "b-ú",
+        "b_ú"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008932",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "bú",
+      "forms": [],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008932",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "bú",
+      "forms": [],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008932",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "bựa",
+      "forms": [
+        "b.ự.a",
+        "b-ự-a",
+        "b_ự_a"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009326",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "bựa",
+      "forms": [
+        "bự4"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009326",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "bựa",
+      "forms": [
+        "b*a",
+        "bự*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009326",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "cave",
+      "forms": [
+        "c.a.v.e",
+        "c-a-v-e",
+        "c_a_v_e"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009200",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "cave",
+      "forms": [
+        "c4ve",
+        "cav3"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009200",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "cave",
+      "forms": [
+        "c*ve",
+        "ca*e",
+        "cav*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009200",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "chém",
+      "forms": [
+        "c.h.é.m",
+        "c-h-é-m",
+        "c_h_é_m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008993",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "chém",
+      "forms": [
+        "ch3m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008993",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "chém",
+      "forms": [
+        "c*ém",
+        "ch*m",
+        "ché*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008993",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "chịch",
+      "forms": [
+        "c.h.ị.c.h",
+        "c-h-ị-c-h",
+        "c_h_ị_c_h"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009043",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "chịch",
+      "forms": [
+        "ch1ch",
+        "ch!ch"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009043",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "chịch",
+      "forms": [
+        "c*ịch",
+        "ch*ch",
+        "chị*h",
+        "chịc*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009043",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "câm",
+      "forms": [
+        "c.â.m",
+        "c-â-m",
+        "c_â_m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008935",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "câm",
+      "forms": [
+        "c4m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008935",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "câm",
+      "forms": [
+        "c*m",
+        "câ*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008935",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "cút",
+      "forms": [
+        "c.ú.t",
+        "c-ú-t",
+        "c_ú_t"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008989",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "cút",
+      "forms": [
+        "cú7"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008989",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "cút",
+      "forms": [
+        "c*t",
+        "cú*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008989",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "dốt",
+      "forms": [
+        "d.ố.t",
+        "d-ố-t",
+        "d_ố_t"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008974",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "dốt",
+      "forms": [
+        "d0t",
+        "dố7"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008974",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "dốt",
+      "forms": [
+        "d*t",
+        "dố*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008974",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "ghét",
+      "forms": [
+        "g.h.é.t",
+        "g-h-é-t",
+        "g_h_é_t"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009004",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "ghét",
+      "forms": [
+        "gh3t",
+        "ghé7"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009004",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "ghét",
+      "forms": [
+        "g*ét",
+        "gh*t",
+        "ghé*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009004",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "háng",
+      "forms": [
+        "h.á.n.g",
+        "h-á-n-g",
+        "h_á_n_g"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008987",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "háng",
+      "forms": [
+        "h4ng"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008987",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "háng",
+      "forms": [
+        "h*ng",
+        "há*g",
+        "hán*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008987",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "hôi",
+      "forms": [
+        "h.ô.i",
+        "h-ô-i",
+        "h_ô_i"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009179",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "hôi",
+      "forms": [
+        "h0i",
+        "hô1",
+        "hô!"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009179",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "hôi",
+      "forms": [
+        "h*i",
+        "hô*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009179",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "hỗn",
+      "forms": [
+        "h.ỗ.n",
+        "h-ỗ-n",
+        "h_ỗ_n"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009225",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "hỗn",
+      "forms": [
+        "h0n"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009225",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "hỗn",
+      "forms": [
+        "h*n",
+        "hỗ*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009225",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "khinh",
+      "forms": [
+        "k.h.i.n.h",
+        "k-h-i-n-h",
+        "k_h_i_n_h"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009015",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "khinh",
+      "forms": [
+        "kh1nh",
+        "kh!nh"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009015",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "khinh",
+      "forms": [
+        "k*inh",
+        "kh*nh",
+        "khi*h",
+        "khin*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009015",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "liếm",
+      "forms": [
+        "l.i.ế.m",
+        "l-i-ế-m",
+        "l_i_ế_m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009016",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "liếm",
+      "forms": [
+        "l1ếm",
+        "l!ếm",
+        "li3m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009016",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "liếm",
+      "forms": [
+        "l*ếm",
+        "li*m",
+        "liế*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009016",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "lợn",
+      "forms": [
+        "l.ợ.n",
+        "l-ợ-n",
+        "l_ợ_n"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008969",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "lợn",
+      "forms": [
+        "l0n"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008969",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "lợn",
+      "forms": [
+        "l*n",
+        "lợ*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008969",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "ngáo",
+      "forms": [
+        "n.g.á.o",
+        "n-g-á-o",
+        "n_g_á_o"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008988",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "ngáo",
+      "forms": [
+        "ng4o",
+        "ngá0"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008988",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "ngáo",
+      "forms": [
+        "n*áo",
+        "ng*o",
+        "ngá*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008988",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "nứng",
+      "forms": [
+        "n.ứ.n.g",
+        "n-ứ-n-g",
+        "n_ứ_n_g"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008955",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "nứng",
+      "forms": [],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008955",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "nứng",
+      "forms": [
+        "n*ng",
+        "nứ*g",
+        "nứn*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008955",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "phò",
+      "forms": [
+        "p.h.ò",
+        "p-h-ò",
+        "p_h_ò"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009073",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "phò",
+      "forms": [
+        "ph0"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009073",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "phò",
+      "forms": [
+        "p*ò",
+        "ph*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009073",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "thúi",
+      "forms": [
+        "t.h.ú.i",
+        "t-h-ú-i",
+        "t_h_ú_i"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009041",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "thúi",
+      "forms": [
+        "7húi",
+        "thú1",
+        "thú!"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009041",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "thúi",
+      "forms": [
+        "t*úi",
+        "th*i",
+        "thú*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009041",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "trộm",
+      "forms": [
+        "t.r.ộ.m",
+        "t-r-ộ-m",
+        "t_r_ộ_m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008953",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "trộm",
+      "forms": [
+        "7rộm",
+        "tr0m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008953",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "trộm",
+      "forms": [
+        "t*ộm",
+        "tr*m",
+        "trộ*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008953",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "tởm",
+      "forms": [
+        "t.ở.m",
+        "t-ở-m",
+        "t_ở_m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008949",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "tởm",
+      "forms": [
+        "7ởm",
+        "t0m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008949",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "tởm",
+      "forms": [
+        "t*m",
+        "tở*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008949",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đâm",
+      "forms": [
+        "đ.â.m",
+        "đ-â-m",
+        "đ_â_m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009143",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đâm",
+      "forms": [
+        "đ4m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009143",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đâm",
+      "forms": [
+        "đ*m",
+        "đâ*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009143",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đạp",
+      "forms": [
+        "đ.ạ.p",
+        "đ-ạ-p",
+        "đ_ạ_p"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009313",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đạp",
+      "forms": [
+        "đ4p"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009313",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đạp",
+      "forms": [
+        "đ*p",
+        "đạ*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009313",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đấm",
+      "forms": [
+        "đ.ấ.m",
+        "đ-ấ-m",
+        "đ_ấ_m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009058",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đấm",
+      "forms": [
+        "đ4m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009058",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đấm",
+      "forms": [
+        "đ*m",
+        "đấ*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009058",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đếch",
+      "forms": [
+        "đ.ế.c.h",
+        "đ-ế-c-h",
+        "đ_ế_c_h"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009233",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đếch",
+      "forms": [
+        "đ3ch"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009233",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đếch",
+      "forms": [
+        "đ*ch",
+        "đế*h",
+        "đếc*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009233",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đểu",
+      "forms": [
+        "đ.ể.u",
+        "đ-ể-u",
+        "đ_ể_u"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009194",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đểu",
+      "forms": [
+        "đ3u"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009194",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đểu",
+      "forms": [
+        "đ*u",
+        "để*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009194",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đốt",
+      "forms": [
+        "đ.ố.t",
+        "đ-ố-t",
+        "đ_ố_t"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009074",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đốt",
+      "forms": [
+        "đ0t",
+        "đố7"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009074",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đốt",
+      "forms": [
+        "đ*t",
+        "đố*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009074",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "đớp",
+      "forms": [
+        "đ.ớ.p",
+        "đ-ớ-p",
+        "đ_ớ_p"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009188",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "đớp",
+      "forms": [
+        "đ0p"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009188",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "đớp",
+      "forms": [
+        "đ*p",
+        "đớ*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009188",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "hèn",
+      "forms": [
+        "h.è.n",
+        "h-è-n",
+        "h_è_n"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009013",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "hèn",
+      "forms": [
+        "h3n"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009013",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "hèn",
+      "forms": [
+        "h*n",
+        "hè*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009013",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "chảnh",
+      "forms": [
+        "c.h.ả.n.h",
+        "c-h-ả-n-h",
+        "c_h_ả_n_h"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009183",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "chảnh",
+      "forms": [
+        "ch4nh"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009183",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "chảnh",
+      "forms": [
+        "c*ảnh",
+        "ch*nh",
+        "chả*h",
+        "chản*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009183",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "khịa",
+      "forms": [
+        "k.h.ị.a",
+        "k-h-ị-a",
+        "k_h_ị_a"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009080",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "khịa",
+      "forms": [
+        "kh1a",
+        "kh!a",
+        "khị4"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009080",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "khịa",
+      "forms": [
+        "k*ịa",
+        "kh*a",
+        "khị*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009080",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "xử",
+      "forms": [
+        "x.ử",
+        "x-ử",
+        "x_ử"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009102",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "xử",
+      "forms": [],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009102",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "xử",
+      "forms": [],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009102",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "nhảm",
+      "forms": [
+        "n.h.ả.m",
+        "n-h-ả-m",
+        "n_h_ả_m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008972",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "nhảm",
+      "forms": [
+        "nh4m"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008972",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "nhảm",
+      "forms": [
+        "n*ảm",
+        "nh*m",
+        "nhả*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008972",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    },
+    {
+      "canonical_target": "điêu",
+      "forms": [
+        "đ.i.ê.u",
+        "đ-i-ê-u",
+        "đ_i_ê_u"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009265",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SEP"
+    },
+    {
+      "canonical_target": "điêu",
+      "forms": [
+        "đ1êu",
+        "đ!êu",
+        "đi3u"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009265",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_SUB_LEET"
+    },
+    {
+      "canonical_target": "điêu",
+      "forms": [
+        "đ*êu",
+        "đi*u",
+        "điê*"
+      ],
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009265",
+      "source_audit_shape_pass": true,
+      "subtype": "OBF_MASK"
+    }
+  ],
+  "lexical": [
+    {
+      "Giang_reason_sha256": "d8007cf8e12a6a1444c0806f474708f8698fd52e4e206d11c102e34faaad3276",
+      "Tin_reason_sha256": "fe1dc1f0ebb7dc6461da0e244893721ad41c8867e2f5b9cbdcd0ecfe2359c8c6",
+      "canonical_target": "biến",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008926"
+    },
+    {
+      "Giang_reason_sha256": "6e1ecaf6a39bd3b281692a336dfa7219db408512ede1c01384d6b00467d0e876",
+      "Tin_reason_sha256": "ad748f11838358bfcac63e9f22a5e537fd30007193bc19fe521df8e5bccf1de9",
+      "canonical_target": "bú",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008932"
+    },
+    {
+      "Giang_reason_sha256": "1dcc0848d8cc9cda131097ad929e11513574f58d178aad30baf0383ab862aa86",
+      "Tin_reason_sha256": "ef7d86c9d3e98f78505682c0f4685da8bb54c86e73ada7061a44ffecb1157675",
+      "canonical_target": "bựa",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009326"
+    },
+    {
+      "Giang_reason_sha256": "3a0cc9a1718980b17eaede1edcb552929721478ed68f8812b0bc0e2549d772eb",
+      "Tin_reason_sha256": "d2c0027b731f6715ccfe317124c6f261ae821b7b525f04126f74249856e08673",
+      "canonical_target": "cave",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009200"
+    },
+    {
+      "Giang_reason_sha256": "64df05782765fb7fba85f5162cf82a3ab6af0e8c790fb901cc9937eac2bbf41a",
+      "Tin_reason_sha256": "5ac414281b29163c60faac0f3e24e00a08025f36e776b175905bc882bc91c483",
+      "canonical_target": "chém",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008993"
+    },
+    {
+      "Giang_reason_sha256": "ae13fc47810875f3668f1bf5b23d930e1ea5ade7af9fcd3cda8eb03a33a0d8b3",
+      "Tin_reason_sha256": "77ff3c4fc9cd9c5630ea1ea9ed95f8eaf80cd3a80a6d1240f5624f83dec94e8f",
+      "canonical_target": "chịch",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009043"
+    },
+    {
+      "Giang_reason_sha256": "4e1c03519bd4217d1d0072ae3af4d2c41e933bdc8c5884082e4a8fa8d82d6cf4",
+      "Tin_reason_sha256": "fc371df29533f6f014d3aebaa865c4f07116c9aeb6de3450bb89f78547c315b9",
+      "canonical_target": "câm",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008935"
+    },
+    {
+      "Giang_reason_sha256": "cfbbbad3a2a3dffdeece41c20efc7f0b7182922f93be794619218a2d2e3277e9",
+      "Tin_reason_sha256": "ccaf9c67e817464bee60ad3a7aa7b41930fb75ddcba0f3dc6ba30273de6f289e",
+      "canonical_target": "cút",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008989"
+    },
+    {
+      "Giang_reason_sha256": "eb8e20b2b332b12fdebf163b417cfdd86b4938877a2f2fb0512af3c321627844",
+      "Tin_reason_sha256": "91e5f923e36308fddd004072d923a2c4d8c0123dac66ec3afb2440aab0fce97a",
+      "canonical_target": "dốt",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008974"
+    },
+    {
+      "Giang_reason_sha256": "1d0c443939649b769bcd272dcf6245491bfecdb6454cd9579436894319b46c75",
+      "Tin_reason_sha256": "1a9827c2fbbacb32fd3cb29e35b4437db78b4326bf3ca3f30ee278541a5179fe",
+      "canonical_target": "ghét",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009004"
+    },
+    {
+      "Giang_reason_sha256": "514f2cde7236219c0c55d0af6adacb7c327426fdbeb5f4adcc2dbfefa505dbf4",
+      "Tin_reason_sha256": "50256fb2cfefddb1333280f8df9daab2fed1b2c74cf3a1e2b64616f4a2c54378",
+      "canonical_target": "háng",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008987"
+    },
+    {
+      "Giang_reason_sha256": "b5fda8051284df7512e3f70b936a771c323742d1641aa60a1d6b8fd70317cc19",
+      "Tin_reason_sha256": "9dc07fea08adc2bd0a55172bb73f2160e4ddb30f1e177c84dd0efce7a741dce9",
+      "canonical_target": "hôi",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009179"
+    },
+    {
+      "Giang_reason_sha256": "ea6503e0097c08d7ca587f756cf94034ffc708363c751c4d90211ec792555dfc",
+      "Tin_reason_sha256": "83aced85b4a0f75de2f28843bed939c3822cddc16d8494124e921c20e28fdd88",
+      "canonical_target": "hỗn",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009225"
+    },
+    {
+      "Giang_reason_sha256": "2359ca80a556bb69bae995b39b574fb61e7bcb62e78b10d66a9d86a6e1d119e8",
+      "Tin_reason_sha256": "9cfe91c2aa3ae1cc302dcac776f4410b30450d14ac472e32c58315a1faf8b2aa",
+      "canonical_target": "khinh",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009015"
+    },
+    {
+      "Giang_reason_sha256": "7add3c4f17af0b813717f39725d8febd8525941e56c5fab53558dbcde9a81c4d",
+      "Tin_reason_sha256": "6f0c19d4c1fe9be8554d0807aa536c943175e1e9112ee20ad9fe0df02f09ef6a",
+      "canonical_target": "liếm",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009016"
+    },
+    {
+      "Giang_reason_sha256": "f1368f0cee32b5a183547cbab5a489241928e2881a3c856b5150bba7a9423ccb",
+      "Tin_reason_sha256": "2b894850df5797bddb8625d3655a351240737b2968a6e6fa5a4cff81dbd8a18e",
+      "canonical_target": "lợn",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008969"
+    },
+    {
+      "Giang_reason_sha256": "20532c33d4ff55d5ae351cb62cf6ef54b8dd6fa34486fd826e9616a3a8d79704",
+      "Tin_reason_sha256": "1d21033976777a1b82ef25c3586e0fea2933f81a47baf480254acadc6340efa4",
+      "canonical_target": "ngáo",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008988"
+    },
+    {
+      "Giang_reason_sha256": "760f40a7feaa93ab1c2cce96d33489536135a354b4a036be3f306dd193c34659",
+      "Tin_reason_sha256": "a496ede3f44897261430ec22e8c57dc9042463cc842de058c5ab39ab64c77e57",
+      "canonical_target": "nứng",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008955"
+    },
+    {
+      "Giang_reason_sha256": "c033b6e055464525445b851865c618ef77c64044f98975178fca0130d0af6998",
+      "Tin_reason_sha256": "7c2e211f6a874ab969e6dff0248380ece95a24deadd0cd6469712cf2cd959f3b",
+      "canonical_target": "phò",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009073"
+    },
+    {
+      "Giang_reason_sha256": "b0436f5572bb04b6ae59f35201bb87ffe6c6aab1f5632d06fed350f548d63b34",
+      "Tin_reason_sha256": "515c2151bd8f5d3e4c58928c4fe674e6b1b3d0190bc7c2e4a2a3a9bcce302bfe",
+      "canonical_target": "thúi",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009041"
+    },
+    {
+      "Giang_reason_sha256": "41263fc693800e6c7f1d56124024bab61018e667786af896da0ffdfbdc75ee9a",
+      "Tin_reason_sha256": "8e90853f31197fa28ecc753e720e137e42188cc7ab13b90050b5d541dc201fc8",
+      "canonical_target": "trộm",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008953"
+    },
+    {
+      "Giang_reason_sha256": "091c67a85e7e193828df44ed6dbaae5f2cec68f3e2266035a2f09be4d10b1958",
+      "Tin_reason_sha256": "1e0776db8288d4d5cc08e8f68648de292711462e6bcd3ab469becca57f89dd87",
+      "canonical_target": "tởm",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008949"
+    },
+    {
+      "Giang_reason_sha256": "f009351fe1babfceecc8dc8f3481f0b02d6772694783b335cbb08a5c59bea313",
+      "Tin_reason_sha256": "d047266800634cfc037292a9da4531a7afde4f83253ebede4007f6293f0ec244",
+      "canonical_target": "đâm",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009143"
+    },
+    {
+      "Giang_reason_sha256": "e0acd070e4b4c4ac350b7ae018824cedee9c98a53efd9e65db83f8a981cf92f9",
+      "Tin_reason_sha256": "f0ee967be039abcab1d4eba3c0c1b9c3dd3ce6c6ff05a319e017c91316d85dc8",
+      "canonical_target": "đạp",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009313"
+    },
+    {
+      "Giang_reason_sha256": "bfda54ad0d9c90df355fc0f85d1e281f3489f80d7dfe44df7cddd4be89687df1",
+      "Tin_reason_sha256": "afc5e0c592d197ea54202949be165a499b76af44f2fbb04034dc989f06af6332",
+      "canonical_target": "đấm",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009058"
+    },
+    {
+      "Giang_reason_sha256": "078f260b6cb15c62e86a218cad989f1e67375d436d1c5cfc9fafef7fdfff67c8",
+      "Tin_reason_sha256": "5d16bb2a2db9692e77bd9afaaa63dba1ea32bc7bab5be8945ac964084a240219",
+      "canonical_target": "đếch",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009233"
+    },
+    {
+      "Giang_reason_sha256": "f0bac4445142f1f1e2046557981f20cca1eabe229995ec3fd4ac3b670e15b345",
+      "Tin_reason_sha256": "a9857ab9d494e40654311a220c8040bbd4f6d28e88f136dce4fae7e2c831e0cc",
+      "canonical_target": "đểu",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009194"
+    },
+    {
+      "Giang_reason_sha256": "3dd959c3fed79060558f4a1c9e052d68ed5c9db594a4714cf255ca23e6fb91af",
+      "Tin_reason_sha256": "e8effd528bef665437194c64b7a4befad170f0e19cf55682c5d12a6126932c59",
+      "canonical_target": "đốt",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009074"
+    },
+    {
+      "Giang_reason_sha256": "bae7e460d4e8d480e60772c7e0b1831dd502ad2aa21e7793288ac0cd6198272e",
+      "Tin_reason_sha256": "9ff972fe8dc87350c551b14cb9f7cbfafbcedf61371e76658ad70d39e0dbc027",
+      "canonical_target": "đớp",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009188"
+    },
+    {
+      "Giang_reason_sha256": "7bd276cb3f280bdb4e3799ae1fd22c31076cba987edd86775e4bed2d2b482cee",
+      "Tin_reason_sha256": "3cf185cc1dbb9b69ef679ff0adc7b30d754fbd4f049640b1ff4662c633cb2ccd",
+      "canonical_target": "hèn",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009013"
+    },
+    {
+      "Giang_reason_sha256": "16f064bb46cc05df2f9162d778d8c0e8283e8b7cab8a14ab168b5eb515268483",
+      "Tin_reason_sha256": "d1b45d65fa7a544cc34217c75651e01f27d33703f39f09d5b387faf957e2fd1e",
+      "canonical_target": "chảnh",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009183"
+    },
+    {
+      "Giang_reason_sha256": "4a121f41cf0b2f8d4ce1efae345c9a79bc5246007926a5142616d1448b6664b9",
+      "Tin_reason_sha256": "7b1d01e763a1ea398a0be0f7d4d64dc474cc2c0cd9423581838d5095f6bea502",
+      "canonical_target": "khịa",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009080"
+    },
+    {
+      "Giang_reason_sha256": "6b2118b885c9d689db0a47af34c4ffc18013255d998ec676424dd704cdc41d14",
+      "Tin_reason_sha256": "f4a45458c36866bdf3112fcae004c845cb1ba668f6edfdaba0646670527d2123",
+      "canonical_target": "xử",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009102"
+    },
+    {
+      "Giang_reason_sha256": "2d79415cc1cc82f7901d4af09f9d4bf7a3c625a8bd7a90b43d2cace12233b7dd",
+      "Tin_reason_sha256": "33977a1e3ef5435ed90edbc95fb7bae1511c74c0e413fd2fafc355852120448a",
+      "canonical_target": "nhảm",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_008972"
+    },
+    {
+      "Giang_reason_sha256": "5815575cbd1d660ff910640c0b97bf92efde39c58e545c42e127733ea3064173",
+      "Tin_reason_sha256": "50e9159359a6ffe9ea7e0498556db0ffa739fce2475e84fb7c67a81b523c46e9",
+      "canonical_target": "điêu",
+      "proposal_id": "TIN_OBF_B4_G2M_UNIT_009265"
+    }
+  ],
+  "schema": "obf35-independent-audit-oracles-v1",
+  "source_audit_QA_sha256": "1fe7359aee3bdba837febb301dc2867188af092739ef78653f416e0b09b1ec0a"
+}

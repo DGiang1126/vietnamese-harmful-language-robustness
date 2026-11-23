@@ -1,0 +1,33 @@
+version: "v1"
+status: "frozen"
+phenomenon: "Obfuscation"
+subtype: "OBF_SUB_LEET"
+
+# Mapping level: character / base Latin letter, not lexical word pairs.
+# Review source: data/interim/leet_char_mapping_review.xlsx
+# Reviewer: Đỗ Đông Giang
+# Review date: 2026-09-27
+# The workbook retains the detailed evidence and human-review audit trail.
+# Any future expansion requires a new review/version decision.
+#
+# Operator policy: derive the base Latin letter of a Vietnamese accented
+# grapheme, look up the approved mapping, and replace the whole original
+# grapheme directly. For example, ế has base e and may be replaced by 3.
+# Base-letter normalization is for lookup only, not a separate transformation:
+# ế -> 3 is one substitution, not ế -> e followed by e -> 3.
+# Do not double-count this operation as Missing Diacritics.
+# Only base-letter mappings are frozen below; do not expand accented variants.
+symbol_mappings:
+  a:
+    - "4"
+  e:
+    - "3"
+  i:
+    - "1"
+    - "!"
+  o:
+    - "0"
+  s:
+    - "5"
+  t:
+    - "7"
