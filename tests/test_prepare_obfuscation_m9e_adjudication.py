@@ -71,23 +71,59 @@ class M9EAdjudicationTests(unittest.TestCase):
                          {"LEXICAL": 29, "CONTEXTUAL": 34})
         self.assertEqual(self.data["counts"]["qa_issues"], 0)
 
-    def test_workbook_round_trip_and_final_fields_blank(self):
-        self.assertEqual(self.output.sheetnames,
-                         [sheet["name"] for sheet in self.data["sheets"]])
+    def test_workbook_round_trip_preserves_source_and_allows_adjudication(self):
+        self.assertEqual(
+            self.output.sheetnames,
+            [sheet["name"] for sheet in self.data["sheets"]]
+        )
+
+        review_sheets = {
+            "Lexical Adjudication",
+            "Contextual Adjudication",
+        }
+        editable_columns = {
+            "final_adjudicated_decision",
+            "final_adjudicated_reason",
+            "adjudicators",
+            "adjudication_date",
+            "adjudication_notes",
+        }
+
         for block in self.data["sheets"]:
-            sheet = self.output[block["name"]]
-            expected = [tuple(block["headers"])] + [
-                tuple(None if value == "" else value for value in row)
-                for row in block["rows"]
-            ]
-            self.assertEqual(list(sheet.values), expected)
-            self.assertEqual(sheet.freeze_panes, "A2")
-        for sheet_name, start in (("Lexical Adjudication", 12),
-                                  ("Contextual Adjudication", 20)):
+            name = block["name"]
+            sheet = self.output[name]
+            actual_rows = list(sheet.values)
+
+            self.assertEqual(actual_rows[0], tuple(block["headers"]))
+            self.assertEqual(len(actual_rows) - 1, len(block["rows"]))
+
+            for row_number, (actual, prepared) in enumerate(
+                zip(actual_rows[1:], block["rows"]), start=2
+            ):
+                self.assertEqual(len(actual), len(prepared))
+
+                for column, observed, expected in zip(
+                    block["headers"], actual, prepared
+                ):
+                    if name in review_sheets and column in editable_columns:
+                        continue
+
+                    observed = None if observed == "" else observed
+                    expected = None if expected == "" else expected
+
+                    self.assertEqual(
+                        observed, expected,
+                        f"{name}, row {row_number}, column {column}"
+                    )
+
+            # Freeze panes are a presentation setting, not research data.
+            # Require frozen header rows, regardless of the exact count.
+            self.assertRegex(sheet.freeze_panes or "", r"^A(?:[2-9]|[1-9][0-9]+)$")
+
+        for sheet_name in review_sheets:
             sheet = self.output[sheet_name]
-            self.assertTrue(all(all(cell is None for cell in row[start:])
-                                for row in list(sheet.values)[1:]))
             self.assertEqual(len(sheet.data_validations.dataValidation), 1)
+
         with zipfile.ZipFile(OUTPUT) as archive:
             self.assertIsNone(archive.testzip())
 

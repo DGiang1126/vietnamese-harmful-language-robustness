@@ -111,6 +111,19 @@ def fixture():
     }
 
 
+def snapshot_final_artifacts():
+    """Read-only snapshot of existing final artifacts."""
+    if not DEFAULT_FINAL.exists():
+        return None
+    if not DEFAULT_FINAL.is_dir():
+        raise AssertionError("Final output path is not a directory")
+    return {
+        p.relative_to(DEFAULT_FINAL).as_posix(): sha256(p)
+        for p in sorted(DEFAULT_FINAL.rglob("*"))
+        if p.is_file()
+    }
+
+
 class M9EFinalizationTests(unittest.TestCase):
     def setUp(self):
         self.data = fixture()
@@ -238,6 +251,7 @@ class M9EFinalizationTests(unittest.TestCase):
                              ("", ""))
 
     def test_synthetic_complete_writer_creates_only_five_isolated_outputs(self):
+        final_before = snapshot_final_artifacts()
         state = validate_snapshot(self.data)
         self.assertEqual(state["status"], "READY_FOR_FINALIZATION")
         with tempfile.TemporaryDirectory() as directory:
@@ -253,18 +267,27 @@ class M9EFinalizationTests(unittest.TestCase):
             saved = json.loads((destination / "m9e_finalization_metadata.json").read_text(
                 encoding="utf-8"))
             self.assertEqual(saved["eligible_contextual_count"], 2)
-            self.assertFalse(DEFAULT_FINAL.exists())
+        self.assertEqual(snapshot_final_artifacts(), final_before)
 
-    def test_real_workbook_readiness_is_read_only_and_incomplete(self):
+    def test_real_workbook_readiness_is_read_only_and_complete(self):
         before = {name: sha256(path) for name, path in DEFAULT_PATHS.items()}
+        final_before = snapshot_final_artifacts()
+
         state = validate_snapshot(load_snapshot())
-        self.assertEqual(state["status"], "NOT_READY_FOR_FINALIZATION")
+
+        self.assertEqual(state["status"], "READY_FOR_FINALIZATION")
         self.assertEqual(state["adjudication"]["LEXICAL"],
-                         {"total": 29, "completed": 0, "incomplete": 29})
+                         {"total": 29, "completed": 29, "incomplete": 0})
         self.assertEqual(state["adjudication"]["CONTEXTUAL"],
-                         {"total": 34, "completed": 0, "incomplete": 34})
-        self.assertEqual(before, {name: sha256(path) for name, path in DEFAULT_PATHS.items()})
-        self.assertFalse(DEFAULT_FINAL.exists())
+                         {"total": 34, "completed": 34, "incomplete": 0})
+        self.assertEqual(state["total_incomplete"], 0)
+        self.assertEqual(state["validation_issues"], [])
+
+        self.assertEqual(
+            before,
+            {name: sha256(path) for name, path in DEFAULT_PATHS.items()}
+        )
+        self.assertEqual(snapshot_final_artifacts(), final_before)
 
 
 if __name__ == "__main__":
